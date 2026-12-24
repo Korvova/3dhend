@@ -1,0 +1,10 @@
+partdown 2
+part "Мягкий упор" {
+  material "TPU 95A"
+  color "#2b2d30"
+  made by print(walls: 3, infill: 60)
+  // Касается принтера ниже дверцы: станция каждый раз встаёт на то же место.
+  sketch plan on xy { outline = rect(46, 8, corner: 2) }
+  pad = extrude(plan, 9.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

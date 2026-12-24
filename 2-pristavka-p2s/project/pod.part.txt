@@ -1,0 +1,53 @@
+partdown 2
+part "Блок моторов кисти" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "6061-T6"
+  // Печатается плоской спинкой вниз. Ось плеча проходит через начало высоты, трубка смотрит вниз.
+  param axis_x: length = 28 in 26..32 "Ось трубки от начала"
+  param wall: length = 3 in 2.4..4 "Стенки"
+  sketch plate_plan on yz(14) { outline = polygon([[-13, -58], [13, -58], [13, -14], [16.5, -8], [16.5, 8], [-16.5, 8], [-16.5, -8], [-13, -14]]) }
+  // спинка, к ней привинчена шестерня плеча
+  plate = extrude(plate_plan, wall)
+  sketch axle_plan on yz(16.9) { outline = circle(d: 8.1) + repeat(circle(d: 2.6), at: [[11.5, 3], [-11.5, 3], [9, -8], [-9, -8]]) }
+  axle_seat = cut(axle_plan, depth: 3)
+  sketch house_plan on xy(-58) { outline = rect(25.5, 25, center: [axis_x, 0], corner: 3) + rect(13.2, 25, center: [20.6, 0]) }
+  // корпус двух подшипников трубки, чем дальше они друг от друга, тем меньше люфт на щипцах
+  house = extrude(house_plan, 46)
+  sketch tube_bore on xy(-12) { outline = circle(d: 15, center: [axis_x, 0]) }
+  tube_hole = cut(tube_bore, depth: 46)
+  sketch low_seat on xy(-53) { outline = circle(d: 21, center: [axis_x, 0]) }
+  low_bearing_seat = cut(low_seat, depth: 5)
+  sketch top_seat on xy(-12) { outline = circle(d: 21, center: [axis_x, 0]) }
+  top_bearing_seat = cut(top_seat, depth: 5)
+  sketch gear_room_plan on xy(-4) { outline = circle(d: 22.5, center: [axis_x, 0]) }
+  // место для шестерни трубки
+  gear_room = cut(gear_room_plan, depth: 8)
+  sketch roll_shelf_plan on xy(-17) { outline = rect(37.5, 17, center: [32.75, -19.6]) - rect(23.8, 12.7, center: [axis_x + 5.55, -20]) - repeat(circle(d: 1.7), at: [[axis_x - 8.45, -20], [axis_x + 19.55, -20]]) }
+  // полка под мотор вращения трубки
+  roll_shelf = extrude(roll_shelf_plan, wall)
+  sketch deck_plan on xy(5) { outline = rect(35, 21, center: [31.5, 0]) }
+  // верхняя площадка под три барабана с тросиками
+  deck = extrude(deck_plan, wall)
+  sketch eye_plan on deck.top { outline = circle(d: 11, center: [axis_x + 1, 0]) }
+  // воронка: тросики собираются в трубку
+  cable_eye = cut(eye_plan, depth: wall)
+  eye_edge = fillet(edges(deck.top, cable_eye.walls), 1.2)
+  sketch cheek_front_plan on xz(6) { outline = rect(35, 44, center: [31.5, 28]) - rect(12.7, 23.8, center: [22, 29.55]) - rect(12.7, 23.8, center: [37, 33.45]) - repeat(circle(d: 1.7), at: [[22, 15.55], [22, 43.55], [37, 19.45], [37, 47.45]]) }
+  // щека с моторами барабанов 1 и 3
+  cheek_front = extrude(cheek_front_plan, wall)
+  sketch cheek_back_plan on xz(-9) { outline = rect(35, 44, center: [31.5, 28]) - rect(12.7, 23.8, center: [40, 29.55]) - repeat(circle(d: 1.7), at: [[40, 15.55], [40, 43.55]]) }
+  // щека с мотором барабана 2
+  cheek_back = extrude(cheek_back_plan, wall)
+  frame print_bed = place(origin: [14, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame shoulder = place(origin: [axis_x, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame tube_axis = place(origin: [axis_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_bearing = place(origin: [axis_x, 0, -58], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_bearing = place(origin: [axis_x, 0, -17], z: [0, 0, 1], x: [1, 0, 0])
+  frame roll_servo = place(origin: [axis_x, -20, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame drum_pitch = place(origin: [22, -3, 24], z: [0, 1, 0], x: [0, 0, 1])
+  frame drum_jaw_a = place(origin: [40, 3, 24], z: [0, -1, 0], x: [0, 0, 1])
+  frame drum_jaw_b = place(origin: [37, -3, 39], z: [0, 1, 0], x: [0, 0, -1])
+}

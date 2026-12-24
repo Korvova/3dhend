@@ -1,0 +1,36 @@
+partdown 2
+part "Звено кисти" {
+  material "PETG"
+  color "#8f82e6"
+  made by print(walls: 5, infill: 100, layer: 0.12)
+  or made by machine, material "6061-T6"
+  // Печатается вилкой вниз: плоские лапы стоят на столе, поддержки не нужны.
+  param drop: length = 16 in 15..19 "До оси щипцов"
+  param pin_d: length = 3 in 2..4 "Стальная ось"
+  sketch tongue_plan on xz { outline = circle(d: 10) + rect(10, 9, center: [0, -4.5]) - circle(d: pin_d + 0.3) }
+  // язычок со шкивом наклона
+  tongue = extrude(tongue_plan, 4.6, both: true)
+  sketch neck_plan on xy(-6.5) { outline = rect(14.2, 12) - repeat(circle(d: 1.8), at: [[2.8, 4.3], [-2.8, 4.3], [2.8, -4.3], [-2.8, -4.3]]) }
+  neck = extrude(neck_plan, 4, down: true)
+  sketch block_plan on xy(-3.7) { outline = rect(12, 10.3, corner: 1) }
+  // толстое основание язычка, скользит между щёк вилки и не даёт кисти завалиться
+  block = extrude(block_plan, 2.9, down: true)
+  sketch cable_plan on xy(-3.7) { outline = repeat(rect(1.8, 3), at: [[2.8, 4.75], [-2.8, 4.75], [2.8, -4.75], [-2.8, -4.75]]) }
+  tongue_root = fillet(edges(block.top, tongue.sides), 0.6)
+  // четыре паза и отверстия: тросики идут от роликов к губкам
+  cable_holes = cut(cable_plan, depth: 2.8)
+  sketch side_plan on yz(4.7) { outline = rect(10, drop - 3, center: [0, -(drop + 13) / 2]) }
+  // вилка держит обе губки
+  side_right = extrude(side_plan, 2.4)
+  sketch side_left_plan on yz(-7.1) { outline = rect(10, drop - 3, center: [0, -(drop + 13) / 2]) }
+  side_left = extrude(side_left_plan, 2.4)
+  sketch pin_plan on yz { outline = circle(d: pin_d + 0.1, center: [0, -drop]) }
+  pin_hole = cut(pin_plan)
+  frame pitch = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame jaw_pin = place(origin: [0, 0, -drop], z: [1, 0, 0], x: [0, 1, 0])
+  frame jaw_a = place(origin: [0, 0, -drop], z: [-1, 0, 0], x: [0, -1, 0])
+  frame jaw_b = place(origin: [0, 0, -drop], z: [1, 0, 0], x: [0, 1, 0])
+  frame idler_front = place(origin: [0, 2.58, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame idler_back = place(origin: [0, -5.08, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -5 - drop], z: [0, 0, -1], x: [1, 0, 0])
+}

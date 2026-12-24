@@ -1,0 +1,125 @@
+partdown 2
+assembly "Приставка с руками к P2S" {
+  param lift: length = 30 in 0..60 "Крышка над коробочкой"
+  param pick: length = 0 in 0..60 "Подъём детали с пластины"
+  // rough: на какой высоте пластина встаёт после печати, производитель не пишет
+  param plate_z: length = 74 in 74..130 "Высота пластины принтера"
+  // rough: расстояние от дверцы до пластины принято 67 мм, проверить линейкой
+  param plate_in: length = 67 in 55..80 "Пластина от дверцы"
+  param part_x: length = 0 in -60..60 "Деталь на пластине, вбок"
+  param part_y: length = 128 in 40..190 "Деталь от края пластины"
+  param door_open: angle = 90 in 60..90 "Дверца открыта"
+  param holders_away: angle = 0 in 0..60 "Держатели отведены"
+  let left_z = 137 + lift
+  let left_flat = sqrt(392 * 392 - (290 - left_z) * (290 - left_z))
+  let left_turn = asin(115 / left_flat)
+  let right_z = plate_z + 43 + pick
+  let right_flat = sqrt(392 * 392 - (290 - right_z) * (290 - right_z))
+  let right_turn = asin((115 - part_x) / right_flat)
+
+  // Принтер: покупной, не меняется
+  use printer = part("printer.part")
+  use door = part("printer_door.part")
+  joint door_swing = revolute(printer.hinge, door.hinge, limit: 0..90 deg, at: door_open, same_way: true)
+  use plate = part("printer_plate.part")
+  frame plate_at = place(origin: [0, plate_in + 128, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint plate_lift = prismatic(plate_at, plate.top, limit: 74..330, at: plate_z, same_way: true)
+  use head = part("printer_head.part")
+  joint head_fixed = fixed(printer.home, head.home, same_way: true)
+
+  // Основание станции
+  use bar_right = part("base_bar.part")
+  use bar_left = part("base_bar.part", mirror: yz)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  use feet_right = part("foot.part", copies: 3)
+  use feet_left = part("foot.part", copies: 3)
+  joint foot_r1 = fixed(bar_right.foot_1, feet_right[0].seat, same_way: true)
+  joint foot_r2 = fixed(bar_right.foot_2, feet_right[1].seat, same_way: true)
+  joint foot_r3 = fixed(bar_right.foot_3, feet_right[2].seat, same_way: true)
+  joint foot_l1 = fixed(bar_left.foot_1, feet_left[0].seat, same_way: true)
+  joint foot_l2 = fixed(bar_left.foot_2, feet_left[1].seat, same_way: true)
+  joint foot_l3 = fixed(bar_left.foot_3, feet_left[2].seat, same_way: true)
+  use bumpers = part("bumper.part", copies: 2)
+  joint bumper_r = fixed(bar_right.front_end, bumpers[0].seat, same_way: true)
+  joint bumper_l = fixed(bar_left.front_end, bumpers[1].seat, same_way: true)
+  use floors = part("floor.part", copies: 3)
+  frame floor_1_at = place(origin: [0, -103, 12], z: [0, 0, 1], x: [1, 0, 0])
+  frame floor_2_at = place(origin: [0, -287.5, 12], z: [0, 0, 1], x: [1, 0, 0])
+  frame floor_3_at = place(origin: [0, -472, 12], z: [0, 0, 1], x: [1, 0, 0])
+  joint floor_1_mount = fixed(floor_1_at, floors[0].seat, same_way: true)
+  joint floor_2_mount = fixed(floor_2_at, floors[1].seat, same_way: true)
+  joint floor_3_mount = fixed(floor_3_at, floors[2].seat, same_way: true)
+
+  // Стол и электроника
+  use table = part("table.part")
+  use cover_back = part("cover_back.part")
+  use cover_front = part("cover_front.part")
+  use stop_button = part("stop_button.part")
+  use inlet = part("inlet.part")
+  use supply = part("psu.part")
+  use computer = part("board.part", long: 85, wide: 56, rows: 3, chip: 14, chip_tall: 12)
+  use servo_boards = part("board.part", copies: 2, long: 42, wide: 33, rows: 2, chip: 8, chip_tall: 5)
+  use converters = part("board.part", copies: 2, long: 60, wide: 38, rows: 2, chip: 11, chip_tall: 14)
+  frame supply_at = place(origin: [-34, -395, 16], z: [0, 0, 1], x: [0, 1, 0])
+  joint supply_mount = fixed(supply_at, supply.seat, same_way: true)
+  frame computer_at = place(origin: [51, -440, 16], z: [0, 0, 1], x: [0, 1, 0])
+  joint computer_mount = fixed(computer_at, computer.seat, same_way: true)
+  frame servo_board_1_at = place(origin: [51, -370, 16], z: [0, 0, 1], x: [1, 0, 0])
+  joint servo_board_1_mount = fixed(servo_board_1_at, servo_boards[0].seat, same_way: true)
+  frame servo_board_2_at = place(origin: [51, -330, 16], z: [0, 0, 1], x: [1, 0, 0])
+  joint servo_board_2_mount = fixed(servo_board_2_at, servo_boards[1].seat, same_way: true)
+  frame converter_1_at = place(origin: [-45, -260, 16], z: [0, 0, 1], x: [1, 0, 0])
+  joint converter_1_mount = fixed(converter_1_at, converters[0].seat, same_way: true)
+  frame converter_2_at = place(origin: [45, -260, 16], z: [0, 0, 1], x: [1, 0, 0])
+  joint converter_2_mount = fixed(converter_2_at, converters[1].seat, same_way: true)
+
+  // Мачта с камерой над столом
+  use mast = part("profile.part", long: 484)
+  frame mast_at = place(origin: [0, -550, 16], z: [0, 0, 1], x: [1, 0, 0])
+  joint mast_mount = fixed(mast_at, mast.seat, same_way: true)
+  use boom = part("profile.part", long: 440)
+  frame boom_at = place(origin: [0, -560, 510], z: [0, 1, 0], x: [1, 0, 0])
+  joint boom_mount = fixed(boom_at, boom.seat, same_way: true)
+  use mast_foot = part("mast_foot.part")
+  use mast_corner = part("mast_corner.part")
+  use cam_plate = part("cam_plate.part")
+  use top_camera = part("camera.part")
+  joint top_camera_mount = fixed(cam_plate.camera, top_camera.seat, same_way: true)
+
+  // Две руки: левая собирает, правая достаёт деталь из принтера
+  use left = assembly("arm.asm", to_in: 115, to_y: -110, to_z: left_z)
+  use right = assembly("arm.asm", mirror: yz, to_in: 115 - part_x, to_y: plate_in + part_y, to_z: right_z)
+  frame left_rail_at = place(origin: [-115, -287, 12], z: [0, 0, 1], x: [0, 1, 0])
+  frame right_rail_at = place(origin: [115, -287, 12], z: [0, 0, 1], x: [0, 1, 0])
+  joint left_arm_mount = fixed(left_rail_at, left.base_rail.seat, same_way: true)
+  joint right_arm_mount = fixed(right_rail_at, right.base_rail.seat, same_way: true)
+
+  // Два держателя
+  use holder_left = assembly("holder.asm", turned: holders_away)
+  use holder_right = assembly("holder.asm", mirror: yz, turned: holders_away)
+  joint holder_left_mount = fixed(table.post_left, holder_left.turn_servo.horn_face, same_way: true)
+  joint holder_right_mount = fixed(table.post_right, holder_right.turn_servo.horn_face, same_way: true)
+
+  // Пробная сборка: коробочка и крышка
+  use toy_box = part("toy_box.part")
+  joint toy_box_place = fixed(table.work, toy_box.base, same_way: true)
+  use lids = part("toy_lid.part", copies: 2)
+  frame lid_way = place(origin: [0, -110, 100], z: [0, 0, 1], x: [sin(left_turn), cos(left_turn), 0])
+  joint lid_in = prismatic(lid_way, lids[0].shoulder, limit: 0..60, at: lift, same_way: true)
+  frame part_way = place(origin: [part_x, plate_in + part_y, 0], z: [0, 0, 1], x: [-sin(right_turn), cos(right_turn), 0])
+  joint part_out = prismatic(part_way, lids[1].shoulder, limit: 80..200, at: plate_z + 6 + pick, same_way: true)
+
+  // Неподвижные части стоят на своих местах
+  joint printer_fixed = fixed(home, printer.home, same_way: true)
+  joint bar_right_fixed = fixed(home, bar_right.home, same_way: true)
+  frame home_mirror = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint bar_left_fixed = fixed(home_mirror, bar_left.home, same_way: true)
+  joint table_fixed = fixed(home, table.home, same_way: true)
+  joint cover_back_fixed = fixed(home, cover_back.home, same_way: true)
+  joint cover_front_fixed = fixed(home, cover_front.home, same_way: true)
+  joint stop_button_fixed = fixed(home, stop_button.home, same_way: true)
+  joint inlet_fixed = fixed(home, inlet.home, same_way: true)
+  joint mast_foot_fixed = fixed(home, mast_foot.home, same_way: true)
+  joint mast_corner_fixed = fixed(home, mast_corner.home, same_way: true)
+  joint cam_plate_fixed = fixed(home, cam_plate.home, same_way: true)
+}

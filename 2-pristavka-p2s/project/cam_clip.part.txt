@@ -1,0 +1,14 @@
+partdown 2
+part "Хомут камеры" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 4, infill: 60)
+  // Зажат на трубке, камера смотрит вдоль неё на щипцы.
+  sketch plan on xy { outline = circle(d: 20) + rect(25, 8, center: [0, 11]) + rect(25, 4, center: [0, 13]) - circle(d: 12.1) - rect(2, 12, center: [0, -10]) }
+  body = extrude(plan, 10)
+  sketch plate_plan on xy { outline = rect(25, 24, center: [0, 24], corner: 2) - rect(12, 10, center: [0, 24]) }
+  // полочка под плату камеры
+  plate = extrude(plate_plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera = place(origin: [0, 24, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

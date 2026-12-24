@@ -1,0 +1,13 @@
+partdown 2
+part "Гнездо мачты" {
+  material "PETG"
+  color "#c9ccd1"
+  made by print(walls: 5, infill: 50)
+  sketch flange_plan on xy(16) { outline = rect(50, 27, center: [0, -549.5], corner: 3) - rect(20.3, 20.3, center: [0, -550]) }
+  flange = extrude(flange_plan, 5)
+  sketch tower_plan on xy(16) { outline = rect(28, 27, center: [0, -549.5], corner: 2) - rect(20.3, 20.3, center: [0, -550]) }
+  // держит мачту на высоте 60 мм
+  tower = extrude(tower_plan, 60)
+  floor_screws = hole(flange.top, at: [[-19.5, -550], [19.5, -550]], d: 4.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

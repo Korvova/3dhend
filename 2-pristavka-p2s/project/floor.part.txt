@@ -1,0 +1,12 @@
+partdown 2
+part "Дно станции" {
+  material "PETG"
+  color "#d5d8dc"
+  made by print(walls: 4, infill: 40)
+  or made by laser, material "6061-T6"
+  // Три одинаковых листа связывают две полосы.
+  sketch plan on xy(12) { outline = rect(198, 184, corner: 3) }
+  sheet = extrude(plan, 4)
+  bar_screws = hole(sheet.top, at: grid(center: [0, 0], count: [2, 2], step: [184, 150]), d: 4.4)
+  frame seat = place(origin: [0, 0, 12], z: [0, 0, 1], x: [1, 0, 0])
+}

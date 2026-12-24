@@ -1,0 +1,17 @@
+partdown 2
+part "Полоса основания" {
+  material "6061-T6"
+  color "#c3c8ce"
+  bought
+  designation "Полоса алюминиевая 50x8 мм, отрезать 555 мм"
+  sketch plan on xy(4) { outline = rect(50, 555, center: [110, -287.5]) }
+  bar = extrude(plan, 8)
+  // винты рельса М3, полы М4 крепятся по внутреннему краю
+  rail_taps = hole(bar.top, at: row(from: [115, -549.5], to: [115, -24.5], count: 8), d: 2.5)
+  floor_taps = hole(bar.top, at: row(from: [92, -550], to: [92, -25], count: 7), d: 3.3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_1 = place(origin: [110, -40, 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_2 = place(origin: [110, -287, 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_3 = place(origin: [110, -535, 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame front_end = place(origin: [110, -10, 8], z: [0, 1, 0], x: [1, 0, 0])
+}

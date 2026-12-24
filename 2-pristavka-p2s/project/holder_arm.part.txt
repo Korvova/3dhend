@@ -1,0 +1,33 @@
+partdown 2
+part "Рычаг держателя" {
+  material "PETG"
+  color "#8f82e6"
+  made by print(walls: 5, infill: 50, supports: true)
+  or made by machine, material "6061-T6"
+  // Начало координат: ось поворота, высота 0 это верх стола.
+  param reach: length = 40 in 40..130 "До шестерни губок"
+  sketch bar_plan on xy(3) { outline = circle(d: 24) + rect(reach - 10, 24, center: [(reach - 10) / 2, 0]) - circle(d: 5.3) - repeat(circle(d: 2.6), at: [[0, 8], [0, -8]]) }
+  // рычаг ходит над столом с зазором 3 мм
+  bar = extrude(bar_plan, 10.4)
+  sketch box_plan on xy(3) { outline = rect(30, 31, center: [reach, 0], corner: 2) }
+  // коробка, в которой ездят две рейки
+  box = extrude(box_plan, 10.4)
+  sketch post_plan on xy(13) { outline = rect(39, 18, center: [reach - 5.55, 0], corner: 2) }
+  servo_post = extrude(post_plan, 4)
+  sketch slot_plan on xy(11.4) { outline = rect(4.7, 60, center: [reach + 9.03, 0]) + rect(4.7, 60, center: [reach - 9.03, 0]) }
+  // пазы под рейки
+  rack_slots = cut(slot_plan, depth: 6.6)
+  sketch wheel_plan on xy(11.4) { outline = circle(d: 18.6, center: [reach, 0]) }
+  // шестерню вставляют снизу
+  wheel_room = cut(wheel_plan, depth: 8.4)
+  sketch servo_room_plan on xy(17) { outline = rect(23.8, 12.7, center: [reach - 5.55, 0]) }
+  // сюда садится мотор губок
+  servo_room = cut(servo_room_plan, depth: 4.2)
+  sketch horn_room_plan on xy(13) { outline = circle(d: 10, center: [reach, 0]) }
+  horn_room = cut(horn_room_plan, depth: 4)
+  frame post = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame jaw_servo = place(origin: [reach, 0, 11], z: [0, 0, -1], x: [-1, 0, 0])
+  frame jaw_front = place(origin: [reach + 8, 0, 5.1], z: [0, 1, 0], x: [1, 0, 0])
+  frame jaw_back = place(origin: [reach - 8, 0, 5.1], z: [0, -1, 0], x: [-1, 0, 0])
+  frame print_bed = place(origin: [60, 0, 3], z: [0, 0, -1], x: [1, 0, 0])
+}

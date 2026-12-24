@@ -1,0 +1,34 @@
+partdown 2
+part "Плечевой кронштейн" {
+  material "PETG"
+  color "#d5d8dc"
+  made by print(walls: 5, infill: 50)
+  or made by machine, material "6061-T6"
+  // Печатается стенкой X = 22 вниз. Ось плеча на высоте 290.
+  sketch wall_plan on yz(22) { outline = polygon([[-40, 228], [18, 228], [18, 262], [13, 296], [6, 303], [-6, 303], [-13, 296], [-40, 272]]) }
+  wall = extrude(wall_plan, 6)
+  sketch house_plan on yz(28) { outline = circle(d: 26, center: [0, 290]) }
+  // труба с двумя подшипниками оси плеча
+  house = extrude(house_plan, 24)
+  sketch foot_plan on xy(228) { outline = rect(41, 58, center: [42.5, -11]) }
+  foot = extrude(foot_plan, 5)
+  sketch rib_plan on xz(35.5) { outline = polygon([[22, 228], [63, 228], [63, 240], [34, 272], [22, 272]]) }
+  // ребро держит стенку от качания
+  rib = extrude(rib_plan, 4.5)
+  sketch bore_plan on yz(52) { outline = circle(d: 11, center: [0, 290]) }
+  axle_hole = cut(bore_plan, depth: 30)
+  sketch seat_a_plan on yz(27) { outline = circle(d: 16, center: [0, 290]) }
+  seat_a = cut(seat_a_plan, depth: 5)
+  sketch seat_b_plan on yz(52) { outline = circle(d: 16, center: [0, 290]) }
+  seat_b = cut(seat_b_plan, depth: 5)
+  sketch horn_plan on yz(28) { outline = circle(d: 23, center: [0, 260]) + repeat(circle(d: 2.3), at: grid(center: [-11.6, 260], count: [2, 2], step: [39.2, 18.7])) }
+  // вал мотора плеча и его винты
+  horn_hole = cut(horn_plan, depth: 6)
+  foot_holes = hole(foot.top, at: [[32, 9], [54, 9], [32, -28], [54, -28]], d: 3.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, 290], z: [1, 0, 0], x: [0, 0, 1])
+  frame servo = place(origin: [26, 0, 260], z: [-1, 0, 0], x: [0, -1, 0])
+  frame bearing_a = place(origin: [22, 0, 290], z: [1, 0, 0], x: [0, 1, 0])
+  frame bearing_b = place(origin: [47, 0, 290], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [22, 0, 260], z: [-1, 0, 0], x: [0, 1, 0])
+}

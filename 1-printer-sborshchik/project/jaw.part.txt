@@ -2,7 +2,7 @@ partdown 2
 part "Губка щипцов" {
   material "PETG"
   color "#b9b0f2"
-  made by print(walls: 5, infill: 60, layer: 0.12)
+  made by print(walls: 5, infill: 100, layer: 0.12)
   or made by machine, material "304 stainless"
   // Печатается лёжа на боку: слои идут вдоль пальца, так он крепче.
   param grip_half: length = 2 in 1..4 "Половина толщины хвата"
@@ -12,10 +12,10 @@ part "Губка щипцов" {
   let s = sin(grip_angle)
   let pad_top = [grip_half * c - 16 * s, -grip_half * s - 16 * c]
   let pad_low = [grip_half * c - long * s, -grip_half * s - long * c]
-  sketch hub_plan on xz(-4.2) { outline = circle(d: 9) + polygon([[-1, 0], [4.5, 0], [5, -4.2], [6.4, -8.8], [0.7, -8]]) }
+  sketch hub_plan on xz(-4.2) { outline = circle(d: 9) + polygon([[-1, 0], [4.5, 0], [5.4, -4], [6.4, -8.8], [0.4, -8]]) }
   // шкив: тросик тянет губку за обод
   hub = extrude(hub_plan, 4.1)
-  sketch finger_plan on xz(-4.2) { outline = polygon([[0.7, -5], [5, -4.2], [6.5, -9], [6.5, -15], [pad_low[0] + 2.8, pad_low[1]], pad_low, pad_top, [0.7, -13]]) }
+  sketch finger_plan on xz(-4.2) { outline = polygon([[0.4, -4.95], [5.4, -4], [6.5, -9], [6.5, -15], [pad_low[0] + 2.8, pad_low[1]], pad_low, pad_top, [0.4, -13]]) }
   // тонкий палец, на хвате его плоскость встаёт ровно по детали
   finger = extrude(finger_plan, 8.4)
   sketch pin_plan on xz { outline = circle(d: 3.3) }

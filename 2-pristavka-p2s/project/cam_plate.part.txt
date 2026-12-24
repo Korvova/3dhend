@@ -1,0 +1,10 @@
+partdown 2
+part "Крепление верхней камеры" {
+  material "PETG"
+  color "#c9ccd1"
+  made by print(walls: 4, infill: 50)
+  sketch plan on xy(496) { outline = rect(27, 26, center: [0, -135], corner: 3) - rect(14, 12, center: [0, -135]) }
+  plate = extrude(plan, 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera = place(origin: [0, -135, 496], z: [0, 0, -1], x: [1, 0, 0])
+}

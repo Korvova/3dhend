@@ -1,0 +1,25 @@
+partdown 2
+part "Поворотная площадка" {
+  material "PETG"
+  color "#c9ccd1"
+  made by print(walls: 6, infill: 60)
+  or made by machine, material "6061-T6"
+  // Печатается площадкой вниз, шейка вверх. Шейка ходит в двух подшипниках 25x37x7.
+  sketch plate_plan on xy(222) { outline = polygon([[-15, -15], [22, -40], [63, -40], [63, 18], [22, 18], [-15, 15]]) + circle(d: 38) }
+  plate = extrude(plate_plan, 6)
+  sketch step_plan on xy(222) { outline = circle(d: 38) }
+  step_ring = extrude(step_plan, 2.5, down: true)
+  sketch step_low_plan on xy(219.6) { outline = circle(d: 29) }
+  // опирается только на внутреннее кольцо подшипника
+  step_low = extrude(step_low_plan, 1.6, down: true)
+  sketch neck_plan on xy(218.1) { outline = circle(d: 24.95) }
+  neck = extrude(neck_plan, 21.1, down: true)
+  sketch end_plan on xy(197.1) { outline = circle(d: 20) }
+  neck_end = extrude(end_plan, 3.1, down: true)
+  // четыре длинных винта М2.5 в диск мотора
+  horn_screws = hole(plate.top, at: ring(center: [0, 0], d: 14, count: 4), d: 2.8, counterbore_d: 5, counterbore_depth: 28)
+  bracket_screws = hole(plate.top, at: [[32, 9], [54, 9], [32, -28], [54, -28]], d: 3.4)
+  frame yaw = place(origin: [0, 0, 218], z: [0, 0, -1], x: [0, 1, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 228], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Крышка электроники передняя" {
+  material "PETG"
+  color "#d5d8dc"
+  made by print(walls: 3, infill: 20)
+  sketch plan on xy(16.2) { outline = rect(176, 164.6, center: [0, -287.3]) }
+  body = extrude(plan, 57.8)
+  sketch in_plan on xy(71) { outline = rect(170, 161.7, center: [0, -288.85]) }
+  room = cut(in_plan, depth: 54.9)
+  sketch slot_plan on yz { outline = repeat(slot(from: [0, -9], to: [0, 9], width: 3), at: row(from: [-350, 40], to: [-240, 40], count: 12)) }
+  // щели для воздуха и выход проводов к рукам
+  vents = cut(slot_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -287.3, 74], z: [0, 0, 1], x: [1, 0, 0])
+}

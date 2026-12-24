@@ -1,0 +1,110 @@
+partdown 2
+assembly "Рука" {
+  // Начало координат: ось поворота руки на высоте стола. X внутрь станции, Y к принтеру.
+  param to_in: length = 115 in 0..200 "Щипцы внутрь от стойки"
+  param to_y: length = 195 in -152..290 "Щипцы по глубине"
+  param to_z: length = 150 in 106..270 "Высота оси щипцов"
+  param grip: angle = 5 in 0..35 "Раскрытие губки"
+  let long = 392
+  let down = 290 - to_z
+  let flat = sqrt(long * long - down * down)
+  let lean = atan2(flat, down)
+  // выше 180 мм щипцы уже не висят отвесно, упор по кисти
+  let hang = min(lean, 74 deg)
+  let turn_in = asin(to_in / flat)
+  let ride = to_y - sqrt(flat * flat - to_in * to_in)
+
+  frame way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame rail_place = place(origin: [0, -287, 12], z: [0, 0, 1], x: [0, 1, 0])
+  use base_rail = part("rail.part", long: 550)
+  joint base_rail_mount = fixed(rail_place, base_rail.seat, same_way: true)
+  use base_rack = part("rack.part", copies: 3, teeth: 52, wide: 15, back: 4)
+  // рейка снаружи рельса, зубья к рельсу
+  frame rack_1 = place(origin: [-16, -47 - 7 * pi, 12], z: [0, 0, 1], x: [0, -1, 0])
+  frame rack_2 = place(origin: [-16, -47 - 59 * pi, 12], z: [0, 0, 1], x: [0, -1, 0])
+  frame rack_3 = place(origin: [-16, -47 - 111 * pi, 12], z: [0, 0, 1], x: [0, -1, 0])
+  joint rack_mount_1 = fixed(rack_1, base_rack[0].root, same_way: true)
+  joint rack_mount_2 = fixed(rack_2, base_rack[1].root, same_way: true)
+  joint rack_mount_3 = fixed(rack_3, base_rack[2].root, same_way: true)
+
+  use foot = part("post_foot.part")
+  joint slide = prismatic(way, foot.slider, limit: -505..-30, at: ride, same_way: true)
+  use slide_block = part("block.part")
+  joint block_mount = fixed(foot.block_top, slide_block.mount, same_way: true)
+  use slide_servo = part("servo_small.part")
+  joint slide_servo_mount = fixed(foot.slide_servo, slide_servo.horn_face, same_way: true)
+  use slide_wheel = part("slide_pinion.part", wide: 6)
+  joint slide_turn = revolute(slide_servo.horn_face, slide_wheel.seat, follows: slide, per_turn: -62.832, at: -ride / 62.832 * 360 deg, same_way: true)
+  use post = part("post.part")
+  joint post_mount = fixed(foot.home, post.home, same_way: true)
+  use yaw_servo = part("servo_big.part")
+  joint yaw_servo_mount = fixed(post.yaw_servo, yaw_servo.horn_face, same_way: true)
+  use yaw_bearings = part("bearing.part", copies: 2, bore: 25, outer: 37, thick: 7)
+  joint yaw_bearing_low = fixed(post.bearing_low, yaw_bearings[0].seat, same_way: true)
+  joint yaw_bearing_top = fixed(post.bearing_top, yaw_bearings[1].seat, same_way: true)
+  use yaw_ring = part("ring.part")
+  joint yaw_ring_mount = fixed(post.spacer, yaw_ring.seat, same_way: true)
+
+  use turret_base = part("turret_base.part")
+  joint yaw = revolute(post.yaw, turret_base.yaw, limit: -10..70 deg, at: turn_in, same_way: true)
+  use turret = part("turret.part")
+  joint turret_mount = fixed(turret_base.home, turret.home, same_way: true)
+  use shoulder_servo = part("servo_big.part")
+  joint shoulder_servo_mount = fixed(turret.servo, shoulder_servo.horn_face, same_way: true)
+  use shoulder_bearings = part("bearing.part", copies: 2)
+  joint shoulder_bearing_a = fixed(turret.bearing_a, shoulder_bearings[0].seat, same_way: true)
+  joint shoulder_bearing_b = fixed(turret.bearing_b, shoulder_bearings[1].seat, same_way: true)
+
+  use pod = part("pod.part")
+  joint shoulder = revolute(turret.shoulder, pod.shoulder, limit: 35..100 deg, at: lean, same_way: true)
+  use shoulder_axle = part("shoulder_axle.part")
+  joint axle_mount = fixed(pod.shoulder, shoulder_axle.shoulder, same_way: true)
+  use shoulder_collar = part("collar.part")
+  joint collar_mount = fixed(pod.shoulder, shoulder_collar.shoulder, same_way: true)
+  use shoulder_gear = part("shoulder_gear.part")
+  joint gear_mount = fixed(pod.shoulder, shoulder_gear.shoulder, same_way: true)
+  use shoulder_pinion = part("shoulder_pinion.part")
+  joint shoulder_wheel = revolute(shoulder_servo.horn_face, shoulder_pinion.seat, follows: shoulder, ratio: 2, at: 2 * lean, same_way: true)
+
+  use roll_servo = part("servo_small.part")
+  joint roll_servo_mount = fixed(pod.roll_servo, roll_servo.horn_face, same_way: true)
+  use drum_servos = part("servo_small.part", copies: 3)
+  joint drum_servo_pitch = fixed(pod.drum_pitch, drum_servos[0].horn_face, same_way: true)
+  joint drum_servo_a = fixed(pod.drum_jaw_a, drum_servos[1].horn_face, same_way: true)
+  joint drum_servo_b = fixed(pod.drum_jaw_b, drum_servos[2].horn_face, same_way: true)
+  use tube_bearings = part("bearing.part", copies: 2, bore: 12, outer: 21, thick: 5)
+  joint tube_bearing_low = fixed(pod.low_bearing, tube_bearings[0].seat, same_way: true)
+  joint tube_bearing_top = fixed(pod.top_bearing, tube_bearings[1].seat, same_way: true)
+
+  use tube = part("tube.part")
+  joint roll = revolute(pod.tube_axis, tube.top, limit: -135..135 deg, at: 90 deg, same_way: true)
+  use tube_wheel = part("tube_gear.part")
+  joint tube_wheel_mount = fixed(tube.gear_seat, tube_wheel.seat, same_way: true)
+  use roll_wheel = part("tube_gear.part", teeth: 26, bore: 3)
+  joint roll_turn = revolute(roll_servo.horn_face, roll_wheel.seat, follows: roll, ratio: -24 / 26, at: -90 deg * 24 / 26, same_way: true)
+  use cam_clip = part("cam_clip.part")
+  joint cam_clip_mount = fixed(tube.camera, cam_clip.seat, same_way: true)
+  use hand_camera = part("camera.part")
+  joint camera_mount = fixed(cam_clip.camera, hand_camera.seat, same_way: true)
+
+  use wrist_base = part("wrist_base.part")
+  joint wrist_mount = fixed(tube.tip, wrist_base.seat, same_way: true)
+  use wrist_link = part("wrist_link.part")
+  joint pitch = revolute(wrist_base.pitch, wrist_link.pitch, limit: -80..80 deg, at: 0 deg, same_way: true)
+  use pitch_pin = part("wrist_pin.part", long: 15)
+  joint pitch_pin_mount = fixed(wrist_base.pitch, pitch_pin.seat, same_way: true)
+  use idlers = part("bearing.part", copies: 2, bore: 3, outer: 6, thick: 2.5)
+  joint idler_front = fixed(wrist_link.idler_front, idlers[0].seat, same_way: true)
+  joint idler_back = fixed(wrist_link.idler_back, idlers[1].seat, same_way: true)
+  use jaw_pin = part("wrist_pin.part", long: 14)
+  joint jaw_pin_mount = fixed(wrist_link.jaw_pin, jaw_pin.seat, same_way: true)
+  use jaws = part("jaw.part", copies: 2)
+  joint jaw_a = revolute(wrist_link.jaw_a, jaws[0].pivot, limit: -80..80 deg, at: grip + hang, same_way: true)
+  joint jaw_b = revolute(wrist_link.jaw_b, jaws[1].pivot, limit: -80..80 deg, at: grip - hang, same_way: true)
+
+  // Барабаны крутятся вместе с кистью: 12 мм намотки против 9 мм на губке и 10 мм на звене.
+  use drums = part("drum.part", copies: 3)
+  joint drum_pitch = revolute(pod.drum_pitch, drums[0].seat, follows: pitch, ratio: 0.833, at: 0 deg, same_way: true)
+  joint drum_a = revolute(pod.drum_jaw_a, drums[1].seat, follows: jaw_a, ratio: 0.75, at: 0.75 * (grip + hang), same_way: true)
+  joint drum_b = revolute(pod.drum_jaw_b, drums[2].seat, follows: jaw_b, ratio: 0.75, at: 0.75 * (grip - hang), same_way: true)
+}

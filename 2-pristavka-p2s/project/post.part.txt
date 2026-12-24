@@ -1,0 +1,33 @@
+partdown 2
+part "Стойка руки" {
+  material "PETG"
+  color "#d5d8dc"
+  made by print(walls: 4, infill: 30)
+  or made by machine, material "6061-T6"
+  // Печатается головой вниз. Внутри стоит мотор поворота руки.
+  param wall: length = 4 in 3..6 "Стенка"
+  sketch out_plan on xy(33) { outline = rect(44, 62, center: [0, -9], corner: 5) }
+  body = extrude(out_plan, 185)
+  sketch in_plan on xy(192) { outline = rect(44 - 2 * wall, 62 - 2 * wall, center: [0, -9], corner: 2) - repeat(rect(10, 10), at: [[-18.5, 18.5], [18.5, 18.5], [-18.5, -36.5], [18.5, -36.5]]) }
+  // полость, в углах столбики под винты
+  room = cut(in_plan, depth: 159.1)
+  sketch window_plan on xz(40) { outline = rect(26, 157, center: [0, 111.5]) }
+  // сзади открыто: сюда ставят мотор и выводят провода
+  window = cut(window_plan, depth: 4.5)
+  sketch seat_plan on xy(218) { outline = circle(d: 37) }
+  // гнездо двух подшипников поворота
+  bearing_seat = cut(seat_plan, depth: 21)
+  sketch relief_plan on xy(197) { outline = circle(d: 32) }
+  relief = cut(relief_plan, depth: 1.6)
+  sketch horn_plan on xy(195.4) { outline = circle(d: 21.5) + repeat(circle(d: 2.3), at: grid(center: [0, -11.6], count: [2, 2], step: [18.7, 39.2])) }
+  // проход вала и винты мотора
+  horn_hole = cut(horn_plan, depth: 3.4)
+  foot_screws = hole(body.bottom, at: [[-18.5, -18.5], [18.5, -18.5], [-18.5, 36.5], [18.5, 36.5]], d: 2.6, depth: 14)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame yaw_servo = place(origin: [0, 0, 194], z: [0, 0, 1], x: [0, -1, 0])
+  frame yaw = place(origin: [0, 0, 218], z: [0, 0, -1], x: [0, 1, 0])
+  frame bearing_low = place(origin: [0, 0, 197], z: [0, 0, 1], x: [1, 0, 0])
+  frame spacer = place(origin: [0, 0, 204], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_top = place(origin: [0, 0, 211], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 218], z: [0, 0, 1], x: [1, 0, 0])
+}

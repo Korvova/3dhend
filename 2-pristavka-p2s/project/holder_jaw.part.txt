@@ -1,0 +1,25 @@
+partdown 2
+part "Губка держателя ближняя" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 4, infill: 60, layer: 0.12)
+  or made by machine, material "6061-T6"
+  // Рейка вдоль Y. На Y = 0 плоскость, которая прижимает деталь, рейка уходит в минус.
+  param finger: length = 22 in 16..60 "Вылет пальца"
+  let step = pi
+  let first = 9.416
+  sketch plan on xy {
+    bar = rect(1.86, 43, center: [2.13, -8.5])
+    tooth = polygon([[1.4, -1.24], [1.4, 1.24], [-1, 0.42], [-1, -0.42]])
+    row_teeth = repeat(tooth, at: row(from: [0, first - 11.5 * step], to: [0, first - 0.5 * step], count: 12))
+    outline = bar + row_teeth
+  }
+  // зубчатая рейка модуля 1
+  rack_bar = extrude(plan, 6)
+  sketch finger_plan on xy { outline = rect(finger + 3, 6, center: [1 * (finger + 3) / 2, 10]) + rect(3.06, 6, center: [1.53, 10]) + rect(8, 7.6, center: [1 * (finger - 1), 3.8]) }
+  // палец обходит коробку и прижимает деталь сбоку
+  finger_bar = extrude(finger_plan, 6)
+  sketch pad_plan on xy(5) { outline = rect(8, 6, center: [1 * (finger - 1), 3]) }
+  pad = extrude(pad_plan, 2.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

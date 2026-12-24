@@ -1,1 +1,31 @@
-{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-24T14:02:27Z"},"title":"Приставка с руками к P2S","units":"metric","couldInjure":true,"risks":[],"suggest":[]}
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T14:19:41Z"
+ },
+ "title": "Приставка с руками к P2S",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Подвигать руками у принтера"
+  },
+  {
+   "title": "Build it",
+   "about": "Список деталей и сборка по шагам"
+  },
+  {
+   "title": "Проверить проём",
+   "about": "Сверить дверцу и пластину линейкой"
+  },
+  {
+   "title": "Добавить руку",
+   "about": "Третья рука сверху на мачте"
+  }
+ ]
+}

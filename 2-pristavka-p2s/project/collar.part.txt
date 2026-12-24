@@ -1,0 +1,10 @@
+partdown 2
+part "Кольцо стопорное" {
+  material "1018 steel"
+  color "#8f959c"
+  bought
+  designation "Кольцо зажимное на вал 8 мм, 8x16x4"
+  sketch plan on yz(52.1) { outline = circle(d: 16) - circle(d: 8) }
+  ring_body = extrude(plan, 4)
+  frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

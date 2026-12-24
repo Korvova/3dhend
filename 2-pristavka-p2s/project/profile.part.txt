@@ -1,0 +1,11 @@
+partdown 2
+part "Профиль 20x20" {
+  material "6063-T5"
+  color "#c3c8ce"
+  bought
+  designation "Алюминиевый профиль 2020, отрезать {long:mm} мм"
+  param long: length = 484 in 200..600 "Длина"
+  sketch plan on xy { outline = rect(20, 20, corner: 1) - circle(d: 4.2) - repeat(rect(6.2, 6), at: [[0, 8.5], [0, -8.5]]) - repeat(rect(6, 6.2), at: [[8.5, 0], [-8.5, 0]]) }
+  bar = extrude(plan, long)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

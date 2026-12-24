@@ -1,0 +1,16 @@
+partdown 2
+part "Подшипник" {
+  material "304 stainless"
+  color "#c3c8ce"
+  bought
+  designation "{bore:mm}x{outer:mm}x{thick:mm} мм"
+  param bore: length = 8 in 3..25 "Отверстие"
+  param outer: length = 16 in 6..37 "Снаружи"
+  param thick: length = 5 in 2..8 "Толщина"
+  sketch plan on xy { outline = circle(d: outer) - circle(d: bore) }
+  // кольца подшипника
+  ring_body = extrude(plan, thick)
+  sketch seal_plan on ring_body.top { band = circle(d: outer - (outer - bore) * 0.3) - circle(d: bore + (outer - bore) * 0.3) }
+  seal = cut(seal_plan, depth: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

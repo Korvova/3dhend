@@ -1,0 +1,13 @@
+partdown 2
+part "Блок питания" {
+  material "1018 steel"
+  color "#b9bec4"
+  bought
+  designation "Mean Well LRS-150-24, 24 В 6.5 А, 159x97x30 мм"
+  mass 480 g
+  sketch plan on xy { outline = rect(159, 97, corner: 1) }
+  case = extrude(plan, 30)
+  sketch grid_plan on case.top { outline = repeat(slot(from: [0, -10], to: [0, 10], width: 4), at: grid(center: [12, 0], count: [9, 2], step: [12, 40])) }
+  vents = cut(grid_plan, depth: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

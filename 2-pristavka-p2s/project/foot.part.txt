@@ -1,0 +1,10 @@
+partdown 2
+part "Ножка" {
+  material "TPU 95A"
+  color "#2b2d30"
+  made by print(walls: 3, infill: 100)
+  // Мягкая ножка не скользит по столу.
+  sketch plan on xy { outline = rect(46, 40, corner: 6) }
+  pad = extrude(plan, 4)
+  frame seat = place(origin: [0, 0, 4], z: [0, 0, 1], x: [1, 0, 0])
+}

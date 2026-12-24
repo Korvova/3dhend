@@ -1,0 +1,24 @@
+partdown 2
+part "Сервопривод малый" {
+  material "ABS"
+  color "#26282b"
+  bought
+  designation "Feetech STS3032, 6 В, 23.2x12.1x28.5 мм"
+  mass 21 g
+  param length: length = 23.2 in 20..26 "Длина"
+  param width: length = 12.1 in 10..14 "Ширина"
+  param height: length = 28.5 in 24..32 "Высота с диском"
+  // rough: место оси и высота ушей взяты на глаз, сверить с чертежом Feetech
+  param axis_in: length = 6.05 in 5..8 "Ось от края"
+  sketch case_plan on xy(-2) { outline = rect(length, width, center: [length / 2 - axis_in, 0], corner: 1) }
+  // корпус с мотором, редуктором и датчиком угла
+  case = extrude(case_plan, height - 2, down: true)
+  sketch ear_plan on xy(-6) { outline = rect(32, width - 0.1, center: [length / 2 - axis_in, 0], corner: 1) - repeat(circle(d: 2), at: [[length / 2 - axis_in - 14, 0], [length / 2 - axis_in + 14, 0]]) }
+  // уши под винты
+  ears = extrude(ear_plan, 2, down: true)
+  sketch horn_plan on xy(-2.2) { disc = circle(d: 9) }
+  // выходной вал
+  horn = extrude(horn_plan, 2.2)
+  color horn.top "#c9ccd0"
+  frame horn_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
