@@ -1,0 +1,10 @@
+partdown 2
+part "Полка верхней камеры" {
+  material "PETG"
+  color "#55595f"
+  made by print
+  sketch side_view on yz(-16) { outline = polygon([[-228, 505], [-222, 505], [-196, 515.3], [-197.5, 519], [-222, 509.3], [-222, 545], [-228, 545]]) }
+  plate = extrude(side_view, 32)
+  frame seat = place(origin: [0, -208.96, 510.1], z: [0, 0.368, -0.93], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Ось плеча" {
+  material "304 stainless"
+  color "#cfd3d8"
+  made by turn
+  or made by machine
+  param d: length = 8 in 6..10 "Диаметр"
+  sketch plan on xz(-39.5) { outline = circle(d: d) }
+  // ось запрессована в балку и в зубчатый сектор
+  rod = extrude(plan, 61.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

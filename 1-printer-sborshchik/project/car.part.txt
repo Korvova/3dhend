@@ -1,0 +1,25 @@
+partdown 2
+part "Машинка: кузов" {
+  material "PLA"
+  color "#2f6fd6"
+  made by print
+  // Высота 0 это стол.
+  sketch plan on xy(4.5) { outline = rect(100, 44, corner: 3) }
+  body = extrude(plan, 21.5)
+  top_edge = fillet(edges(body.top, body.sides), 2)
+  sketch pocket_plan on xy(26) { outline = rect(44, 28, center: [-4, 0], corner: 3) }
+  // гнездо под шип кабины
+  pocket = cut(pocket_plan, depth: 10)
+  pocket_edge = chamfer(edges(body.top, pocket.walls), 0.4)
+  sketch axle_plan on xz { outline = repeat(circle(d: 4.2), at: [[-28, 10], [28, 10]]) }
+  axle_holes = cut(axle_plan)
+  sketch wing_plan on xz(-16) { outline = polygon([[42, 24], [46, 24], [46, 44], [42, 44]]) }
+  // спойлер, за него машинку держит правая рука
+  wing = extrude(wing_plan, 32)
+  frame wheel_1 = place(origin: [-28, -22, 10], z: [0, -1, 0], x: [1, 0, 0])
+  frame wheel_2 = place(origin: [28, -22, 10], z: [0, -1, 0], x: [1, 0, 0])
+  frame wheel_3 = place(origin: [-28, 22, 10], z: [0, 1, 0], x: [1, 0, 0])
+  frame wheel_4 = place(origin: [28, 22, 10], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck = place(origin: [-4, 0, 26], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,36 @@
+CAD: Setting frame 500 wide (X -250..250), 480 deep (Y -240..240), 560 high. Front open to -Y. Next: frame posts, base, top.
+Talk: change of plan: same look, but now really buildable: real motors with feedback on every arm joint, camera over the bed and one near each gripper, control board and power supply with their own places, so that a neural network can later drive it
+CAD: NEW, a real drivable machine. Base = rounded box X-250..250 Y-240..240 Z0..70 corner 24, light grey, 4 feet, screen front right, red stop button front left; inside: power supply, printer board, Pi computer, 2 servo bus boards, 2 fans, Z motor.
+CAD: Body = 12 thick wall Z70..560, corner 24, front opening X-200..200 Z100..505, side walls with narrow vertical slots Y-150..150 Z110..330, back closed, top open.
+CAD: Spools: blue X10..70 and orange X-70..-10, radius 95, axis along X at Y150 Z625, on one centre stand on back wall, a feeder motor by each.
+CAD: Gantry: Y rails X+-233 Z470; bridge 20x20 along X at Z470 Y160; head 52x48x86 in front of it, nozzle tip Z410 Y125.
+CAD: Gold bed 280x280 top at Z130 (slides Z), carrier to back, 2 rods X+-110 Y200, lead screw X0 Y200, Z70..446. Small tray on bed front Y-178..-146.
+CAD: Arm left (right = mirror): steel rail on side wall X-238..-225 Z394..406 Y-212..188 and a toothed rack under it; carriage plate X-225..-218 with 2 big servos (one drives Y slide, one the shoulder); shoulder pivot X-204 Z400 turns about Y 0..65 deg; flat beam 30 wide 200 long, rail and rack on it, guide ring + small camera at its end.
+CAD: Violet motor pod slides 142 along beam, holds 5 small servos: extend, roll, and 3 cable drums for wrist; black tube dia 12 length 200; silver wrist pitch axis, 14 further jaw axis, two independent jaws 30 long.
+CAD: Pose: left swing 45 deg, jaw axis at X-4 Z237, jaws straight down holding orange taxi cabin; right swing 32 deg, jaw axis X44 Z193, jaws down on the spoiler of a blue toy car (100x44x26 + 4 dark wheels) at bed centre.
+CAD: Bed camera inside top front beam Y-217 Z522, light-curtain strips on both sides of front opening. Now writing exact shapes.
+CAD: Setting up; next checking real servo sizes, then base and body files.
+Talk: settled: servos stay everywhere, no gimbal motors
+Talk: settled: two full arms plus two simple holders by the bed that drive up and clamp the lower part, two servos each, 18 servos in all; free place on the frame for a third arm
+CAD: Person's decision: keep servos everywhere, one per movement (7 per arm: slide, shoulder, extend, turn, bend, each jaw), wrist ones sit in the pod and pull cables through the tube. Layout stands.
+CAD: Shell now 12 mm routed plywood panels, light grey: sides X+-238..250 Y-228..240 Z0..560, front frame X+-250 Y-240..-228 with opening X-200..200 Z100..505, back Y228..240. Floor Z8..14, deck Z70..76, electronics between them.
+CAD: Shoulder: pivot X-200 Z400; 40-tooth gear sector r21 at Y30..36, small gear above it at Z430, big servo behind at Y41..74; slide servo Y30..55 Z331..376. Pod: tube axis 28 in front of beam, 3 cable drums above, roll servo and extend servo at sides. Next: writing arm parts, then frame.
+CAD: One arm is built and moves right. Person's decision: 2 arms + 2 holders (2 servos each, 18 servos in all), place for a third arm kept on the front top beam.
+CAD: Holders: on ears of the bed carrier at X+-165 Y0, big servo under it turns a flat 24-wide arm about Z from parked (pointing +Y, along bed edge) to working (pointing to bed centre); at its end 90 from post a small servo closes two parallel jaws in Y, pads reach X+-50, holding the car's ends 5..13 above the bed. Next: whole machine files.
+CAD: Holder posts moved to X+-190 Y0 on the bed carrier (parked lever points +Y at X160..220, clear of head at +-151); bed travel Z130..408. Next: frame, gantry, bed, electronics, car files.
+Talk: settled: wrists, jaws and holders are 3D printed in filament, with metal hinge pins, thin steel cable and metal arm tubes
+CAD: Person's decision: print our own wrist, jaws, holders and other arm parts in filament on a Bambu Lab P2S; pins, cable and tube stay bought metal. Goes in right after the first save.
+CAD: Holder works. Electronics: supply (-110,-60), printer board (110,-60), small computer (70,60), 2 servo boards (150,45/95), converters (-150/-75,60), fans in back wall X+-60 Z42. Now joining the whole machine; then the picture.
+CAD: Whole machine stands together, 161 bodies; fixing a few drawing errors, then first save.
+CAD: Machine builds clean, 161 bodies, no overlaps; saving the first version now. Next: printable wrist and jaws.
+CAD: First version saved: 1798120884-222d (161 bodies). Next: printable wrist and jaws for Bambu Lab P2S, then motion, clash, reach and strength checks.
+CAD: Person chose a separate add-on station for a P2S; this printer stays a first concept. Here only: printable wrist, jaws, holders, then reach and torque checks. "ARM FILES READY" follows when they build.
+CAD: Printed wrist: sleeve glued over a metal 12x10 tube, fork, link and 2 jaws in PETG, 3 mm steel pins, 3x6x2.5 bearings as cable rollers, about 14 mm across. Bend axis 14 below tube end, jaw axis 16 below that. Tube now 210 long.
+CAD: Safety to warn of: hot nozzle and bed; moving arms pinch; mains supply; meant to help: stop button, light barrier at opening, narrow slots, closed electronics bay.
+CAD: ARM FILES READY in cad-8177/project (both build with no overlaps as posed; motion, reach and force checks still running). Arm: arm.asm + carriage, beam, pod, tube, tube_gear, drum, wrist_base, wrist_link, wrist_pin, jaw, bearing, bushing, camera, servo_big, servo_small, rail, block, rack, slide_pinion, shoulder_shaft, shoulder_gear, shoulder_pinion (.part). Holder: holder.asm + holder_arm, holder_neck, holder_jaw, holder_jaw_far (.part).
+CAD: Arm use: origin is the shoulder axis; target_in / target_down place the jaw hinge, jaws hang straight down, tips 30 lower; along_wall slides it; parked: 1 folds it. Holder origin: turning post, height 0 = table top.
+CAD: Arm motion check found 2 touches; shoulder gears and servo move 3 mm back. Slide drive changes to the small servo (about 15 N steady, 44 N at most, instead of 190 N) so an arm can't press a hand hard. ARM FILES change: carriage, shoulder_shaft, shoulder_gear, shoulder_pinion, wrist_base, arm.asm - copy again after "ARM FILES READY 2".
+CAD: ARM FILES READY 2: same list, copy again from cad-8177/project (carriage, shoulder_shaft, shoulder_gear, shoulder_pinion, pod, wrist_base, holder_arm, arm.asm changed). Every arm and holder joint swept, no parts touch but the two jaws closing on each other. Prints need no supports, except a small patch in holder_arm.
+CAD: Saving second version (printable wrist, holders, weaker slide drive). Then strength of jaw and wrist.
+CAD: Second version saved: 1798121302-90eb. Now strength of jaw and wrist fork, and reach over the table.
+CAD: Fixing findings: holder jaws open to 25.5 at most and get wider rack slots; arm reaches 10 mm higher (tube 200, guide ring at 190); cabin gets a 45 degree underside; jaw gets a thicker root (was factor 1.8, wanted 3). ARM FILES READY 3 follows (jaw, holder_arm, holder.asm, beam, tube, arm.asm change).

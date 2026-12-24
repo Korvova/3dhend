@@ -1,0 +1,19 @@
+partdown 2
+part "Передняя рама" {
+  material "Plywood"
+  color "#d9dbdf"
+  made by router
+  param open_w: length = 400 in 340..420 "Ширина проёма"
+  sketch plan on xz(228) {
+    panel = polygon([[-250, 8], [250, 8], [250, 560], [-250, 560]], corner: 6)
+    window_shape = rect(open_w, 405, center: [0, 302.5], corner: 18)
+    button = circle(d: 22.4, center: [-205, 44])
+    screen = rect(90, 52, center: [170, 42])
+    spare_arm = repeat(circle(d: 4.5), at: grid(center: [-90, 532], count: [2, 2], step: [60, 24]))
+    outline = panel - window_shape - button - screen - spare_arm
+  }
+  // большой проём спереди, четыре отверстия сверху ждут третью руку
+  frame_body = extrude(plan, 12)
+  round_edge = chamfer(edges(frame_body.end), 1.5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 2
+part "Печатная голова" {
+  material "ABS"
+  color "#35383d"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // Начало координат: крепление на каретке, вперёд это минус Y.
+  sketch plan on xy(-46) { outline = rect(52, 44, center: [0, -22], corner: 5) }
+  shell = extrude(plan, 86)
+  sketch low on xy(-24) { outline = rect(40, 30, center: [0, -20], corner: 3) }
+  // место горячего блока, открыто снизу
+  hot_room = cut(low, depth: 22)
+  sketch fan_plan on xz(44) { outline = circle(d: 36, center: [0, 6]) }
+  fan_hole = cut(fan_plan, depth: 10)
+  sketch in_plan on xy(40) { outline = repeat(circle(d: 5), at: [[-10, -24], [10, -24]]) }
+  // два входа: синий и оранжевый пруток
+  filament_in = cut(in_plan, depth: 30)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame way = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail_side = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame nozzle = place(origin: [0, -20, -60], z: [0, 0, 1], x: [1, 0, 0])
+  frame fan = place(origin: [0, -44, 6], z: [0, -1, 0], x: [1, 0, 0])
+}

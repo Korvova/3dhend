@@ -1,0 +1,13 @@
+partdown 2
+part "Лоток для мелочи" {
+  material "PETG"
+  color "#c9ccd1"
+  made by print
+  // Высота 0 это верх стола. Винты и подшипники кладёт сюда человек.
+  sketch plan on xy(-8) { outline = rect(120, 34, center: [0, -165], corner: 4) }
+  block = extrude(plan, 11)
+  sketch pockets on xy(3) { outline = repeat(rect(34, 28, corner: 3), at: row(from: [-38.5, -165], to: [38.5, -165], count: 3)) }
+  // три ячейки, камера видит каждую
+  cells = cut(pockets, depth: 9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

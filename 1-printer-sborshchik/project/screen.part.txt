@@ -1,0 +1,12 @@
+partdown 2
+part "Экран" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#17191c"
+  bought
+  // rough: модель экрана не выбрана
+  designation "Сенсорный экран 3.5 дюйма"
+  sketch plan on xz(236) { outline = rect(89, 51, center: [170, 42], corner: 3) }
+  glass = extrude(plan, 6)
+  color glass.end "#274b7a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

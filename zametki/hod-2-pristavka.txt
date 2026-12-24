@@ -1,0 +1,2 @@
+CAD: Setting up the station. Printer stands X-196..196 Y0..406 Z0..478, door opening X-150..150 Z70..370; station in front of it at -Y. Next: how the arms get to the plate.
+Talk: printer sizes now from the maker: body 392x406x478; door area about 325 wide x 383 high, lower edge 33 above table, hinged on the left seen from the front; plate about 74 above table when lowest (estimate). Door swings out on the left, station stays clear of it

@@ -1,0 +1,52 @@
+partdown 2
+part "Каретка плеча" {
+  material "6061-T6"
+  color "#c9cdd2"
+  made by machine
+  or made by print, material "PETG", warning "Из пластика плечо будет заметно пружинить"
+  // Начало координат: ось плеча. X внутрь машины, Y вдоль стенки.
+  param plate_t: length = 7 in 5..10 "Толщина плиты"
+  param ear_r: length = 13 in 11..15 "Радиус ушей"
+  param gear_gap: length = 30 in 28..32 "Ось шестерни над плечом"
+  let back = -25
+  sketch plate_plan on yz(back) {
+    main = rect(50, 32, center: [1, 0], corner: 4)
+    low = rect(26, 48, center: [43.5, -39], corner: 4)
+    high = rect(24, 62, center: [40, 14], corner: 4)
+    link = rect(44, 28, center: [36, -2], corner: 4)
+    outline = main + low + high + link
+  }
+  // плита стоит на каретке рельса
+  plate = extrude(plate_plan, plate_t)
+  sketch ears_plan on xz(16.5) { outline = circle(r: ear_r) + rect(20, 2 * ear_r, center: [-10, 0]) }
+  // два уха держат ось плеча с обеих сторон
+  ear_front = extrude(ears_plan, 5)
+  sketch ears_back_plan on xz(-21.5) { outline = circle(r: ear_r) + rect(20, 2 * ear_r, center: [-10, 0]) }
+  ear_back = extrude(ears_back_plan, 5)
+  sketch bore_plan on xz { hole_shape = circle(d: 16) }
+  // гнёзда подшипников 8x16x5
+  bearing_bores = cut(bore_plan)
+  sketch wall_plan on xz(-44) { outline = polygon([[-20, 12], [10, 12], [38, 17], [38, 45], [-20, 45]], corner: [0, 0, 4, 4, 0]) }
+  // стенка под привод плеча
+  servo_wall = extrude(wall_plan, 4)
+  sketch horn_plan on xz(-40) { outline = circle(d: 21.5, center: [0, gear_gap]) + repeat(circle(d: 2.4), at: grid(center: [11.6, gear_gap], count: [2, 2], step: [39.2, 18.7])) }
+  horn_window = cut(horn_plan, depth: 4)
+  sketch slide_window on yz(back) { outline = rect(12.7, 23.8, center: [42.5, -40.55]) + repeat(circle(d: 2.2), at: [[42.5, -26.55], [42.5, -54.55]]) }
+  // окно под привод езды вдоль стенки
+  slide_servo_window = cut(slide_window)
+  sketch gear_window on yz(back) { outline = rect(7.6, 17, center: [36, 7.5], corner: 1) }
+  // место для зубчатого сектора, когда рука наклонена
+  sector_window = cut(gear_window)
+  sketch rail_screws on yz(back) { outline = repeat(circle(d: 3.4), at: grid(center: [0, 0], count: [2, 2], step: [20, 20])) }
+  block_screws = cut(rail_screws)
+  sketch cable_slots on yz(back) { outline = repeat(slot(from: [0, -3], to: [0, 3], width: 2.5), at: [[53, -30], [53, -50], [48.5, 38]]) }
+  // прорези под стяжки кабеля
+  cable_ties = cut(cable_slots)
+  frame rail_side = place(origin: [back, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slider = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bearing_front = place(origin: [0, -16.5, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bearing_back = place(origin: [0, 21.5, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame swing_servo = place(origin: [0, 42, gear_gap], z: [0, -1, 0], x: [1, 0, 0])
+  frame slide_servo = place(origin: [-33, 42.5, -35], z: [-1, 0, 0], x: [0, 0, -1])
+}

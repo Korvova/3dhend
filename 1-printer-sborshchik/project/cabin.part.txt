@@ -1,0 +1,21 @@
+partdown 2
+part "Машинка: кабина" {
+  material "PLA"
+  color "#ff7a1a"
+  made by print
+  // Высота 0 это плечо, которое ложится на кузов.
+  sketch peg_plan on xy(-9) { outline = rect(43.4, 27.4, corner: 2.8) }
+  peg = extrude(peg_plan, 9.01)
+  peg_edge = chamfer(edges(peg.bottom, peg.sides), 1.2)
+  sketch foot_plan on xy { outline = rect(46.4, 30.4, corner: 3) }
+  sketch low_plan on xy(2.8) { outline = rect(50, 36, corner: 4) }
+  // скос под 45 градусов печатается без поддержек
+  foot = loft([foot_plan, low_plan])
+  sketch top_plan on xy(20) { outline = rect(34, 30, corner: 4) }
+  cab = loft([low_plan, top_plan])
+  sketch sign_plan on xy(19.9) { outline = rect(4, 24) }
+  // шашечка такси, за неё берётся левая рука
+  sign = extrude(sign_plan, 13.1)
+  frame shoulder = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame grip = place(origin: [2, 0, 26.6], z: [0, 0, 1], x: [1, 0, 0])
+}

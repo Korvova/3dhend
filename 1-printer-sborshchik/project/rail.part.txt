@@ -1,0 +1,18 @@
+partdown 2
+part "Рельс" {
+  material "1018 steel"
+  color "#b4b9bf"
+  bought
+  designation "MGN{wide:mm}, длина {long:mm} мм"
+  param long: length = 400 in 100..500 "Длина"
+  param wide: length = 12 in 7..12 "Ширина"
+  param tall: length = 8 in 5..8 "Высота"
+  param pitch: length = 25 in 15..25 "Шаг винтов"
+  sketch section on yz(-long / 2) { outline = polygon([[-wide / 2, 0], [wide / 2, 0], [wide / 2, tall * 0.35], [wide / 2 - 0.8, tall * 0.5], [wide / 2, tall * 0.7], [wide / 2, tall], [-wide / 2, tall], [-wide / 2, tall * 0.7], [-wide / 2 + 0.8, tall * 0.5], [-wide / 2, tall * 0.35]]) }
+  // шлифованный направляющий рельс
+  bar = extrude(section, long)
+  let count_s = floor(long / pitch)
+  // винты крепления
+  screws = hole(bar.top, at: row(from: [-(count_s - 1) * pitch / 2, 0], to: [(count_s - 1) * pitch / 2, 0], count: count_s), d: wide * 0.29, counterbore_d: wide * 0.5, counterbore_depth: tall * 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

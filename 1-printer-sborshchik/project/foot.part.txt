@@ -1,0 +1,9 @@
+partdown 2
+part "Ножка" {
+  material "TPU 95A"
+  color "#2b2d30"
+  made by print
+  sketch plan on xy { outline = circle(d: 36) }
+  pad = extrude(plan, 8)
+  frame seat = place(origin: [0, 0, 8], z: [0, 0, 1], x: [1, 0, 0])
+}

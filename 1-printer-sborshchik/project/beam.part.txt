@@ -1,0 +1,40 @@
+partdown 2
+part "Балка руки" {
+  material "6061-T6"
+  color "#d5d8dc"
+  made by machine
+  or made by print, material "PETG", warning "Из пластика кончик будет заметно качаться"
+  param reach: length = 190 in 180..220 "До направляющего кольца"
+  param thick: length = 12 in 10..14 "Толщина"
+  param axis_x: length = 28 in 26..32 "Ось трубки от балки"
+  sketch side_view on xz(-13) { outline = circle(d: 24) + rect(thick, reach, center: [0, -reach / 2]) }
+  // балка качается на оси плеча
+  bar = extrude(side_view, 28)
+  sketch bore_plan on xz { outline = circle(d: 8) }
+  shaft_bore = cut(bore_plan)
+  sketch flat_plan on xz { outline = rect(14, 34, center: [thick / 2 + 7, -5]) }
+  // лыска под рельс
+  rail_flat = cut(flat_plan, depth: 19.4, both: true)
+  sketch ring_plan on xy(-reach - 6) {
+    round_part = circle(d: 25, center: [axis_x, 0])
+    link_part = rect(axis_x + thick / 2, 22, center: [axis_x / 2 - thick / 4, 0])
+    cam_part = rect(26, 27.6, center: [axis_x + 23, 0], corner: 3)
+    outline = round_part + link_part + cam_part - circle(d: 14, center: [axis_x, 0])
+  }
+  // кольцо на конце не даёт тонкой трубке качаться
+  ring_body = extrude(ring_plan, 10)
+  sketch cam_pocket_plan on xy(-reach) { outline = rect(24.4, 25.4, center: [axis_x + 23, 0], corner: 1) }
+  // гнездо камеры, она смотрит на щипцы
+  camera_pocket = cut(cam_pocket_plan, depth: 6)
+  sketch cam_cable_plan on xy(-reach + 4) { outline = slot(from: [axis_x + 23, -6], to: [axis_x + 23, 6], width: 5) }
+  camera_cable = cut(cam_cable_plan, depth: 4)
+  sketch lighten_plan on yz { outline = repeat(slot(from: [0, 0], to: [0, -22], width: 6), at: [[-9.8, -34], [-9.8, -72], [-9.8, -110], [-9.8, -148]]) }
+  // окна снимают вес, в них же идёт кабель
+  light_windows = cut(lighten_plan)
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame rail_seat = place(origin: [thick / 2, 0, -82], z: [1, 0, 0], x: [0, 0, 1])
+  frame track = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame rack_seat = place(origin: [0, 16, -26], z: [1, 0, 0], x: [0, 0, -1])
+  frame bush_seat = place(origin: [axis_x, 0, -reach - 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera_seat = place(origin: [axis_x + 23, 0, -reach], z: [0, 0, -1], x: [0, 1, 0])
+}

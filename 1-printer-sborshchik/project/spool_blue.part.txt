@@ -1,0 +1,11 @@
+partdown 2
+part "Катушка пластика" {
+  material "PLA"
+  color "#2f6fd6"
+  bought
+  designation "Катушка пластика 1 кг, 190x60 мм"
+  // Ось вдоль X.
+  sketch half on xz { outline = polygon([[27, -30], [95, -30], [95, -27], [84, -27], [84, 27], [95, 27], [95, 30], [27, 30]]) }
+  reel = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

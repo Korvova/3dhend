@@ -1,0 +1,10 @@
+partdown 2
+part "Линейный подшипник" {
+  material "1018 steel"
+  color "#a9afb6"
+  bought
+  designation "LM12LUU, 12x21x57 мм"
+  sketch plan on xy { outline = circle(d: 21) - circle(d: 12.1) }
+  sleeve = extrude(plan, 57)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

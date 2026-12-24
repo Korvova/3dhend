@@ -1,0 +1,14 @@
+partdown 2
+part "Сопло с нагревателем" {
+  material "360 brass"
+  color "#d09a3a"
+  bought
+  designation "Хотэнд на два прутка, сопло 0.4 мм"
+  sketch half on xz { outline = polygon([[0, 0], [0.6, 0], [3.5, 4], [3.5, 8], [0, 8]]) }
+  tip = revolve(half, axis: y)
+  sketch block_plan on xy(8) { outline = rect(22, 18) }
+  block = extrude(block_plan, 12)
+  sketch neck_plan on xy(20) { outline = circle(d: 7) }
+  neck = extrude(neck_plan, 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

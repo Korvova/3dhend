@@ -1,0 +1,10 @@
+partdown 2
+part "Дно и ножки" {
+  material "Plywood"
+  color "#c9ccd1"
+  made by router
+  sketch plan on xy(8) { outline = rect(476, 456) }
+  panel_body = extrude(plan, 6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame home_mirror = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

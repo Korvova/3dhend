@@ -1,0 +1,15 @@
+partdown 2
+part "Световой барьер" {
+  material "ABS"
+  color "#1f2226"
+  bought
+  // rough: модель не выбрана, шаг лучей и время остановки проверить по паспорту
+  designation "Датчик рук в проёме, планка 380 мм"
+  sketch plan on xy(110) { outline = rect(14, 10, center: [-214, -223]) }
+  strip = extrude(plan, 380)
+  sketch eyes on yz(-207) { outline = repeat(circle(d: 5), at: row(from: [-223, 125], to: [-223, 475], count: 15)) }
+  // глазки: рука в проёме должна остановить моторы
+  eye_marks = cut(eyes, depth: 1)
+  color eye_marks.floor "#d43a3a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

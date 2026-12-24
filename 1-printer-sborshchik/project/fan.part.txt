@@ -1,0 +1,14 @@
+partdown 2
+part "Вентилятор" {
+  material "ABS"
+  color "#202327"
+  bought
+  designation "Вентилятор {size:mm} мм, 24 В"
+  param size: length = 40 in 30..80 "Размер"
+  param thick: length = 10 in 8..25 "Толщина"
+  sketch plan on xy { outline = rect(size, size, corner: 3) - circle(d: size - 3) - repeat(circle(d: 3.2), at: grid(center: [0, 0], count: [2, 2], step: [size * 0.8, size * 0.8])) }
+  shell = extrude(plan, thick)
+  sketch blades on xy(1.5) { outline = circle(d: size * 0.42) + rect(size - 1, 2) + rect(2, size - 1) }
+  rotor = extrude(blades, thick - 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

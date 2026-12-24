@@ -1,0 +1,17 @@
+partdown 2
+part "Полка под столом" {
+  material "Plywood"
+  color "#c9ccd1"
+  made by router
+  sketch plan on xy(70) {
+    panel = rect(476, 456)
+    lift = circle(d: 26, center: [0, 200])
+    rods = repeat(circle(d: 12.2), at: [[-110, 200], [110, 200]])
+    motor = repeat(circle(d: 3.4), at: grid(center: [0, 200], count: [2, 2], step: [31, 31]))
+    cables = repeat(rect(24, 18, corner: 3), at: [[-220, 208], [220, 208], [60, 190]])
+    outline = panel - lift - rods - motor - cables
+  }
+  // закрывает электронику от стола и рук
+  panel_body = extrude(plan, 6)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Верхняя опора валов" {
+  material "6061-T6"
+  color "#aeb4bb"
+  made by machine
+  or made by print, material "PETG"
+  sketch plan on xy(476) { outline = rect(260, 42, center: [0, 207], corner: 3) - repeat(circle(d: 12.05), at: [[-110, 200], [110, 200]]) - circle(d: 8.3, center: [0, 200]) }
+  plate = extrude(plan, 10)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

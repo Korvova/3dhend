@@ -1,0 +1,12 @@
+partdown 2
+part "Полка мотора головы" {
+  material "6061-T6"
+  color "#aeb4bb"
+  made by machine
+  or made by print, material "PETG"
+  sketch plan on xy(496) { outline = rect(66, 52, center: [-205, 202], corner: 3) - circle(d: 23, center: [-190, 204]) - repeat(circle(d: 3.4), at: grid(center: [-190, 204], count: [2, 2], step: [31, 31])) }
+  // держит мотор, который ремнями двигает голову
+  plate = extrude(plan, 5)
+  frame motor = place(origin: [-190, 204, 501], z: [0, 0, -1], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

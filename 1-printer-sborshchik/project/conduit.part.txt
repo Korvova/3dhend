@@ -1,0 +1,10 @@
+partdown 2
+part "Кабельный канал" {
+  material "PETG"
+  color "#55595f"
+  made by print
+  sketch plan on xy(76) { outline = rect(22, 18, center: [-219, 215], corner: 2) - rect(18, 14, center: [-219, 215]) }
+  // провода руки идут отсюда гибкой петлёй к каретке
+  pipe = extrude(plan, 240)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

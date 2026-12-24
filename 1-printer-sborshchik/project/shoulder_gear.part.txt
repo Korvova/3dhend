@@ -1,0 +1,17 @@
+partdown 2
+part "Сектор плеча, 40 зубьев" {
+  material "360 brass"
+  color "#c9a54a"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  param teeth: count = 40 in 30..50 "Зубья полного круга"
+  sketch plan on xz(-39) {
+    wheel = gear(teeth, module: 1)
+    wedge = polygon([[0, 0], [44, 5], [44, 44], [-14, 44]])
+    hub = circle(d: 24)
+    outline = (wheel & wedge) + hub - circle(d: 8)
+  }
+  // вдвое увеличивает силу привода и вдвое уменьшает его люфт
+  sector = extrude(plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

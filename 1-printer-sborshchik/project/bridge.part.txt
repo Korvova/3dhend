@@ -1,0 +1,18 @@
+partdown 2
+part "Мост печатной головы" {
+  material "6061-T6"
+  color "#8d949c"
+  made by machine
+  // Начало координат: середина моста.
+  sketch plan on xy(-10) { outline = rect(410, 20) - repeat(rect(40, 8), at: row(from: [-160, 0], to: [160, 0], count: 7)) }
+  beam = extrude(plan, 20)
+  sketch end_plan on xy(-11.5) { outline = rect(20, 40, center: [-215, 0], corner: 2) + rect(20, 40, center: [215, 0], corner: 2) }
+  // концы стоят на каретках рельсов
+  ends = extrude(end_plan, 23)
+  frame middle = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame left = place(origin: [-225, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right = place(origin: [225, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail_seat = place(origin: [0, -10, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame head_way = place(origin: [0, -23, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

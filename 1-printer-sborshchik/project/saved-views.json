@@ -1,0 +1,1 @@
+{"views": [{"name": "Кисть и моторы", "look": "front", "ghost": true}, {"name": "Электроника", "look": "top", "section": {"axis": "z", "at": 0.09}}, {"name": "Разобрано", "look": "home", "explode": 0.5}]}

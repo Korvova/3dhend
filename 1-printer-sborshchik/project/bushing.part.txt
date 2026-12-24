@@ -1,0 +1,11 @@
+partdown 2
+part "Втулка скольжения" {
+  material "POM" (density: 0.00141 g/mm3)
+  color "#f1efe8"
+  bought
+  designation "Втулка 12x14x10 мм, пластик"
+  sketch plan on xy { outline = circle(d: 14) - circle(d: 12.15) }
+  // трубка в ней скользит и крутится
+  sleeve = extrude(plan, 10)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

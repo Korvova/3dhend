@@ -1,0 +1,18 @@
+partdown 2
+part "Шаговый мотор" {
+  material "1018 steel"
+  color "#26282c"
+  bought
+  designation "NEMA17, 42x42x{long:mm} мм"
+  mass 290 g
+  param long: length = 40 in 20..48 "Длина"
+  sketch plan on xy { outline = rect(42.3, 42.3, corner: 4) }
+  case = extrude(plan, long, down: true)
+  sketch ring_plan on xy { outline = circle(d: 21.8) }
+  collar = extrude(ring_plan, 2)
+  sketch shaft_plan on collar.top { outline = circle(d: 5) }
+  shaft = extrude(shaft_plan, 20)
+  color case.top "#c8ccd1"
+  color shaft.sides "#c8ccd1"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

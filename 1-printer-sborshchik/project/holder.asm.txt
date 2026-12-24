@@ -1,0 +1,25 @@
+partdown 2
+assembly "Держатель" {
+  param turned: angle = 0 in 0..90 "Поворот рычага"
+  param half_open: length = 22 in 17..25.5 "Половина раствора губок"
+  frame post = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_place = place(origin: [0, 0, -14], z: [0, 0, 1], x: [0, 1, 0])
+  frame bearing_place = place(origin: [0, 0, -9], z: [0, 0, 1], x: [1, 0, 0])
+  use turn_servo = part("servo_big.part")
+  joint turn_servo_mount = fixed(servo_place, turn_servo.horn_face, same_way: true)
+  use lever = part("holder_arm.part")
+  joint turn = revolute(post, lever.post, limit: 0..90 deg, at: turned, same_way: true)
+  use neck = part("holder_neck.part")
+  joint neck_mount = fixed(lever.post, neck.seat, same_way: true)
+  use post_bearing = part("bearing.part", bore: 12, outer: 21, thick: 5)
+  joint post_bearing_mount = fixed(bearing_place, post_bearing.seat, same_way: true)
+  use jaw_servo = part("servo_small.part")
+  joint jaw_servo_mount = fixed(lever.jaw_servo, jaw_servo.horn_face, same_way: true)
+  use jaw_near = part("holder_jaw.part")
+  joint clamp = prismatic(lever.jaw_front, jaw_near.seat, limit: 17..25.5, at: half_open, same_way: true)
+  // одна шестерня двигает обе рейки навстречу
+  use jaw_far = part("holder_jaw_far.part")
+  joint clamp_far = prismatic(lever.jaw_back, jaw_far.seat, follows: clamp, ratio: 1, at: half_open, same_way: true)
+  use jaw_wheel = part("slide_pinion.part", teeth: 16, wide: 5.6)
+  joint wheel_turn = revolute(jaw_servo.horn_face, jaw_wheel.seat, follows: clamp, per_turn: -50.265, at: (22 - half_open) / 50.265 * 360 deg, same_way: true)
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Боковая стенка" {
+  material "Plywood"
+  color "#d9dbdf"
+  made by router
+  param thick: length = 12 in 9..18 "Толщина"
+  sketch plan on yz(-250) {
+    panel = polygon([[-228, 8], [240, 8], [240, 560], [-228, 560]])
+    slots = repeat(slot(from: [0, 0], to: [0, 190], width: 9), at: row(from: [-150, 120], to: [150, 120], count: 11))
+    outline = panel - slots
+  }
+  // узкие щели дают воздух, взрослый палец в них проходить не должен
+  panel_body = extrude(plan, thick)
+  sketch rail_holes on yz(-250) { outline = repeat(circle(d: 3.3), at: row(from: [-199.5, 400], to: [175.5, 400], count: 16)) + repeat(circle(d: 3.3), at: row(from: [-187.5, 470], to: [187.5, 470], count: 16)) }
+  // отверстия под рельсы рук и печатной головы
+  rail_screws = cut(rail_holes)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Стойка катушек" {
+  material "PETG"
+  color "#c9ccd1"
+  made by print
+  or made by router, material "Plywood"
+  sketch side_view on yz { outline = polygon([[216, 488], [228, 488], [228, 562], [240, 562], [240, 580], [168, 640], [135, 640], [135, 610], [170, 575], [216, 545]]) }
+  // стоит на задней стенке между катушками
+  post = extrude(side_view, 14, both: true)
+  sketch bar_plan on yz { outline = circle(d: 52, center: [150, 625]) }
+  // общая ось двух катушек
+  bar = extrude(bar_plan, 148, both: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

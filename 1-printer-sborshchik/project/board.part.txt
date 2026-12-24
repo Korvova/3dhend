@@ -1,0 +1,23 @@
+partdown 2
+part "Плата" {
+  material "FR4"
+  color "#1f6b45"
+  bought
+  designation "Плата {long:mm}x{wide:mm} мм"
+  param long: length = 160 in 20..180 "Длина"
+  param wide: length = 100 in 20..120 "Ширина"
+  param rows: count = 5 in 1..10 "Микросхемы в ряд"
+  param chip: length = 12 in 5..30 "Микросхема"
+  param chip_tall: length = 9 in 2..16 "Высота деталей"
+  param legs: length = 6 in 3..12 "Стойки"
+  sketch leg_plan on xy { outline = repeat(circle(d: 5), at: grid(center: [0, 0], count: [2, 2], step: [long - 7, wide - 7])) }
+  standoffs = extrude(leg_plan, legs)
+  sketch plan on xy(legs) { outline = rect(long, wide, corner: 2) }
+  card = extrude(plan, 1.6)
+  sketch chips on card.top { outline = repeat(rect(chip, chip), at: grid(center: [0, 0], count: [rows, 2], step: [(long - chip - 12) / max(rows - 1, 1), wide - chip - 14])) }
+  parts_on = extrude(chips, chip_tall)
+  color parts_on.sides "#26282b"
+  color parts_on.end "#3a3d42"
+  color standoffs.sides "#c9a54a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

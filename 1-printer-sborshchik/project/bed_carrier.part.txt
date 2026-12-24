@@ -1,0 +1,36 @@
+partdown 2
+part "Основание стола" {
+  material "6061-T6"
+  color "#aeb4bb"
+  made by machine
+  // Высота 0 это верх стола.
+  param thick: length = 8 in 6..10 "Толщина"
+  sketch plan on xy(-8 - thick) {
+    main = rect(290, 370, center: [0, 37], corner: 8)
+    ears = rect(408, 50, center: [0, 0], corner: 10)
+    windows = repeat(rect(86, 90, corner: 8), at: grid(center: [0, 0], count: [2, 2], step: [130, 160]))
+    screw = circle(d: 11, center: [0, 200])
+    rods = repeat(circle(d: 21.2), at: [[-110, 200], [110, 200]])
+    outline = main + ears - windows - screw - rods
+  }
+  // несёт стол и две стойки держателей
+  plate = extrude(plan, thick)
+  sketch post_plan on xy(-16) { outline = repeat(rect(28, 50, corner: 6), at: [[-190, 0], [190, 0]]) }
+  posts = extrude(post_plan, 13)
+  sketch low_plan on xy(-9) { outline = repeat(circle(d: 21.8), at: [[-190, 0], [190, 0]]) }
+  horn_room = cut(low_plan, depth: 7)
+  sketch seat_plan on xy(-4) { outline = repeat(circle(d: 21), at: [[-190, 0], [190, 0]]) }
+  // гнёзда подшипников держателей
+  bearing_seats = cut(seat_plan, depth: 5)
+  sketch top_plan on xy(-3) { outline = repeat(circle(d: 15), at: [[-190, 0], [190, 0]]) }
+  top_holes = cut(top_plan, depth: 1)
+  sketch tower_plan on xy(-8) { outline = repeat(rect(32, 28, corner: 4), at: [[-110, 199], [110, 199]]) - repeat(circle(d: 21.2), at: [[-110, 200], [110, 200]]) }
+  // стаканы длинных подшипников держат стол от клевка
+  towers = extrude(tower_plan, 49)
+  frame way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_left = place(origin: [-190, 0, -14], z: [0, 0, 1], x: [0, 1, 0])
+  frame post_right = place(origin: [190, 0, -14], z: [0, 0, 1], x: [0, 1, 0])
+  frame bush_left = place(origin: [-110, 200, -16], z: [0, 0, 1], x: [1, 0, 0])
+  frame bush_right = place(origin: [110, 200, -16], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut = place(origin: [0, 200, -16], z: [0, 0, 1], x: [1, 0, 0])
+}

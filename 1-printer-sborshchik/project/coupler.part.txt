@@ -1,0 +1,10 @@
+partdown 2
+part "Муфта винта" {
+  material "6061-T6"
+  color "#d5d8dc"
+  bought
+  designation "Муфта 5x8 мм, 18x25 мм"
+  sketch plan on xy { outline = circle(d: 18) - circle(d: 8) }
+  sleeve = extrude(plan, 25)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

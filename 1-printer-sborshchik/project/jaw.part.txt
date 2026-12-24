@@ -1,0 +1,29 @@
+partdown 2
+part "Губка щипцов" {
+  material "PETG"
+  color "#b9b0f2"
+  made by print(walls: 5, infill: 60, layer: 0.12)
+  or made by machine, material "304 stainless"
+  // Печатается лёжа на боку: слои идут вдоль пальца, так он крепче.
+  param grip_half: length = 2 in 1..4 "Половина толщины хвата"
+  param grip_angle: angle = 5 in 2..10 "Угол губки на хвате"
+  param long: length = 30 in 24..36 "Длина"
+  let c = cos(grip_angle)
+  let s = sin(grip_angle)
+  let pad_top = [grip_half * c - 16 * s, -grip_half * s - 16 * c]
+  let pad_low = [grip_half * c - long * s, -grip_half * s - long * c]
+  sketch hub_plan on xz(-4.2) { outline = circle(d: 9) + polygon([[-1, 0], [4.5, 0], [5, -4.2], [6.4, -8.8], [0.7, -8]]) }
+  // шкив: тросик тянет губку за обод
+  hub = extrude(hub_plan, 4.1)
+  sketch finger_plan on xz(-4.2) { outline = polygon([[0.7, -5], [5, -4.2], [6.5, -9], [6.5, -15], [pad_low[0] + 2.8, pad_low[1]], pad_low, pad_top, [0.7, -13]]) }
+  // тонкий палец, на хвате его плоскость встаёт ровно по детали
+  finger = extrude(finger_plan, 8.4)
+  sketch pin_plan on xz { outline = circle(d: 3.3) }
+  pin_hole = cut(pin_plan)
+  sketch teeth_plan on xz { outline = repeat(circle(d: 0.7), at: row(from: [pad_low[0] + 1.2 * s, pad_low[1] + 1.2 * c], to: [pad_top[0] - 1.2 * s, pad_top[1] - 1.2 * c], count: 8)) }
+  // насечка против скольжения
+  grip_teeth = cut(teeth_plan)
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame grip = place(origin: [-24 * s, 0, -24 * c], z: [s, 0, c], x: [c, 0, -s])
+  frame print_bed = place(origin: [2, 4.2, -14], z: [0, 1, 0], x: [1, 0, 0])
+}

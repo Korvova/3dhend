@@ -1,0 +1,14 @@
+partdown 2
+part "Кнопка стоп" {
+  material "ABS"
+  color "#c92a2a"
+  bought
+  designation "Аварийная кнопка с фиксацией, 22 мм"
+  sketch neck_plan on xz(200) { outline = circle(d: 22, center: [-205, 44]) }
+  neck = extrude(neck_plan, 41)
+  sketch cap_plan on xz(241) { outline = circle(d: 38, center: [-205, 44]) }
+  // рвёт питание всех моторов сразу
+  cap = extrude(cap_plan, 16)
+  cap_edge = fillet(edges(cap.end), 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Шестерня плеча, 20 зубьев" {
+  material "360 brass"
+  color "#d6b45c"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xz(-39) { outline = gear(20, module: 1, turn: 81 deg, backlash: 0.1) }
+  // стоит на диске привода плеча
+  wheel = extrude(plan, 6)
+  sketch hub_plan on xz(-42) { outline = circle(d: 16) }
+  hub = extrude(hub_plan, 3.5)
+  frame seat = place(origin: [0, 42, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

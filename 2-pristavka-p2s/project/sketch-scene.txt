@@ -1,0 +1,109 @@
+part printer
+box -196 60 0 196 466 478 round 14
+part door
+box -204 -330 40 -196 60 440 round 3
+part base
+box -230 -400 0 230 -20 50 round 14
+part posts
+box 200 -390 50 230 -30 330 round 6 mirror x
+part arms
+rod 200 -200 320 40 -200 150 14 mirror x
+part table
+box -130 -330 50 130 -90 62 round 4
+doing all Sketching
+---
+part printer
+box -196 60 0 196 78 60 round 6
+box -196 60 430 196 78 478 round 6
+box -196 60 0 -170 466 478 round 8 mirror x
+box -196 448 0 196 466 478 round 6
+box -196 60 0 196 466 40 round 8
+box -196 60 466 196 466 478 round 6
+part plate on printer slides z 0 200
+box -128 130 110 128 386 118 round 3
+box -120 386 90 120 440 110
+part gantry on printer
+box -170 250 410 170 266 426
+box -24 214 372 24 262 432 round 6
+rod 0 236 372 0 236 360 6
+part door turns z -200 60 0 0 110
+box -206 -320 44 -198 60 436 round 3
+part base
+box -230 -400 0 230 -20 50 round 18
+box 120 -404 14 200 -398 40 round 2
+part posts
+box 204 -390 50 230 -360 330 round 6 mirror x
+box 204 -60 50 230 -30 330 round 6 mirror x
+part rails
+box 206 -394 330 230 40 350 round 4 mirror x
+part armleft slides y 0 300
+box -206 -240 296 -180 -170 360 round 8
+box -190 -224 250 -150 -186 310 round 8
+rod -170 -205 280 -50 -205 172 12
+rod -50 -205 172 -34 -205 150 9
+rod -34 -205 150 -16 -205 118 5
+part armright slides y 0 300
+box 180 -240 296 206 -170 360 round 8
+box 150 -224 250 190 -186 310 round 8
+rod 170 -205 280 60 -205 160 12
+rod 60 -205 160 44 -205 138 9
+rod 44 -205 138 28 -205 108 5
+part table
+box -130 -330 50 130 -90 62 round 4
+part holders
+box 70 -225 62 120 -185 86 round 4 mirror x
+box 48 -216 70 72 -194 82 round 2 mirror x
+part work
+box -46 -226 62 46 -184 84 round 6
+part mast
+rod 0 -384 50 0 -384 420 12
+rod 0 -384 420 0 -230 440 10
+box -18 -248 424 18 -212 444 round 5
+did Opened the printer and rails
+doing armleft Working out the arms
+---
+part carl slides y 0 190
+box -232 -262 346 -204 -148 372 round 5
+box -226 -240 284 -136 -170 350 round 5
+part beaml on carl slides y 0 200
+rod -150 -392 300 -150 -196 300 16
+part liftl on beaml slides z -60 80
+box -164 -222 276 -136 -190 336 round 5
+part arml on liftl turns y -150 -205 300 -10 45
+rod -150 -205 300 -64 -205 196 12
+part wristl on arml turns y -64 -205 196 -10 50
+rod -64 -205 196 -42 -205 166 9
+rod -42 -205 166 -28 -205 124 5
+part carr slides y 0 190
+box 204 -262 346 232 -148 372 round 5
+box 136 -240 284 226 -170 350 round 5
+part beamr on carr slides y 0 200
+rod 150 -392 300 150 -196 300 16
+part liftr on beamr slides z -60 80
+box 136 -222 276 164 -190 336 round 5
+part armr on liftr turns y 150 -205 300 -45 10
+rod 150 -205 300 64 -205 196 12
+part wristr on armr turns y 64 -205 196 -50 10
+rod 64 -205 196 42 -205 166 9
+rod 42 -205 166 28 -205 124 5
+part gantry on printer slides y -90 60
+box -170 250 410 170 266 426
+part head on gantry slides x -60 60
+box -24 214 372 24 262 432 round 6
+rod 0 236 372 0 236 360 6
+part plate on printer slides z 0 212
+box -128 130 110 128 386 118 round 3
+box -120 386 90 120 440 110
+part holders
+box 70 -225 62 120 -185 86 round 4 mirror x
+part vises slides z 0 1
+box 48 -216 70 72 -194 82 round 2 mirror x
+drop armleft
+drop armright
+drop arms
+drop work
+part bottom
+box -46 -230 62 46 -180 74 round 2
+box -46 -230 74 -28 -180 92
+box 28 -230 74 46 -180 92
+{"title": "Try it", "show": "world", "format": "3.154", "result": "illustrated", "about": "Руки достают деталь и собирают", "place": "workbench", "design": {"fixed": true, "finish": {"bottom": "gloss"}}, "joints": {"plate": {"start": 212}, "gantry": {"start": -60}, "liftl": {"start": 60}, "arml": {"start": 8}, "wristl": {"start": 12}, "liftr": {"start": 60}, "armr": {"start": -8}, "wristr": {"start": -12}}, "props": {"o_bed": {"on": "plate", "at": [0, 175, 130], "opacity": 1, "material": "PLA", "shapes": [{"box": [50, 40, 24], "round": 3, "color": "#f07a1e", "ghost": true}, {"cylinder": [18, 8], "at": [0, 0, 15], "color": "#f07a1e", "ghost": true}]}, "o_arm": {"on": "liftl", "at": [0, -205, 130], "opacity": 0, "material": "PLA", "shapes": [{"box": [50, 40, 24], "round": 3, "color": "#f07a1e", "ghost": true}, {"cylinder": [18, 8], "at": [0, 0, 15], "color": "#f07a1e", "ghost": true}]}, "o_in": {"on": "bottom", "at": [0, -205, 86], "opacity": 0, "material": "PLA", "shapes": [{"box": [50, 40, 24], "round": 3, "color": "#f07a1e", "ghost": true}, {"cylinder": [18, 8], "at": [0, 0, 15], "color": "#f07a1e", "ghost": true}]}}, "camera": {"from": [24, 17], "at": [10, -60, 215], "span": 820}, "scenes": [{"title": "Достал и собрал", "seconds": 11, "expect": [], "steps": [{"t": 0, "for": 0.05, "drive": "plate", "to": 212, "hand": false, "hold": 2.05}, {"t": 0, "for": 0.05, "drive": "gantry", "to": -60, "hand": false, "hold": 0.05}, {"t": 0, "for": 0.05, "drive": "head", "to": 0, "hand": false, "hold": 0.05}, {"t": 0, "for": 0.05, "drive": "door", "to": 0, "hand": false, "hold": 999}, {"t": 0, "for": 0.05, "drive": "vises", "to": 0, "hand": false, "hold": 999}, {"t": 0, "for": 0.05, "drive": "carl", "to": 0, "hand": false, "hold": 2.55}, {"t": 0, "for": 0.05, "drive": "beaml", "to": 0, "hand": false, "hold": 2.95}, {"t": 0, "for": 0.05, "drive": "liftl", "to": 60, "hand": false, "hold": 4.15}, {"t": 0, "for": 0.05, "drive": "arml", "to": 8, "hand": false, "hold": 4.85}, {"t": 0, "for": 0.05, "drive": "wristl", "to": 12, "hand": false, "hold": 4.85}, {"t": 0, "for": 0.05, "drive": "carr", "to": 0, "hand": false, "hold": 2.55}, {"t": 0, "for": 0.05, "drive": "beamr", "to": 0, "hand": false, "hold": 2.95}, {"t": 0, "for": 0.05, "drive": "liftr", "to": 60, "hand": false, "hold": 4.15}, {"t": 0, "for": 0.05, "drive": "armr", "to": -8, "hand": false, "hold": 4.85}, {"t": 0, "for": 0.05, "drive": "wristr", "to": -12, "hand": false, "hold": 4.85}, {"t": 0.1, "for": 0.45, "drive": "head", "to": 22, "hand": false, "hold": 0.05}, {"t": 0.1, "for": 0.45, "drive": "gantry", "to": -75, "hand": false, "hold": 0.05}, {"t": 0.6, "for": 0.45, "drive": "head", "to": -22, "hand": false, "hold": 0.05}, {"t": 0.6, "for": 0.45, "drive": "gantry", "to": -52, "hand": false, "hold": 0.05}, {"t": 1.1, "for": 0.45, "drive": "head", "to": 22, "hand": false, "hold": 0.05}, {"t": 1.1, "for": 0.45, "drive": "gantry", "to": -70, "hand": false, "hold": 0.05}, {"t": 1.6, "for": 0.45, "drive": "head", "to": -22, "hand": false, "hold": 0.05}, {"t": 1.6, "for": 0.45, "drive": "gantry", "to": -60, "hand": false, "hold": 0.05}, {"t": 2.1, "for": 1.1, "drive": "plate", "to": 0, "hand": false, "hold": 999}, {"t": 2.1, "for": 0.7, "drive": "gantry", "to": 50, "hand": false, "hold": 999}, {"t": 2.1, "for": 0.7, "drive": "head", "to": -55, "hand": false, "hold": 999}, {"t": 2.6, "for": 1.3, "drive": "carl", "to": 190, "hand": false, "hold": 2.7}, {"t": 2.6, "for": 1.3, "drive": "carr", "to": 190, "hand": false, "hold": 2.7}, {"t": 3.0, "for": 1.2, "drive": "beaml", "to": 190, "hand": false, "hold": 2.2}, {"t": 3.0, "for": 1.2, "drive": "beamr", "to": 190, "hand": false, "hold": 2.2}, {"t": 4.2, "for": 0.7, "drive": "liftl", "to": 0, "hand": false, "hold": 0.8}, {"t": 4.2, "for": 0.7, "drive": "liftr", "to": 0, "hand": false, "hold": 0.8}, {"t": 4.9, "for": 0.5, "drive": "wristl", "to": 0, "hand": false, "hold": 3.8}, {"t": 4.9, "for": 0.5, "drive": "wristr", "to": 0, "hand": false, "hold": 3.8}, {"t": 4.9, "for": 0.5, "drive": "arml", "to": 0, "hand": false, "hold": 3.8}, {"t": 4.9, "for": 0.5, "drive": "armr", "to": 0, "hand": false, "hold": 3.8}, {"t": 5.5, "for": 0.02, "change": "o_bed", "opacity": 0}, {"t": 5.5, "for": 0.02, "change": "o_arm", "opacity": 1}, {"t": 5.7, "for": 0.7, "drive": "liftl", "to": 50, "hand": false, "hold": 1.6}, {"t": 5.7, "for": 0.7, "drive": "liftr", "to": 50, "hand": false, "hold": 1.6}, {"t": 6.4, "for": 1.2, "drive": "beaml", "to": 0, "hand": false, "hold": 999}, {"t": 6.4, "for": 1.2, "drive": "beamr", "to": 0, "hand": false, "hold": 999}, {"t": 6.6, "for": 1.3, "drive": "carl", "to": 0, "hand": false, "hold": 999}, {"t": 6.6, "for": 1.3, "drive": "carr", "to": 0, "hand": false, "hold": 999}, {"t": 8.0, "for": 1, "drive": "liftl", "to": -42, "hand": false, "hold": 0.7}, {"t": 8.0, "for": 1, "drive": "liftr", "to": -42, "hand": false, "hold": 0.7}, {"t": 9.1, "for": 0.02, "change": "o_arm", "opacity": 0}, {"t": 9.1, "for": 0.02, "change": "o_in", "opacity": 1}, {"t": 9.2, "for": 0.8, "drive": "arml", "to": 25, "hand": false, "hold": 999}, {"t": 9.2, "for": 0.8, "drive": "armr", "to": -25, "hand": false, "hold": 999}, {"t": 9.2, "for": 0.8, "drive": "wristl", "to": 30, "hand": false, "hold": 999}, {"t": 9.2, "for": 0.8, "drive": "wristr", "to": -30, "hand": false, "hold": 999}, {"t": 9.7, "for": 0.8, "drive": "liftl", "to": 50, "hand": false, "hold": 999}, {"t": 9.7, "for": 0.8, "drive": "liftr", "to": 50, "hand": false, "hold": 999}]}]}

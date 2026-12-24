@@ -1,0 +1,12 @@
+partdown 2
+part "Колесо" {
+  material "PLA"
+  color "#2b2d30"
+  made by print
+  sketch plan on xy(0.6) { outline = circle(d: 20) }
+  tyre = extrude(plan, 7)
+  sketch pin_plan on xy(0.6) { outline = circle(d: 4) }
+  // ось входит в кузов
+  pin = extrude(pin_plan, 10, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

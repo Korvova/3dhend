@@ -1,0 +1,15 @@
+partdown 2
+part "Задняя стенка" {
+  material "Plywood"
+  color "#d9dbdf"
+  made by router
+  sketch plan on xz(-240) {
+    panel = polygon([[-238, 8], [238, 8], [238, 560], [-238, 560]])
+    air = repeat(circle(d: 36), at: [[-60, 42], [60, 42]])
+    plug = rect(48, 28, center: [-190, 42])
+    net = rect(20, 16, center: [170, 40])
+    outline = panel - air - plug - net
+  }
+  panel_body = extrude(plan, 12)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
