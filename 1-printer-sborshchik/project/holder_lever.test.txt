@@ -1,0 +1,43 @@
+{
+ "title": "Рычаг держателя толкают вбок",
+ "format": "3.154",
+ "target": 3,
+ "body": "holder_left.lever",
+ "inputs": [
+  "1.9 N m / holder_left.lever.reach"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dfk1ljd2166136261;axis=z;parts=067zc,14,0 0edl1,2,1 2b6rh,2,0 2rha0,1,0 40t0x,3,0 4v8hu,2,0 52p2c,3,0 6f6ai,4,0 6pfkh,1,0 7tmys,4,0 7w25x,3,0 7w3wf,2,0 8fuu8,1,0 8uwzf,2,0 a9fwt,3,0 ac20g,6,0 c0e3i,4,0 cie9w,4,0 ck2p8,1,0 dlee9,7,0 dx5he,1,0 eqj8x,6,0 fhec9,2,0 fmy1b,4,0 fpjj9,2,0 g01b0,2,0 g5eka,2,1 goa1r,6,1 jgpy2,1,0 jipy9,1,0 k8tt8,2,0 lppa0,2,0 m6w5l,2,0 meui1,1,0 mqyj3,4,0 mw6wr,1,0 nhtp4,2,0 pjfs5,1,0 plva5,14,1 ptq6d,2,0 qb1be,1,0 qls5a,2,0 qqin7,1,0 qrqhu,1,1 qusya,6,0 qw76s,2,0 qzfe8,1,0 rfz6d,1,0 rvfg0,1,0 s60n3,1,0 syq3g,1,0 t3b50,7,0 tp2r7,1,0 uzi12,1,0 w7w2x,1,0 xcl3s,2,0 xhws3,2,1 xn93j,1,0 z0tvg,2,0 zk1h7,1,0 znb2c,1,0;0edl1:contact=-12,130,122,130 -15.5,15.5,-8,15.5 3,17,5.1,13;g5eka:contact=-12,130,-11.5,11.5 -15.5,15.5,-11.5,11.5 3,17,3,3;goa1r:contact=-12,130,106,124 -15.5,15.5,-9,9 3,17,5.4,11;plva5:contact=-12,130,93.5,125.4 -15.5,15.5,-6.1,6.1 3,17,11,17;qrqhu:contact=-12,130,-12,130 -15.5,15.5,-15.5,15.5 3,17,3,17;xhws3:contact=-12,130,103.9,130 -15.5,15.5,-15.5,8 3,17,5.1,13;qrqhu:material=6061-T6;1.9 N m / holder_left.lever.reach=16.52174;#=1ujzq2q",
+  "touches": "0=1;0:qrqhu=1;1=1;1:qrqhu=1",
+  "strength": "formed=",
+  "answer": "source=dfk1ljd2166136261;axis=z;solid=4287455417;strength=1425029112;up=[0,0,1];asked=4088655889;seconds=10",
+  "edges": "12vuh7h=x 115~115 102~128 middle min0:108.32 min1:121.68,y 15.5~15.5 15.5~15.5 near min:15.5 min:15.5,z 8~8 3~13.4 median min2:11.4 min:3|rack_slots flat [-1,0,0] from [108.32,6.47,4.8] to [108.32,15.5,11.4] 0t7z-b6gb-100-33wz-kylc-@umi6|rack_slots flat [1,0,0] from [121.68,6.47,4.8] to [121.68,15.5,11.4] 0t7z-eww0-100-ekc3-31d4-@3ele|wheel_room flat [0,0,-1] from [103.62,-15.5,11.4] to [126.38,15.5,11.4] 0t7z-lpm3-62-@6p8q"
+ },
+ "partBox": [
+  [-12,-15.5,3],
+  [130,15.5,17]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Крепёж на вал",
+   "faces": [
+    "bar hole [0,0,1] from [-2.65,-2.65,3] to [2.65,2.65,13.4] 0t7z-nq4e-314-uu1y-pyjr-@vamj"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Деталь вбок и вниз",
+   "faces": [
+    "box flat [0,1,0] from [102,15.5,3] to [128,15.5,13.4] 0t7z-lpm3-77-@e8fn"
+   ],
+   "spot": [115,15.5,8],
+   "newtons": [0,-16.5,-10],
+   "supports": false
+  }
+ ]
+}
