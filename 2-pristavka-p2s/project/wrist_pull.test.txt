@@ -1,0 +1,50 @@
+{
+ "title": "Кисть: тросы и толчок",
+ "format": "3.154",
+ "target": 3,
+ "body": "left.wrist_base",
+ "inputs": [
+  "3 * 0.44 N m / (drum.d / 2)",
+  "10 N * 40 mm / 13.7 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1yviqv02166136261;axis=z;parts=067zc,18,2 0dhtn,1,0 0edl1,2,0 0wlaq,2,0 1rgnp,2,0 4guna,2,0 593qj,2,0 6f6ai,4,0 7tmys,4,0 7w25x,3,0 7w3wf,2,0 89ni1,2,0 8fuu8,3,0 8uwzf,1,0 ac20g,6,0 assng,6,0 c0e3i,6,0 cie9w,6,0 cx4t2,2,0 de7y7,2,0 dlee9,2,0 eqj8x,6,0 fh292,2,0 fmy1b,4,1 fq9pr,2,0 g01b0,2,0 g5eka,2,0 g85z4,2,0 g99y6,1,0 goa1r,4,0 h3m7y,1,1 h99z3,1,0 htf70,1,0 i4l7q,1,0 ibmvv,1,0 imork,2,0 jgpy2,1,0 k8tt8,2,1 kqqbw,2,1 meui1,2,0 narwh,1,0 nhtp4,2,0 ofs0o,1,0 oyuyh,1,0 plva5,12,0 qls5a,2,1 qusya,6,0 rfz6d,1,0 sset3,1,0 t3b50,2,0 tujcp,2,0 uzi12,1,0 xhws3,2,0;067zc:contact=-8.6,8.6,-3,-3,3,3 -8.587,8.587,-5.08,2.58,-2.58,5.08 -20,10,-17,-17,-11,-11;fmy1b:contact=-8.6,8.6,-1.495,1.5 -8.587,8.587,-8.3,8.3 -20,10,-15.499,-12.501;h3m7y:contact=-8.6,8.6,-8.6,8.6 -8.587,8.587,-8.587,8.587 -20,10,-20,10;k8tt8:contact=-8.6,8.6,-7.9,7.9 -8.587,8.587,-6,6 -20,10,-20,-9;kqqbw:contact=-8.6,8.6,-8.6,8.6 -8.587,8.587,8.587,8.587 -20,10,-20,-16.38;qls5a:contact=-8.6,8.6,-6,6 -8.587,8.587,-6,6 -20,10,0,10;qls5a:material=6061-T6;3 * 0.44 N m / (drum.d / 2)=220;10 N * 40 mm / 13.7 mm=29.19708;#=1nn7q5e",
+  "touches": "0=1;0:qls5a=1;1=1;1:067zc=0.25;1:k8tt8=0.58;1:fmy1b=1;2=1;2:k8tt8=0.52;2:fmy1b=1",
+  "strength": "formed=",
+  "answer": "source=d1yviqv02166136261;axis=z;solid=467145481;strength=937158798;up=[0,-0.949,0.314];asked=1910456934;seconds=13"
+ },
+ "partBox": [
+  [-8.6,-8.6,-20],
+  [8.6,8.6,10]
+ ],
+ "partUp": [0,-0.949,0.314],
+ "down": [0,0,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Трубка",
+   "faces": [
+    "sleeve hole [0,0,-1] from [-6.15,-6.15,0.3] to [6.15,6.15,10] 0t7z-bt4j-248-j0bz-@ctlx"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ось спереди",
+   "faces": [
+    "pin_hole hole [0,1,0] from [-1.55,-8.35,-15.55] to [1.55,-5.35,-12.45] 0t7z-m3x4-304-vjci-@b6ca"
+   ],
+   "newtons": [5,5,140],
+   "supports": false
+  },
+  {
+   "name": "Ось сзади",
+   "faces": [
+    "pin_hole hole [0,1,0] from [-1.55,5.35,-15.55] to [1.55,8.35,-12.45] 0t7z-o4ff-304-vjci-@b6ca"
+   ],
+   "newtons": [5,5,80],
+   "supports": false
+  }
+ ]
+}

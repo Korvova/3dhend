@@ -1,13 +1,13 @@
 partdown 2
-part "Шестерня мотора плеча, 20 зубьев" {
+part "Шестерня мотора плеча, 30 зубьев" {
   material "360 brass"
   color "#d6b45c"
   bought
-  designation "Шестерня модуль 1, 20 зубьев, со ступицей, латунь"
+  designation "Шестерня модуль 1, 30 зубьев, со ступицей, латунь"
   // Начало координат: диск мотора, зубья смотрят к трубке.
   sketch hub_plan on xy { outline = circle(d: 17) }
   hub = extrude(hub_plan, 5.8)
-  sketch plan on xy(5.7) { outline = gear(20, module: 1, turn: 9 deg, backlash: 0.1) }
+  sketch plan on xy(5.7) { outline = gear(30, module: 1, turn: 0 deg, backlash: 0.1) }
   wheel = extrude(plan, 6)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

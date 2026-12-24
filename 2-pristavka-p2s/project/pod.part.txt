@@ -2,7 +2,7 @@ partdown 2
 part "Блок моторов кисти" {
   material "PETG"
   color "#6f5fd6"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 5, infill: 100)
   or made by print(process: "SLS"), material "PA12"
   or made by machine, material "6061-T6"
   // Печатается плоской спинкой вниз. Ось плеча проходит через начало высоты, трубка смотрит вниз.
@@ -11,8 +11,15 @@ part "Блок моторов кисти" {
   sketch plate_plan on yz(14) { outline = polygon([[-13, -58], [13, -58], [13, -14], [16.5, -8], [16.5, 8], [-16.5, 8], [-16.5, -8], [-13, -14]]) }
   // спинка, к ней привинчена шестерня плеча
   plate = extrude(plate_plan, wall)
-  sketch axle_plan on yz(16.9) { outline = circle(d: 8.1) + repeat(circle(d: 2.6), at: [[11.5, 3], [-11.5, 3], [9, -8], [-9, -8]]) }
+  sketch pad_plan on yz(16.9) { outline = polygon([[-12.4, -14], [12.4, -14], [12.4, 8], [-12.4, 8]]) }
+  // утолщение под шестерню плеча
+  pad = extrude(pad_plan, 2.1)
+  sketch axle_plan on yz(16.9) { outline = circle(d: 8.1) }
   axle_seat = cut(axle_plan, depth: 3)
+  sketch gear_screw_plan on yz(18.9) { outline = repeat(circle(d: 2.6), at: [[9, 3], [-9, 3], [7, -7], [-7, -7]]) }
+  // винты М3 шестерни плеча
+  gear_screws = cut(gear_screw_plan, depth: 5)
+
   sketch house_plan on xy(-58) { outline = rect(25.5, 25, center: [axis_x, 0], corner: 3) + rect(13.2, 25, center: [20.6, 0]) }
   // корпус двух подшипников трубки, чем дальше они друг от друга, тем меньше люфт на щипцах
   house = extrude(house_plan, 46)

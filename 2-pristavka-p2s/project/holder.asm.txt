@@ -2,6 +2,7 @@ partdown 2
 assembly "Держатель" {
   param turned: angle = 0 in 0..60 "Поворот рычага"
   param half_open: length = 22 in 17..25.5 "Половина раствора губок"
+  // Порядок: держатели уже стоят и раскрыты, рука опускает деталь между ними сверху, потом губки сжимаются.
   frame post = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame servo_place = place(origin: [0, 0, -14], z: [0, 0, 1], x: [0, 1, 0])
   frame bearing_place = place(origin: [0, 0, -9], z: [0, 0, 1], x: [1, 0, 0])

@@ -10,6 +10,12 @@ part "Крышка электроники передняя" {
   sketch slot_plan on yz { outline = repeat(slot(from: [0, -9], to: [0, 9], width: 3), at: row(from: [-350, 40], to: [-240, 40], count: 12)) }
   // щели для воздуха и выход проводов к рукам
   vents = cut(slot_plan)
+  sketch side_exit on yz { outline = rect(14, 12, center: [-224, 22]) }
+  // выходы проводов к рукам, с обеих сторон
+  side_exits = cut(side_exit)
+  sketch front_exit on xz(210) { outline = repeat(rect(16, 12), at: [[-50, 22], [50, 22]]) }
+  // выходы проводов к моторам держателей
+  front_exits = cut(front_exit, depth: 6)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, -287.3, 74], z: [0, 0, 1], x: [1, 0, 0])
 }

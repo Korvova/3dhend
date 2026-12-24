@@ -1,6 +1,6 @@
 partdown 2
 assembly "Приставка с руками к P2S" {
-  param lift: length = 30 in 0..60 "Крышка над коробочкой"
+  param lift: length = 30 in 0..45 "Крышка над коробочкой"
   param pick: length = 0 in 0..60 "Подъём детали с пластины"
   // rough: на какой высоте пластина встаёт после печати, производитель не пишет
   param plate_z: length = 74 in 74..130 "Высота пластины принтера"
@@ -8,7 +8,7 @@ assembly "Приставка с руками к P2S" {
   param plate_in: length = 67 in 55..80 "Пластина от дверцы"
   param part_x: length = 0 in -60..60 "Деталь на пластине, вбок"
   param part_y: length = 128 in 40..190 "Деталь от края пластины"
-  param door_open: angle = 90 in 60..90 "Дверца открыта"
+  param door_open: angle = 90 in 85..90 "Дверца открыта"
   param holders_away: angle = 0 in 0..60 "Держатели отведены"
   let left_z = 137 + lift
   let left_flat = sqrt(392 * 392 - (290 - left_z) * (290 - left_z))
@@ -39,9 +39,10 @@ assembly "Приставка с руками к P2S" {
   joint foot_l1 = fixed(bar_left.foot_1, feet_left[0].seat, same_way: true)
   joint foot_l2 = fixed(bar_left.foot_2, feet_left[1].seat, same_way: true)
   joint foot_l3 = fixed(bar_left.foot_3, feet_left[2].seat, same_way: true)
-  use bumpers = part("bumper.part", copies: 2)
-  joint bumper_r = fixed(bar_right.front_end, bumpers[0].seat, same_way: true)
-  joint bumper_l = fixed(bar_left.front_end, bumpers[1].seat, same_way: true)
+  // уголки приклеены к столу: станцию отодвигают, чтобы закрыть дверцу, и вдвигают на то же место
+  use dock_right = part("dock.part")
+  use dock_left = part("dock.part", mirror: yz)
+  joint dock_right_fixed = fixed(home, dock_right.home, same_way: true)
   use floors = part("floor.part", copies: 3)
   frame floor_1_at = place(origin: [0, -103, 12], z: [0, 0, 1], x: [1, 0, 0])
   frame floor_2_at = place(origin: [0, -287.5, 12], z: [0, 0, 1], x: [1, 0, 0])
@@ -72,6 +73,10 @@ assembly "Приставка с руками к P2S" {
   joint converter_1_mount = fixed(converter_1_at, converters[0].seat, same_way: true)
   frame converter_2_at = place(origin: [45, -260, 16], z: [0, 0, 1], x: [1, 0, 0])
   joint converter_2_mount = fixed(converter_2_at, converters[1].seat, same_way: true)
+
+  use converter_5v = part("board.part", long: 45, wide: 25, rows: 2, chip: 8, chip_tall: 8)
+  frame converter_5v_at = place(origin: [-8, -500, 16], z: [0, 0, 1], x: [1, 0, 0])
+  joint converter_5v_mount = fixed(converter_5v_at, converter_5v.seat, same_way: true)
 
   // Мачта с камерой над столом
   use mast = part("profile.part", long: 484)
@@ -113,6 +118,7 @@ assembly "Приставка с руками к P2S" {
   joint printer_fixed = fixed(home, printer.home, same_way: true)
   joint bar_right_fixed = fixed(home, bar_right.home, same_way: true)
   frame home_mirror = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint dock_left_fixed = fixed(home_mirror, dock_left.home, same_way: true)
   joint bar_left_fixed = fixed(home_mirror, bar_left.home, same_way: true)
   joint table_fixed = fixed(home, table.home, same_way: true)
   joint cover_back_fixed = fixed(home, cover_back.home, same_way: true)

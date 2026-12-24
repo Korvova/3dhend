@@ -1,0 +1,43 @@
+{
+ "title": "Щипцы сжали изо всех сил",
+ "format": "3.154",
+ "target": 3,
+ "body": "left.jaws[0]",
+ "inputs": [
+  "0.44 N m / (drum.d / 2) * 0.8 * 4.5 mm / 24 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1yviqv02166136261;axis=z;parts=067zc,18,0 0dhtn,1,0 0edl1,2,0 0wlaq,2,0 1rgnp,2,0 4guna,2,0 593qj,2,0 6f6ai,4,0 7tmys,3,1 7w25x,3,0 7w3wf,2,0 89ni1,2,0 8fuu8,3,0 8uwzf,2,0 ac20g,6,0 assng,6,0 c0e3i,6,0 cie9w,6,0 cx4t2,2,0 de7y7,2,0 dlee9,2,0 eqj8x,6,0 fh292,2,0 fmy1b,4,1 fq9pr,2,0 g01b0,2,0 g5eka,2,0 g85z4,2,0 g99y6,1,0 goa1r,4,0 h3m7y,1,0 h99z3,1,0 htf70,1,0 i4l7q,1,0 ibmvv,1,0 imork,2,0 jgpy2,1,0 k8tt8,2,1 kqqbw,2,1 meui1,2,0 narwh,1,0 nhtp4,2,0 ofs0o,1,0 oyuyh,1,0 plva5,12,0 qls5a,2,0 qusya,6,0 rfz6d,1,0 sset3,1,0 t3b50,2,0 tujcp,2,0 uzi12,1,0 xhws3,2,0;7tmys:contact=-4.5,6.5,-4.5,5.213 -4.2,4.2,-4.2,4.2 -30.06,4.5,-30.06,4.5;fmy1b:contact=-4.5,6.5,-1.966,1.966 -4.2,4.2,-4.2,4.2 -30.06,4.5,-1.969,1.969;k8tt8:contact=-4.5,6.5,-4.5,6.5 -4.2,4.2,-4.2,4.2 -30.06,4.5,-7.488,4.5;kqqbw:contact=-4.5,6.5,-4.5,6.5 -4.2,4.2,-4.2,4.2 -30.06,4.5,-30.06,-13.841;k8tt8:material=PETG;fmy1b:material=304 stainless;0.44 N m / (drum.d / 2) * 0.8 * 4.5 mm / 24 mm=11;#=1hckzy3",
+  "touches": "0=1;0:k8tt8=1;0:fmy1b=1;0:7tmys=1;1=1;1:7tmys=1;1:kqqbw=1",
+  "strength": "formed=",
+  "answer": "source=d1yviqv02166136261;axis=z;solid=2494035292;strength=696674990;up=[0.087,0,0.996];asked=3060037402;seconds=6",
+  "edges": "xlyi0r=x -0.51~-0.51 -0.55~-0.17 near min:-0.55 max:-0.17,y 0~0 -4.2~4.2 middle min:-4.2 max:4.2,z -29.21~-29.21 -29.21~-28.52 near min:-29.21 min:-29.21"
+ },
+ "partBox": [
+  [-4.5,-4.2,-30.06],
+  [6.5,4.2,4.5]
+ ],
+ "partUp": [0.087,0,0.996],
+ "down": [0,0,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Ось",
+   "faces": [
+    "pin_hole hole [0,1,0] from [-1.65,0.1,-1.65] to [1.65,4.2,1.65] 0t7z-lpm3-314-@b6ca"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Деталь давит",
+   "faces": [
+    "grip_teeth concave [0,1,0] from [-0.55,-4.2,-29.21] to [-0.17,4.2,-28.52] 0t7z-jq2y-157-61ea-w17x-@wxk7"
+   ],
+   "spot": [-0.51,0,-29.21],
+   "newtons": [11,0,0],
+   "supports": false
+  }
+ ]
+}

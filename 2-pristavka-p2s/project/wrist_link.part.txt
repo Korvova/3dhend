@@ -10,7 +10,7 @@ part "Звено кисти" {
   sketch tongue_plan on xz { outline = circle(d: 10) + rect(10, 9, center: [0, -4.5]) - circle(d: pin_d + 0.3) }
   // язычок со шкивом наклона
   tongue = extrude(tongue_plan, 4.6, both: true)
-  sketch neck_plan on xy(-6.5) { outline = rect(14.2, 12) - repeat(circle(d: 1.8), at: [[2.8, 4.3], [-2.8, 4.3], [2.8, -4.3], [-2.8, -4.3]]) }
+  sketch neck_plan on xy(-6.5) { outline = rect(15.8, 12) - repeat(circle(d: 1.8), at: [[2.8, 4.3], [-2.8, 4.3], [2.8, -4.3], [-2.8, -4.3]]) }
   neck = extrude(neck_plan, 4, down: true)
   sketch block_plan on xy(-3.7) { outline = rect(12, 10.3, corner: 1) }
   // толстое основание язычка, скользит между щёк вилки и не даёт кисти завалиться
@@ -19,11 +19,11 @@ part "Звено кисти" {
   tongue_root = fillet(edges(block.top, tongue.sides), 0.6)
   // четыре паза и отверстия: тросики идут от роликов к губкам
   cable_holes = cut(cable_plan, depth: 2.8)
-  sketch side_plan on yz(4.7) { outline = rect(10, drop - 3, center: [0, -(drop + 13) / 2]) }
+  sketch side_plan on yz(4.7) { outline = rect(11, drop - 3, center: [0, -(drop + 13) / 2]) }
   // вилка держит обе губки
-  side_right = extrude(side_plan, 2.4)
-  sketch side_left_plan on yz(-7.1) { outline = rect(10, drop - 3, center: [0, -(drop + 13) / 2]) }
-  side_left = extrude(side_left_plan, 2.4)
+  side_right = extrude(side_plan, 3.2)
+  sketch side_left_plan on yz(-7.9) { outline = rect(11, drop - 3, center: [0, -(drop + 13) / 2]) }
+  side_left = extrude(side_left_plan, 3.2)
   sketch pin_plan on yz { outline = circle(d: pin_d + 0.1, center: [0, -drop]) }
   pin_hole = cut(pin_plan)
   frame pitch = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])

@@ -23,8 +23,11 @@ part "Рабочий стол станции" {
   neck_hole = cut(neck_hole_plan)
   sketch bearing_plan on xy(top_z - 4) { outline = repeat(circle(d: 21), at: [[-post_x, post_y], [post_x, post_y]]) }
   bearing_seat = cut(bearing_plan, depth: 12.1)
-  sketch screw_plan on xy(top_z - 2) { outline = repeat(circle(d: 2.3), at: [[-post_x - 9.35, post_y - 8], [-post_x + 9.35, post_y - 8], [-post_x - 9.35, post_y + 31.2], [-post_x + 9.35, post_y + 31.2], [post_x - 9.35, post_y - 8], [post_x + 9.35, post_y - 8], [post_x - 9.35, post_y + 31.2], [post_x + 9.35, post_y + 31.2]]) }
-  servo_screws = cut(screw_plan, depth: 14.1)
+  sketch screw_plan on xy(top_z) { outline = repeat(circle(d: 2.3), at: [[-post_x - 9.35, post_y - 8], [-post_x + 9.35, post_y - 8], [-post_x - 9.35, post_y + 31.2], [-post_x + 9.35, post_y + 31.2], [post_x - 9.35, post_y - 8], [post_x + 9.35, post_y - 8], [post_x - 9.35, post_y + 31.2], [post_x + 9.35, post_y + 31.2]]) }
+  // винты М2 моторов держателей закручивают сверху, до установки рычагов
+  servo_screws = cut(screw_plan, depth: 16.1)
+  sketch head_plan on xy(top_z) { outline = repeat(circle(d: 4.1), at: [[-post_x - 9.35, post_y - 8], [-post_x + 9.35, post_y - 8], [-post_x - 9.35, post_y + 31.2], [-post_x + 9.35, post_y + 31.2], [post_x - 9.35, post_y - 8], [post_x + 9.35, post_y - 8], [post_x - 9.35, post_y + 31.2], [post_x + 9.35, post_y + 31.2]]) }
+  screw_heads = cut(head_plan, depth: 11)
   leg_screws = hole(legs.bottom, at: [[-80, 186], [80, 186], [-80, 29], [80, 29]], d: 3.4, depth: 14)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame work = place(origin: [0, post_y, top_z], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,12 +1,14 @@
 partdown 2
-part "Барабан тросика" {
+part "Барабан тросика, низ" {
   material "PETG"
   color "#d6b45c"
   made by print(walls: 4, infill: 100, layer: 0.12)
   or made by turn, material "360 brass"
-  param d: length = 12 in 10..16 "Диаметр намотки"
-  sketch half on xz { outline = polygon([[0, 0], [d / 2 + 0.9, 0], [d / 2, 1], [d / 2, 2.6], [d / 2 + 0.6, 3], [d / 2, 3.4], [d / 2, 5], [d / 2 + 0.9, 6], [0, 6]]) }
-  // два ручья: один тросик тянет, другой отпускает
+  param d: length = 12 in 10..14 "Диаметр намотки"
+  // Нижний ручей тянет один тросик, верхняя половинка другой.
+  sketch half on xz { outline = polygon([[0, 0], [d / 2 + 0.9, 0], [d / 2, 1], [d / 2, 2.5], [d / 2 + 0.6, 2.98], [0, 2.98]]) }
   spool = revolve(half, axis: y)
+  sketch holes_plan on xy(2.98) { outline = circle(d: 2.2) + repeat(circle(d: 1.3), at: [[4, 0], [-4, 0]]) }
+  holes = cut(holes_plan)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

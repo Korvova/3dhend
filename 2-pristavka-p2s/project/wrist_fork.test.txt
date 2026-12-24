@@ -1,0 +1,55 @@
+{
+ "title": "Вилка губок",
+ "format": "3.154",
+ "target": 3,
+ "body": "left.wrist_link",
+ "inputs": [
+  "2 * 0.44 N m / (drum.d / 2)"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1yviqv02166136261;axis=z;parts=067zc,18,2 0dhtn,1,0 0edl1,2,0 0wlaq,2,0 1rgnp,2,0 4guna,2,0 593qj,2,0 6f6ai,4,0 7tmys,4,2 7w25x,3,0 7w3wf,2,0 89ni1,2,0 8fuu8,3,0 8uwzf,2,1 ac20g,6,0 assng,6,0 c0e3i,6,0 cie9w,6,0 cx4t2,2,0 de7y7,2,0 dlee9,2,0 eqj8x,6,0 fh292,2,0 fmy1b,4,2 fq9pr,2,0 g01b0,2,0 g5eka,2,0 g85z4,2,0 g99y6,1,0 goa1r,4,0 h3m7y,1,1 h99z3,1,0 htf70,1,0 i4l7q,1,0 ibmvv,1,0 imork,2,0 jgpy2,1,0 k8tt8,1,0 kqqbw,2,0 meui1,2,0 narwh,1,0 nhtp4,2,0 ofs0o,1,0 oyuyh,1,0 plva5,12,0 qls5a,2,0 qusya,6,0 rfz6d,1,0 sset3,1,0 t3b50,2,0 tujcp,2,0 uzi12,1,0 xhws3,2,0;067zc:contact=-7.9,7.9,-3,-3,3,3 -6,6,-5.08,2.58,-2.58,5.08 -21,5,-3,-3,3,3;7tmys:contact=-7.9,7.9,-4.2,-4.2,4.2,4.2 -6,6,-6,-5.414,6,6 -21,5,-21,-21,-10.088,-8.64;8uwzf:contact=-7.9,7.9,-7.9,7.9 -6,6,-6,6 -21,5,-6,5;fmy1b:contact=-7.9,7.9,-7.8,-1.495,1.5,7.8 -6,6,-6,-1.5,1.5,6 -21,5,-17.495,-1.499,-14.505,1.499;h3m7y:contact=-7.9,7.9,-7.9,7.9 -6,6,-6,6 -21,5,-21,5;067zc:material=304 stainless;8uwzf:material=PETG;fmy1b:material=304 stainless;2 * 0.44 N m / (drum.d / 2)=146.6667;#=1lj51w4",
+  "touches": "0=1;0:067zc=0.31;0:8uwzf=1;0:fmy1b=1;1=1;1:8uwzf=1;2=1;2:fmy1b=1;3=1;3:fmy1b=1",
+  "strength": "formed=",
+  "answer": "source=d1yviqv02166136261;axis=z;solid=821854309;strength=1970217233;up=[0,-0.949,0.314];asked=3181987554;seconds=27"
+ },
+ "partBox": [
+  [-7.9,-6,-21],
+  [7.9,6,5]
+ ],
+ "partUp": [0,-0.949,0.314],
+ "down": [0,0,0],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Ось наклона",
+   "faces": [
+    "tongue hole [0,-1,0] from [-1.65,-2.3,-1.65] to [1.65,2.3,1.65] 0t7z-lpm3-314-@huxg"
+   ]
+  },
+  {
+   "name": "Трос наклона",
+   "faces": [
+    "tongue convex [0,-1,0] from [-5,-2.3,0] to [5,2.3,5] 0t7z-lpm3-144-@fut5"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ось губок справа",
+   "faces": [
+    "pin_hole hole [-1,0,0] from [4.7,-1.55,-17.55] to [7.9,1.55,-14.45] 0t7z-s0yb-314-m4k9-@b6ca"
+   ],
+   "newtons": [0,5,73],
+   "supports": false
+  },
+  {
+   "name": "Ось губок слева",
+   "faces": [
+    "pin_hole hole [-1,0,0] from [-7.9,-1.55,-17.55] to [-4.7,1.55,-14.45] 0t7z-m3x4-314-m4k9-@b6ca"
+   ],
+   "newtons": [0,5,73],
+   "supports": false
+  }
+ ]
+}

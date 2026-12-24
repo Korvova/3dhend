@@ -2,7 +2,7 @@ partdown 2
 part "Плечевой кронштейн" {
   material "PETG"
   color "#d5d8dc"
-  made by print(walls: 5, infill: 50)
+  made by print(walls: 6, infill: 100)
   or made by machine, material "6061-T6"
   // Печатается стенкой X = 22 вниз. Ось плеча на высоте 290.
   sketch wall_plan on yz(22) { outline = polygon([[-40, 228], [18, 228], [18, 262], [13, 296], [6, 303], [-6, 303], [-13, 296], [-40, 272]]) }
@@ -15,6 +15,11 @@ part "Плечевой кронштейн" {
   sketch rib_plan on xz(35.5) { outline = polygon([[22, 228], [63, 228], [63, 240], [34, 272], [22, 272]]) }
   // ребро держит стенку от качания
   rib = extrude(rib_plan, 4.5)
+  rib_round = fillet(edges(wall.end, rib.start), 3)
+  sketch rib_front_plan on xz(-13.5) { outline = polygon([[22, 228], [63, 228], [63, 240], [34, 262], [22, 262]]) }
+  // второе ребро, вместе с первым держит кронштейн, когда мотор упёрся
+  rib_front = extrude(rib_front_plan, 4.5, down: true)
+  rib_front_round = fillet(edges(wall.end, rib_front.start), 3)
   sketch bore_plan on yz(52) { outline = circle(d: 11, center: [0, 290]) }
   axle_hole = cut(bore_plan, depth: 30)
   sketch seat_a_plan on yz(27) { outline = circle(d: 16, center: [0, 290]) }

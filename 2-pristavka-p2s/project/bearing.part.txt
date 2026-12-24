@@ -4,7 +4,7 @@ part "Подшипник" {
   color "#c3c8ce"
   bought
   designation "{bore:mm}x{outer:mm}x{thick:mm} мм"
-  param bore: length = 8 in 3..25 "Отверстие"
+  param bore: length = 8 in 3..30 "Отверстие"
   param outer: length = 16 in 6..37 "Снаружи"
   param thick: length = 5 in 2..8 "Толщина"
   sketch plan on xy { outline = circle(d: outer) - circle(d: bore) }

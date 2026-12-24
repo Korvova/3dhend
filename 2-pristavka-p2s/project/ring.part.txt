@@ -3,7 +3,7 @@ part "Кольцо между подшипниками" {
   material "PETG"
   color "#e9e7e0"
   made by print(walls: 4, infill: 100)
-  sketch plan on xy { outline = circle(d: 36.7) - circle(d: 32) }
-  ring_body = extrude(plan, 7)
+  sketch plan on xy { outline = circle(d: 36.7) - circle(d: 33.6) }
+  ring_body = extrude(plan, 13)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

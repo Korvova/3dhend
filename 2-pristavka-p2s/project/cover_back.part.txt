@@ -13,6 +13,9 @@ part "Крышка электроники задняя" {
   sketch slot_plan on yz { outline = repeat(slot(from: [0, -9], to: [0, 9], width: 3), at: row(from: [-500, 40], to: [-390, 40], count: 12)) }
   // щели для воздуха сбоку, чтобы сверху ничего не упало внутрь
   vents = cut(slot_plan)
+  sketch side_exit on yz { outline = rect(14, 12, center: [-519, 22]) }
+  // выходы проводов концевиков и верхней камеры
+  side_exits = cut(side_exit)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, -452.5, 74], z: [0, 0, 1], x: [1, 0, 0])
 }

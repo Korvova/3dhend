@@ -8,10 +8,10 @@ part "Уголок мачты" {
   gusset = extrude(plan, 20)
   sketch pocket_plan on yz(10.1) { outline = polygon([[-535, 495], [-505, 495], [-535, 465]]) }
   // карман под головки винтов
-  pocket = cut(pocket_plan, depth: 14.1)
-  sketch top_hole on xy(500) { outline = circle(d: 5.3, center: [3, -520]) }
+  pocket = cut(pocket_plan, depth: 15.1)
+  sketch top_hole on xy(500) { outline = circle(d: 5.3, center: [0, -520]) }
   screw_up = cut(top_hole, depth: 6)
-  sketch side_hole on xz(540) { outline = circle(d: 5.3, center: [3, 480]) }
+  sketch side_hole on xz(540) { outline = circle(d: 5.3, center: [0, 480]) }
   screw_side = cut(side_hole, depth: 6)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [-10, -520, 480], z: [-1, 0, 0], x: [0, 1, 0])

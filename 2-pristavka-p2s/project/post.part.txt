@@ -17,17 +17,20 @@ part "Стойка руки" {
   sketch seat_plan on xy(218) { outline = circle(d: 37) }
   // гнездо двух подшипников поворота
   bearing_seat = cut(seat_plan, depth: 21)
-  sketch relief_plan on xy(197) { outline = circle(d: 32) }
+  sketch relief_plan on xy(197) { outline = circle(d: 33.4) }
   relief = cut(relief_plan, depth: 1.6)
   sketch horn_plan on xy(195.4) { outline = circle(d: 21.5) + repeat(circle(d: 2.3), at: grid(center: [0, -11.6], count: [2, 2], step: [18.7, 39.2])) }
   // проход вала и винты мотора
   horn_hole = cut(horn_plan, depth: 3.4)
+  sketch driver_plan on xy(218) { outline = repeat(circle(d: 5), at: [[-9.35, -31.2], [9.35, -31.2]]) }
+  // сверху проходит отвёртка к двум задним винтам мотора
+  driver_holes = cut(driver_plan, depth: 22.6)
   foot_screws = hole(body.bottom, at: [[-18.5, -18.5], [18.5, -18.5], [-18.5, 36.5], [18.5, 36.5]], d: 2.6, depth: 14)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame yaw_servo = place(origin: [0, 0, 194], z: [0, 0, 1], x: [0, -1, 0])
   frame yaw = place(origin: [0, 0, 218], z: [0, 0, -1], x: [0, 1, 0])
   frame bearing_low = place(origin: [0, 0, 197], z: [0, 0, 1], x: [1, 0, 0])
-  frame spacer = place(origin: [0, 0, 204], z: [0, 0, 1], x: [1, 0, 0])
-  frame bearing_top = place(origin: [0, 0, 211], z: [0, 0, 1], x: [1, 0, 0])
+  frame spacer = place(origin: [0, 0, 201], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_top = place(origin: [0, 0, 214], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 218], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,63 @@
+{
+ "title": "Плечо: мотор в упор",
+ "format": "3.154",
+ "target": 3,
+ "body": "left.turret",
+ "inputs": [
+  "1.9 N m / 15 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1gg3pb02166136261;axis=z;parts=067zc,18,2 0dhtn,1,0 0edl1,2,0 0wlaq,2,0 1rgnp,2,0 4guna,2,0 593qj,2,1 6f6ai,4,0 7tmys,4,0 7w25x,3,0 7w3wf,2,0 89ni1,2,0 8fuu8,3,0 8uwzf,2,0 ac20g,6,0 assng,6,0 c0e3i,6,1 cie9w,6,0 cx4t2,1,0 de7y7,2,0 dlee9,2,0 eqj8x,6,0 fh292,2,0 fmy1b,4,0 fq9pr,2,1 g01b0,2,1 g5eka,2,0 g85z4,2,0 g99y6,1,0 goa1r,4,0 h3m7y,1,0 h99z3,1,0 htf70,1,0 i4l7q,1,0 ibmvv,1,0 imork,2,1 jgpy2,1,0 k8tt8,2,0 kqqbw,2,0 meui1,2,0 narwh,1,0 nhtp4,2,1 ofs0o,1,0 oyuyh,1,0 plva5,12,0 qls5a,2,0 qusya,6,0 rfz6d,1,0 sset3,1,0 t3b50,2,0 tujcp,2,0 uzi12,1,0 xhws3,2,0;067zc:contact=22,63,22,47,27,52 -40,18,-8,-8,8,8 228,303,282,282,298,298;593qj:contact=22,63,52.1,56.1 -40,18,-10.1,10.1 228,303,279.9,300.1;c0e3i:contact=22,63,26,61 -40,18,-34.2,11 228,303,247.6,272.4;fq9pr:contact=22,63,22,56.2 -40,18,-5,5 228,303,285,295.1;g01b0:contact=22,63,22,22 -40,18,-20.2,18 228,303,269.8,303;imork:contact=22,63,22,63 -40,18,-40,18 228,303,228,228;nhtp4:contact=22,63,22,26 -40,18,-20.2,18 228,303,239.8,280.2;imork:material=PETG;1.9 N m / 15 mm=126.6667;#=1p5za13",
+  "touches": "0=0;1=1;1:067zc=1;2=1;2:067zc=1;3=0.71;3:c0e3i=0.49;3:nhtp4=0.35",
+  "strength": "formed=",
+  "answer": "source=d1gg3pb02166136261;axis=z;solid=3495056895;strength=2573393803;up=[0,0,1];asked=3535380613;seconds=34"
+ },
+ "partBox": [
+  [22,-40,228],
+  [63,18,303]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 60,
+ "clamps": [
+  {
+   "name": "Винты площадки",
+   "faces": [
+    "foot_holes hole [0,0,-1] from [30.3,7.3,228] to [33.7,10.7,233] 0t7z-bkrc-314-wy5p-vuyj-@a3kp",
+    "foot_holes hole [0,0,-1] from [52.3,7.3,228] to [55.7,10.7,233] 0t7z-seke-314-1et0-d4n8-@qz7m",
+    "foot_holes hole [0,0,-1] from [30.3,-29.7,228] to [33.7,-26.3,233] 0t7z-lbb2-314-d4n8-1et0-@gkiz",
+    "foot_holes hole [0,0,-1] from [52.3,-29.7,228] to [55.7,-26.3,233] 0t7z-em1k-314-vuyj-wy5p-@2ays"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ближний подшипник",
+   "faces": [
+    "seat_a hole [-1,0,0] from [22,-8,282] to [27,8,298] 0t7z-lpm3-98-@5c8l"
+   ],
+   "newtons": [0,165,-16],
+   "supports": false
+  },
+  {
+   "name": "Дальний подшипник",
+   "faces": [
+    "seat_b hole [-1,0,0] from [47,-8,282] to [52,8,298] 0t7z-lpm3-98-@cs20"
+   ],
+   "newtons": [0,-38,8],
+   "supports": false
+  },
+  {
+   "name": "Мотор плеча",
+   "faces": [
+    "horn_hole hole [-1,0,0] from [22,-32.35,249.5] to [28,-30.05,251.8] 0t7z-k4dz-314-zjw9-6zid-@giai",
+    "horn_hole hole [-1,0,0] from [22,-32.35,268.2] to [28,-30.05,270.5] 0t7z-u48q-314-yh0p-6zid-@b010",
+    "horn_hole hole [-1,0,0] from [22,6.85,249.5] to [28,9.15,251.8] 0t7z-s1d6-238-6zid-7ohh-@d96x",
+    "horn_hole hole [-1,0,0] from [22,6.85,268.2] to [28,9.15,270.5] 0t7z-i1if-238-6zid-ci3h-@r4aj"
+   ],
+   "newtons": [0,-127,0],
+   "supports": false
+  }
+ ]
+}

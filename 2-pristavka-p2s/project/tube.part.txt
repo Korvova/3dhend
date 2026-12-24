@@ -11,6 +11,6 @@ part "Трубка руки" {
   pipe = extrude(plan, long, down: true)
   frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame gear_seat = place(origin: [0, 0, -11], z: [0, 0, 1], x: [1, 0, 0])
-  frame camera = place(origin: [0, 0, 72 - long], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera = place(origin: [0, 0, 72 - long], z: [0, 0, 1], x: [-1, 0, 0])
   frame tip = place(origin: [0, 0, 2 - long], z: [0, 0, 1], x: [1, 0, 0])
 }

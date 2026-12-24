@@ -1,11 +1,11 @@
 partdown 2
-part "Шестерня плеча, 40 зубьев" {
+part "Шестерня плеча, 30 зубьев" {
   material "360 brass"
   color "#c9a54a"
   bought
-  designation "Шестерня модуль 1, 40 зубьев, отверстие 8 мм, латунь; досверлить 4 отверстия 3.2 мм"
-  sketch plan on yz(14.1) { outline = gear(40, module: 1, turn: 90 deg) - circle(d: 8) - repeat(circle(d: 3.2), at: [[11.5, 3], [-11.5, 3], [9, -8], [-9, -8]]) }
-  // привинчена к блоку моторов, вдвое увеличивает силу мотора
+  designation "Шестерня модуль 1, 30 зубьев, отверстие 8 мм, латунь; досверлить 4 отверстия 3.2 мм"
+  sketch plan on yz(14.1) { outline = gear(30, module: 1, turn: 90 deg) - circle(d: 8) - repeat(circle(d: 3.2), at: [[9, 3], [-9, 3], [7, -7], [-7, -7]]) }
+  // привинчена к блоку моторов; 30 на 30 зубьев: рука давит слабее, деталь 100 г держит с запасом
   wheel = extrude(plan, 6.3)
   sketch hub_plan on yz(20.4) { outline = circle(d: 11) - circle(d: 8) }
   hub = extrude(hub_plan, 1.6)
