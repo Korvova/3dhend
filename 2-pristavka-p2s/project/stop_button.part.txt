@@ -3,7 +3,7 @@ part "Кнопка стоп" {
   material "ABS"
   color "#c92a2a"
   bought
-  designation "Аварийная кнопка с фиксацией, 22 мм"
+  designation "Аварийная кнопка с фиксацией, 22 мм, два размыкающих контакта, не меньше 5 А при 24 В постоянного тока"
   sketch neck_plan on xz(494) { outline = circle(d: 22, center: [-52, 46]) }
   neck = extrude(neck_plan, 41.01)
   sketch cap_plan on xz(535) { outline = circle(d: 38, center: [-52, 46]) }

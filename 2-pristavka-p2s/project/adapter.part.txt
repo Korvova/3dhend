@@ -1,0 +1,13 @@
+partdown 2
+part "Адаптер питания" {
+  material "ABS"
+  color "#1b1d20"
+  bought
+  designation "Адаптер настольный закрытый 24 В 5 А, 120 Вт, штекер 5.5x2.5 мм, Mean Well GST120A24-P1M, 167x67x35 мм"
+  mass 620 g
+  // Стоит на столе рядом со станцией. 220 В есть только внутри него и в его шнуре.
+  sketch plan on xy { outline = rect(67, 167, corner: 6) }
+  case = extrude(plan, 35)
+  case_edge = fillet(edges(case.end), 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

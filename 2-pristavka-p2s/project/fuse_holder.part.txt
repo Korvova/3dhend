@@ -1,0 +1,13 @@
+partdown 2
+part "Держатель предохранителя" {
+  material "ABS"
+  color "#1b1d20"
+  bought
+  designation "Держатель предохранителя 5x20 мм на панель, отверстие 12.5 мм, вставка 5 А"
+  sketch plan on xz(502) { outline = circle(d: 12.3, center: [42, 42]) }
+  neck = extrude(plan, 33.01)
+  sketch cap_plan on xz(535) { outline = circle(d: 16, center: [42, 42]) }
+  // колпачок отвинчивают снаружи, крышку снимать не нужно
+  cap = extrude(cap_plan, 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

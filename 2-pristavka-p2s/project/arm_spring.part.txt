@@ -1,0 +1,19 @@
+partdown 2
+part "Пружина плеча" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Пружина растяжения 0.5x8 мм, длина с петлями около 27 мм, жёсткость около 0.07 Н/мм"
+  // Уравновешивает пустую руку, чтобы без питания она не падала. Нарисована в том положении, где стоит рука.
+  param lean: angle = 72 in 30..105 "Наклон руки"
+  let to_y = 23 - 53.5 * sin(lean) - 7.5 * cos(lean)
+  let to_z = 290 + 53.5 * cos(lean) - 7.5 * sin(lean) - 232
+  let far = sqrt(to_y * to_y + to_z * to_z)
+  let uy = to_y / far
+  let uz = to_z / far
+  let body_long = far - 16
+  coil = tube(along: helix(d: 7.5, pitch: body_long / 21, turns: 21, about: place(origin: [7, -23 + 8 * uy, 232 + 8 * uz], z: [0, uy, uz], x: [1, 0, 0])), d: 0.5)
+  low_hook = tube(along: [[10.75, -23 + 8 * uy, 232 + 8 * uz], [7, -23 + 5 * uy, 232 + 5 * uz], [7, -23, 232]], d: 0.5, bend: 1)
+  top_hook = tube(along: [[10.75, -23 + (far - 8) * uy, 232 + (far - 8) * uz], [7, -23 + (far - 5) * uy, 232 + (far - 5) * uz], [7, -23 + to_y, 232 + to_z]], d: 0.5, bend: 1)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -66,6 +66,10 @@ assembly "Рука" {
   use shoulder_pinion = part("shoulder_pinion.part")
   joint shoulder_wheel = revolute(shoulder_servo.horn_face, shoulder_pinion.seat, follows: shoulder, ratio: 1, at: lean, same_way: true)
 
+  // пружина держит вес пустой руки, мотору остаётся только деталь
+  use shoulder_spring = part("arm_spring.part", lean: lean)
+  joint spring_mount = fixed(turret_base.home, shoulder_spring.home, same_way: true)
+  physics arm_balance = spring(turret_base.spring_hook, pod.spring_hook, rate: 0.07 N/mm, free: 22)
   use roll_servo = part("servo_small.part")
   joint roll_servo_mount = fixed(pod.roll_servo, roll_servo.horn_face, same_way: true)
   use drum_servos = part("servo_small.part", copies: 3)

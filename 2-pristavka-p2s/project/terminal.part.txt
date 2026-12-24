@@ -1,0 +1,12 @@
+partdown 2
+part "Клемма рычажная" {
+  material "PC"
+  color "#e0701c"
+  bought
+  designation "Клемма WAGO 221, до 4 мм2, длина {long:mm} мм (19 мм на 3 провода, 30 мм на 5)"
+  param long: length = 19 in 13..30 "Длина"
+  // приклеены к дну на двустороннюю ленту
+  sketch plan on xy { outline = rect(long, 18.6, corner: 1) }
+  case = extrude(plan, 8.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

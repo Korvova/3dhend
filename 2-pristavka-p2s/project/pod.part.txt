@@ -48,7 +48,11 @@ part "Блок моторов кисти" {
   sketch cheek_back_plan on xz(-9) { outline = rect(35, 44, center: [31.5, 28]) - rect(12.7, 23.8, center: [40, 29.55]) - repeat(circle(d: 1.7), at: [[40, 15.55], [40, 43.55]]) }
   // щека с мотором барабана 2
   cheek_back = extrude(cheek_back_plan, wall)
+  sketch hook_plan on xz(-9) { outline = rect(11, 9, center: [19.5, 53.5]) - circle(d: 3, center: [21, 53.5]) }
+  // ушко пружины, которая держит вес руки без питания
+  hook = extrude(hook_plan, wall)
   frame print_bed = place(origin: [14, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame spring_hook = place(origin: [21, 7.5, 53.5], z: [0, 0, 1], x: [1, 0, 0])
   frame shoulder = place(origin: [axis_x, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
   frame tube_axis = place(origin: [axis_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame low_bearing = place(origin: [axis_x, 0, -58], z: [0, 0, 1], x: [1, 0, 0])
