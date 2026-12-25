@@ -1,14 +1,14 @@
-partdown 2
+partdown 3
 part "Пластина принтера" {
   material "1018 steel"
   color "#a98d3c"
   bought
   designation "Пластина 256x256 мм, входит в принтер"
   // Высота 0 это верх пластины.
-  sketch plan on xy { outline = rect(256, 256, corner: 6) }
-  sheet = extrude(plan, 1, down: true)
-  sketch bed_plan on xy(-1) { outline = rect(256, 250, corner: 6) }
-  heater = extrude(bed_plan, 11, down: true)
+  sketch plan on xy { outline = rect(256 mm, 256 mm, corner: 6 mm) }
+  sheet = extrude(plan, 1 mm, down: true)
+  sketch bed_plan on xy(-1 mm) { outline = rect(256 mm, 250 mm, corner: 6 mm) }
+  heater = extrude(bed_plan, 11 mm, down: true)
   color heater.sides "#2a2c30"
   frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

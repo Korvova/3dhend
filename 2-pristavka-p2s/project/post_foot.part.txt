@@ -1,26 +1,26 @@
-partdown 2
+partdown 3
 part "Подошва руки" {
   material "PETG"
   color "#c9ccd1"
   made by print(walls: 5, infill: 60)
   or made by machine, material "6061-T6"
   // Привинчена к каретке рельса, сзади держит мотор езды. Высота 0 это стол, X = 0 середина рельса.
-  sketch low_plan on xy(25) { outline = rect(27, 48, center: [0, -9], corner: 2) }
+  sketch low_plan on xy(25 mm) { outline = rect(27 mm, 48 mm, center: [0, -9 mm], corner: 2 mm) }
   // узкая часть проходит мимо зубчатой рейки
-  low = extrude(low_plan, 4.01)
-  sketch plate_plan on xy(29) { outline = rect(44, 77, center: [0, -16.5], corner: 3) }
-  plate = extrude(plate_plan, 4)
-  sketch servo_plan on xy(33) { outline = rect(23.8, 12.7, center: [-0.45, -47]) }
+  low = extrude(low_plan, 4.01 mm)
+  sketch plate_plan on xy(29 mm) { outline = rect(44 mm, 77 mm, center: [0, -16.5 mm], corner: 3 mm) }
+  plate = extrude(plate_plan, 4 mm)
+  sketch servo_plan on xy(33 mm) { outline = rect(23.8 mm, 12.7 mm, center: [-0.45 mm, -47 mm]) }
   // окно под мотор езды
   servo_window = cut(servo_plan)
-  ear_holes = hole(plate.top, at: [[-14.45, -47], [13.55, -47]], d: 1.7, depth: 4)
+  ear_holes = hole(plate.top, at: [[-14.45 mm, -47 mm], [13.55 mm, -47 mm]], d: 1.7 mm, depth: 4 mm)
   // винты М3 в каретку
-  block_screws = hole(plate.top, at: grid(center: [0, -9], count: [2, 2], step: [20, 20]), d: 3.4, counterbore_d: 6.4, counterbore_depth: 3.4)
+  block_screws = hole(plate.top, at: grid(center: [0, -9 mm], count: [2, 2], step: [20 mm, 20 mm]), d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 3.4 mm)
   // винты М3 снизу в стойку
-  post_screws = hole(plate.top, at: [[-18.5, 18.5], [18.5, 18.5], [-18.5, -36.5], [18.5, -36.5]], d: 3.4)
+  post_screws = hole(plate.top, at: [[-18.5 mm, 18.5 mm], [18.5 mm, 18.5 mm], [-18.5 mm, -36.5 mm], [18.5 mm, -36.5 mm]], d: 3.4 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame slider = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
-  frame block_top = place(origin: [0, -9, 25], z: [0, 0, 1], x: [0, 1, 0])
-  frame slide_servo = place(origin: [-6, -47, 27], z: [0, 0, -1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, 0, 33], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_top = place(origin: [0, -9 mm, 25 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame slide_servo = place(origin: [-6 mm, -47 mm, 27 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

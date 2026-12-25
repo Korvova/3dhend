@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Камера" {
   material "ABS"
   color "#1f6b45"
@@ -6,13 +6,13 @@ part "Камера" {
   // rough: модель камеры не выбрана, размер платы 25x24 мм принят
   designation "Модуль камеры, плата 25x24 мм"
   mass 6 g
-  sketch board_plan on xy { outline = rect(25, 24, corner: 2) - repeat(circle(d: 2.2), at: [[-10.5, 9], [10.5, 9], [-10.5, -9], [10.5, -9]]) }
+  sketch board_plan on xy { outline = rect(25 mm, 24 mm, corner: 2 mm) - repeat(circle(d: 2.2 mm), at: [[-10.5 mm, 9 mm], [10.5 mm, 9 mm], [-10.5 mm, -9 mm], [10.5 mm, -9 mm]]) }
   // плата камеры
-  board = extrude(board_plan, 1.6)
-  sketch lens_box on board.top { outline = rect(9, 9, corner: 1) }
-  lens_house = extrude(lens_box, 4)
-  sketch lens_plan on lens_house.top { outline = circle(d: 7) }
-  lens = extrude(lens_plan, 3)
+  board = extrude(board_plan, 1.6 mm)
+  sketch lens_box on board.top { outline = rect(9 mm, 9 mm, corner: 1 mm) }
+  lens_house = extrude(lens_box, 4 mm)
+  sketch lens_plan on lens_house.top { outline = circle(d: 7 mm) }
+  lens = extrude(lens_plan, 3 mm)
   color lens_house.sides "#202225"
   color lens.sides "#202225"
   color lens.end "#3b6fd4"

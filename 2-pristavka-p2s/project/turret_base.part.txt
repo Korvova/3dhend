@@ -1,31 +1,31 @@
-partdown 2
+partdown 3
 part "Поворотная площадка" {
   material "PETG"
   color "#c9ccd1"
   made by print(walls: 6, infill: 100)
   or made by machine, material "6061-T6"
   // Печатается площадкой вниз, шейка вверх. Шейка ходит в двух подшипниках 30x37x4.
-  sketch plate_plan on xy(219.5) { outline = polygon([[-15, -15], [22, -40], [63, -40], [63, 18], [22, 18], [-15, 15]]) + circle(d: 38) }
-  plate = extrude(plate_plan, 8.5)
-  sketch step_low_plan on xy(219.6) { outline = circle(d: 32.6) }
+  sketch plate_plan on xy(219.5 mm) { outline = polygon([[-15 mm, -15 mm], [22 mm, -40 mm], [63 mm, -40 mm], [63 mm, 18 mm], [22 mm, 18 mm], [-15 mm, 15 mm]]) + circle(d: 38 mm) }
+  plate = extrude(plate_plan, 8.5 mm)
+  sketch step_low_plan on xy(219.6 mm) { outline = circle(d: 32.6 mm) }
   // опирается только на внутреннее кольцо подшипника
-  step_low = extrude(step_low_plan, 1.6, down: true)
-  sketch neck_plan on xy(218.1) { outline = circle(d: 29.95) }
-  neck = extrude(neck_plan, 20.6, down: true)
+  step_low = extrude(step_low_plan, 1.6 mm, down: true)
+  sketch neck_plan on xy(218.1 mm) { outline = circle(d: 29.95 mm) }
+  neck = extrude(neck_plan, 20.6 mm, down: true)
   // скругление по фаске кольца 0.3 мм: без него слои рвутся в углу
-  neck_round = fillet(edges(step_low.end, neck.sides), 0.3)
-  sketch end_plan on xy(197.6) { outline = circle(d: 20) }
-  neck_end = extrude(end_plan, 3.6, down: true)
+  neck_round = fillet(edges(step_low.end, neck.sides), 0.3 mm)
+  sketch end_plan on xy(197.6 mm) { outline = circle(d: 20 mm) }
+  neck_end = extrude(end_plan, 3.6 mm, down: true)
   // четыре винта М2.5х30 в диск мотора: шейка остаётся сплошной и крепкой
-  horn_screws = hole(plate.top, at: ring(center: [0, 0], d: 14, count: 4), d: 2.8, counterbore_d: 5, counterbore_depth: 6)
-  bracket_screws = hole(plate.top, at: [[32, 9], [54, 9], [32, -28], [54, -28]], d: 3.4)
-  sketch nut_plan on xy(222.6) { outline = repeat(polygon([[3.290, 0.000], [1.645, 2.849], [-1.645, 2.849], [-3.290, 0.000], [-1.645, -2.849], [1.645, -2.849]]), at: [[32, 9], [54, 9], [32, -28], [54, -28]]) }
+  horn_screws = hole(plate.top, at: ring(center: [0, 0], d: 14 mm, count: 4), d: 2.8 mm, counterbore_d: 5 mm, counterbore_depth: 6 mm)
+  bracket_screws = hole(plate.top, at: [[32 mm, 9 mm], [54 mm, 9 mm], [32 mm, -28 mm], [54 mm, -28 mm]], d: 3.4 mm)
+  sketch nut_plan on xy(222.6 mm) { outline = repeat(polygon([[3.290 mm, 0.000], [1.645 mm, 2.849 mm], [-1.645 mm, 2.849 mm], [-3.290 mm, 0.000], [-1.645 mm, -2.849 mm], [1.645 mm, -2.849 mm]]), at: [[32 mm, 9 mm], [54 mm, 9 mm], [32 mm, -28 mm], [54 mm, -28 mm]]) }
   // гнёзда под гайки М3 снизу, чтобы они не задевали стойку
-  nut_seats = cut(nut_plan, depth: 3.2)
+  nut_seats = cut(nut_plan, depth: 3.2 mm)
   // винт М3, за него цепляется пружина плеча
-  spring_screw = hole(plate.top, at: [7, -23], d: 2.5, depth: 7)
-  frame spring_hook = place(origin: [7, -23, 232], z: [0, 0, 1], x: [1, 0, 0])
-  frame yaw = place(origin: [0, 0, 218], z: [0, 0, -1], x: [0, 1, 0])
+  spring_screw = hole(plate.top, at: [7 mm, -23 mm], d: 2.5 mm, depth: 7 mm)
+  frame spring_hook = place(origin: [7 mm, -23 mm, 232 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame yaw = place(origin: [0, 0, 218 mm], z: [0, 0, -1], x: [0, 1, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, 0, 228], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 228 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

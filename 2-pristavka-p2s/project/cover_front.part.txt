@@ -1,21 +1,21 @@
-partdown 2
+partdown 3
 part "Крышка электроники передняя" {
   material "PETG"
   color "#d5d8dc"
   made by print(walls: 3, infill: 20)
-  sketch plan on xy(16.2) { outline = rect(176, 164.6, center: [0, -287.3]) }
-  body = extrude(plan, 57.8)
-  sketch in_plan on xy(71) { outline = rect(170, 161.7, center: [0, -288.85]) }
-  room = cut(in_plan, depth: 54.9)
-  sketch slot_plan on yz { outline = repeat(slot(from: [0, -9], to: [0, 9], width: 3), at: row(from: [-350, 40], to: [-240, 40], count: 12)) }
+  sketch plan on xy(16.2 mm) { outline = rect(176 mm, 164.6 mm, center: [0, -287.3 mm]) }
+  body = extrude(plan, 57.8 mm)
+  sketch in_plan on xy(71 mm) { outline = rect(170 mm, 161.7 mm, center: [0, -288.85 mm]) }
+  room = cut(in_plan, depth: 54.9 mm)
+  sketch slot_plan on yz { outline = repeat(slot(from: [0, -9 mm], to: [0, 9 mm], width: 3 mm), at: row(from: [-350 mm, 40 mm], to: [-240 mm, 40 mm], count: 12)) }
   // щели для воздуха и выход проводов к рукам
   vents = cut(slot_plan)
-  sketch side_exit on yz { outline = rect(14, 12, center: [-224, 22]) }
+  sketch side_exit on yz { outline = rect(14 mm, 12 mm, center: [-224 mm, 22 mm]) }
   // выходы проводов к рукам, с обеих сторон
   side_exits = cut(side_exit)
-  sketch front_exit on xz(210) { outline = repeat(rect(16, 12), at: [[-50, 22], [50, 22]]) }
+  sketch front_exit on xz(210 mm) { outline = repeat(rect(16 mm, 12 mm), at: [[-50 mm, 22 mm], [50 mm, 22 mm]]) }
   // выходы проводов к моторам держателей
-  front_exits = cut(front_exit, depth: 6)
+  front_exits = cut(front_exit, depth: 6 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, -287.3, 74], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -287.3 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

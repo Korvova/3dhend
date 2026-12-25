@@ -1,16 +1,16 @@
-partdown 2
+partdown 3
 part "Трубка руки" {
   material "6061-T6"
   color "#aab0b7"
   bought
   designation "Алюминиевая трубка 12x10 мм, длина {long:mm} мм"
-  param long: length = 364 in 300..420 "Длина"
-  param d: length = 12 in 10..14 "Диаметр"
-  sketch plan on xy(2) { outline = circle(d: d) - circle(d: d - 2) }
+  param long: length = 364 mm in 300..420 mm "Длина"
+  param d: length = 12 mm in 10..14 mm "Диаметр"
+  sketch plan on xy(2 mm) { outline = circle(d: d) - circle(d: d - 2 mm) }
   // внутри идут шесть тросиков
   pipe = extrude(plan, long, down: true)
   frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame gear_seat = place(origin: [0, 0, -11], z: [0, 0, 1], x: [1, 0, 0])
-  frame camera = place(origin: [0, 0, 72 - long], z: [0, 0, 1], x: [-1, 0, 0])
-  frame tip = place(origin: [0, 0, 2 - long], z: [0, 0, 1], x: [1, 0, 0])
+  frame gear_seat = place(origin: [0, 0, -11 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera = place(origin: [0, 0, 72 mm - long], z: [0, 0, 1], x: [-1, 0, 0])
+  frame tip = place(origin: [0, 0, 2 mm - long], z: [0, 0, 1], x: [1, 0, 0])
 }

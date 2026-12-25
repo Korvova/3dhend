@@ -1,13 +1,13 @@
-partdown 2
+partdown 3
 part "Шестерня поворота трубки" {
   material "PETG"
   color "#e9e7e0"
-  made by print(walls: 4, infill: 100, layer: 0.12)
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
   or made by machine, material "360 brass"
   param teeth: count = 24 in 16..40 "Зубья"
-  param bore: length = 12 in 3..12 "Отверстие"
-  sketch plan on xy { outline = gear(teeth, module: 0.8, backlash: 0.08) - circle(d: bore) }
+  param bore: length = 12 mm in 3..12 mm "Отверстие"
+  sketch plan on xy { outline = gear(teeth, module: 0.8 mm, backlash: 0.08 mm) - circle(d: bore) }
   // крутит трубку вокруг своей оси
-  wheel = extrude(plan, 6)
+  wheel = extrude(plan, 6 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,18 +1,18 @@
-partdown 2
+partdown 3
 part "Уголок мачты" {
   material "PETG"
   color "#c9ccd1"
   made by print(walls: 5, infill: 50)
   // Печатается лёжа на боку.
-  sketch plan on yz(-10) { outline = polygon([[-540, 500], [-490, 500], [-490, 494], [-534, 450], [-540, 450]]) }
-  gusset = extrude(plan, 20)
-  sketch pocket_plan on yz(10.1) { outline = polygon([[-535, 495], [-505, 495], [-535, 465]]) }
+  sketch plan on yz(-10 mm) { outline = polygon([[-540 mm, 500 mm], [-490 mm, 500 mm], [-490 mm, 494 mm], [-534 mm, 450 mm], [-540 mm, 450 mm]]) }
+  gusset = extrude(plan, 20 mm)
+  sketch pocket_plan on yz(10.1 mm) { outline = polygon([[-535 mm, 495 mm], [-505 mm, 495 mm], [-535 mm, 465 mm]]) }
   // карман под головки винтов
-  pocket = cut(pocket_plan, depth: 15.1)
-  sketch top_hole on xy(500) { outline = circle(d: 5.3, center: [0, -520]) }
-  screw_up = cut(top_hole, depth: 6)
-  sketch side_hole on xz(540) { outline = circle(d: 5.3, center: [0, 480]) }
-  screw_side = cut(side_hole, depth: 6)
+  pocket = cut(pocket_plan, depth: 15.1 mm)
+  sketch top_hole on xy(500 mm) { outline = circle(d: 5.3 mm, center: [0, -520 mm]) }
+  screw_up = cut(top_hole, depth: 6 mm)
+  sketch side_hole on xz(540 mm) { outline = circle(d: 5.3 mm, center: [0, 480 mm]) }
+  screw_side = cut(side_hole, depth: 6 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [-10, -520, 480], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [-10 mm, -520 mm, 480 mm], z: [-1, 0, 0], x: [0, 1, 0])
 }

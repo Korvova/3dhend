@@ -1,13 +1,13 @@
-partdown 2
+partdown 3
 part "Голова принтера" {
   material "ABS"
   color "#d9dce0"
   bought
   designation "Голова Bambu Lab P2S, входит в принтер, форма условная"
   // Сопло примерно на 330 мм над столом. Перед работой рук отъезжает назад.
-  sketch plan on xy(340) { outline = rect(60, 54, center: [-105, 320], corner: 6) }
-  shell_body = extrude(plan, 60)
-  sketch tip on xz(-320) { outline = polygon([[-110, 340.01], [-100, 340.01], [-103, 330], [-107, 330]]) }
-  nozzle = extrude(tip, 5, both: true)
+  sketch plan on xy(340 mm) { outline = rect(60 mm, 54 mm, center: [-105 mm, 320 mm], corner: 6 mm) }
+  shell_body = extrude(plan, 60 mm)
+  sketch tip on xz(-320 mm) { outline = polygon([[-110 mm, 340.01 mm], [-100 mm, 340.01 mm], [-103 mm, 330 mm], [-107 mm, 330 mm]]) }
+  nozzle = extrude(tip, 5 mm, both: true)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

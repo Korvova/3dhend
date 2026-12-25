@@ -1,17 +1,17 @@
-partdown 2
+partdown 3
 part "Дверца принтера" {
   material "glass" (density: 0.0025 g/mm3)
   color "#9fb3c4"
   bought
   designation "Дверца Bambu Lab P2S, входит в принтер"
   // Размеры сняты с фото производителя, точность около 5 мм. Петли слева.
-  param wide: length = 326 in 310..340 "Ширина дверцы"
-  param low: length = 33 in 25..45 "Низ дверцы"
-  param top: length = 416 in 400..425 "Верх дверцы"
-  sketch plan on xz(0.5) { outline = rect(wide, top - low, center: [wide / 2, (top + low) / 2], corner: 8) }
-  glass = extrude(plan, 5)
-  sketch grip_plan on xz(5.5) { outline = rect(12, 60, center: [wide - 16, 243], corner: 4) }
-  handle = extrude(grip_plan, 12)
+  param wide: length = 326 mm in 310..340 mm "Ширина дверцы"
+  param low: length = 33 mm in 25..45 mm "Низ дверцы"
+  param top: length = 416 mm in 400..425 mm "Верх дверцы"
+  sketch plan on xz(0.5 mm) { outline = rect(wide, top - low, center: [wide / 2, (top + low) / 2], corner: 8 mm) }
+  glass = extrude(plan, 5 mm)
+  sketch grip_plan on xz(5.5 mm) { outline = rect(12 mm, 60 mm, center: [wide - 16 mm, 243 mm], corner: 4 mm) }
+  handle = extrude(grip_plan, 12 mm)
   color handle.sides "#26282b"
   color handle.end "#26282b"
   frame hinge = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])

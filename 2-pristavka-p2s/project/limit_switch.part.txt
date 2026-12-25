@@ -1,14 +1,14 @@
-partdown 2
+partdown 3
 part "Концевик" {
   material "ABS"
   color "#1b1d20"
   bought
   designation "Микровыключатель 20x6x10 мм с лапкой"
   // По нему рука находит своё место после включения.
-  sketch plan on xy(12) { outline = rect(6, 20, center: [10.6, -552]) }
-  case = extrude(plan, 10)
-  sketch lever_plan on yz(8.6) { outline = polygon([[-542.5, 13], [-541.5, 13], [-537.2, 21], [-537.7, 21], [-542.5, 14]]) }
-  lever = extrude(lever_plan, 4)
+  sketch plan on xy(12 mm) { outline = rect(6 mm, 20 mm, center: [10.6 mm, -552 mm]) }
+  case = extrude(plan, 10 mm)
+  sketch lever_plan on yz(8.6 mm) { outline = polygon([[-542.5 mm, 13 mm], [-541.5 mm, 13 mm], [-537.2 mm, 21 mm], [-537.7 mm, 21 mm], [-542.5 mm, 14 mm]]) }
+  lever = extrude(lever_plan, 4 mm)
   color lever.sides "#c9ccd0"
-  frame home = place(origin: [0, -287, 12], z: [0, 0, 1], x: [0, 1, 0])
+  frame home = place(origin: [0, -287 mm, 12 mm], z: [0, 0, 1], x: [0, 1, 0])
 }

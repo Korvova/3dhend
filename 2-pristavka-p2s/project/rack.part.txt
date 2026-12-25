@@ -1,18 +1,18 @@
-partdown 2
+partdown 3
 part "Зубчатая рейка" {
   material "PETG"
   color "#e9e7e0"
-  made by print(walls: 4, infill: 100, layer: 0.12)
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
   or made by machine, material "360 brass"
   param teeth: count = 53 in 10..120 "Число зубьев"
-  param wide: length = 6 in 4..16 "Ширина"
-  param back: length = 3 in 2..10 "Толщина под зубом"
+  param wide: length = 6 mm in 4..16 mm "Ширина"
+  param back: length = 3 mm in 2..10 mm "Толщина под зубом"
   let step = pi
   let long = teeth * step
   sketch side_view on xy {
-    bar = rect(long, back - 1.24, center: [long / 2, -(back + 1.24) / 2])
-    tooth = polygon([[-1.24, -1.35], [1.24, -1.35], [0.42, 1], [-0.42, 1]])
-    row_teeth = repeat(tooth, at: row(from: [step / 2, 0], to: [long - step / 2, 0], count: teeth))
+    bar = rect(long * 1 mm, back - 1.24 mm, center: [long / 2 * 1 mm, -(back + 1.24 mm) / 2])
+    tooth = polygon([[-1.24 mm, -1.35 mm], [1.24 mm, -1.35 mm], [0.42 mm, 1 mm], [-0.42 mm, 1 mm]])
+    row_teeth = repeat(tooth, at: row(from: [step / 2 * 1 mm, 0], to: [(long - step / 2) * 1 mm, 0], count: teeth))
     outline = bar + row_teeth
   }
   // зубья модуля 1, как у покупных шестерён

@@ -1,0 +1,44 @@
+partdown 3
+part "Кронштейн держателя" {
+  material "PETG"
+  color "#8f82e6"
+  made by print(walls: 5, infill: 50, supports: true)
+  or made by machine, material "6061-T6"
+  // Стоит на столе неподвижно. Высота 0 это верх стола, X смотрит к середине стола.
+  param reach: length = 40 mm in 40..42 mm "До шестерни губок"
+  // весь низ плоский: он лежит на столе и он же ложится на пластину принтера
+  sketch foot_plan on xy { outline = rect(reach + 27 mm, 31 mm, center: [(reach + 3 mm) / 2, 0], corner: 2 mm) }
+  // основание и коробка, в которой ездят две рейки, одним куском
+  foot = extrude(foot_plan, 13.4 mm)
+  sketch post_plan on xy(13 mm) { outline = rect(39 mm, 18 mm, center: [reach - 5.55 mm, 0], corner: 2 mm) }
+  // держит уши мотора губок
+  servo_post = extrude(post_plan, 4 mm)
+  sketch slot_plan on xy(11.4 mm) { outline = rect(4.7 mm, 60 mm, center: [reach + 9.03 mm, 0]) + rect(4.7 mm, 60 mm, center: [reach - 9.03 mm, 0]) }
+  // пазы под рейки
+  rack_slots = cut(slot_plan, depth: 6.6 mm)
+  sketch wheel_plan on xy(11.4 mm) { outline = circle(d: 18.6 mm, center: [reach, 0]) }
+  // шестерню вставляют снизу, до установки на стол
+  wheel_room = cut(wheel_plan, depth: 11.5 mm)
+  sketch servo_room_plan on xy(17 mm) { outline = rect(23.8 mm, 12.7 mm, center: [reach - 5.55 mm, 0]) }
+  // сюда садится мотор губок
+  servo_room = cut(servo_room_plan, depth: 4.2 mm)
+  sketch horn_room_plan on xy(13 mm) { outline = circle(d: 10 mm, center: [reach, 0]) }
+  // проход вала мотора
+  horn_room = cut(horn_room_plan, depth: 4 mm)
+  sketch screw_plan on xy(13.4 mm) { outline = repeat(circle(d: 3.4 mm), at: [[9 mm, 11 mm], [9 mm, -11 mm]]) }
+  // два винта М3 в стол, отвёртка подходит сверху
+  table_screws = cut(screw_plan, depth: 13.5 mm)
+  sketch head_plan on xy(13.4 mm) { outline = repeat(circle(d: 6.4 mm), at: [[9 mm, 11 mm], [9 mm, -11 mm]]) }
+  // головки утоплены
+  screw_heads = cut(head_plan, depth: 3.4 mm)
+  sketch pin_plan on xy(7 mm) { outline = repeat(circle(d: 4.2 mm), at: [[-7 mm, 11 mm], [-7 mm, -11 mm]]) }
+  // стальные штифты в столе не дают кронштейну повернуться
+  pin_holes = cut(pin_plan, depth: 7.1 mm)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame jaw_servo = place(origin: [reach, 0, 11 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame jaw_front = place(origin: [reach + 8 mm, 0, 5.1 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame jaw_back = place(origin: [reach - 8 mm, 0, 5.1 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  frame pin_1 = place(origin: [-7 mm, 11 mm, -10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_2 = place(origin: [-7 mm, -11 mm, -10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [21 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

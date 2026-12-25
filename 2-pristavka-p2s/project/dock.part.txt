@@ -1,11 +1,11 @@
-partdown 2
+partdown 3
 part "Уголок причала" {
   material "PETG"
   color "#6f5fd6"
   made by print(walls: 4, infill: 60)
   // Стоит на столе на двусторонней ленте, принтер не трогает. Полоса основания упирается в него торцом и боком.
-  param play: length = 0.3 in 0.1..0.6 "Зазор сбоку"
-  sketch plan on xy { outline = polygon([[87, -9.8], [135 + play, -9.8], [135 + play, -100], [142, -120], [149, -120], [149, -1], [87, -1]]) }
-  corner_block = extrude(plan, 11.5)
+  param play: length = 0.3 mm in 0.1..0.6 mm "Зазор сбоку"
+  sketch plan on xy { outline = polygon([[87 mm, -9.8 mm], [135 mm + play, -9.8 mm], [135 mm + play, -100 mm], [142 mm, -120 mm], [149 mm, -120 mm], [149 mm, -1 mm], [87 mm, -1 mm]]) }
+  corner_block = extrude(plan, 11.5 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

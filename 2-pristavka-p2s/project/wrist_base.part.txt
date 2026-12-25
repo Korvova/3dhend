@@ -1,26 +1,26 @@
-partdown 2
+partdown 3
 part "Основание кисти" {
   material "PETG"
   color "#6f5fd6"
-  made by print(walls: 5, infill: 100, layer: 0.12)
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
   or made by machine, material "6061-T6"
   // Начало координат: торец трубки. Печатается муфтой вниз, без поддержек.
-  param tube_d: length = 12 in 10..14 "Трубка снаружи"
-  param glue: length = 0.15 in 0.1..0.3 "Зазор под клей"
-  param drop: length = 14 in 13..16 "До оси наклона"
-  param pin_d: length = 3 in 2..4 "Стальная ось"
-  sketch half on xz { outline = polygon([[tube_d / 2 + glue, 10], [8.6, 10], [8.6, -3.5], [3.2, -3.5], [3.2, -2.65], [tube_d / 2 + glue, 0.3]]) }
+  param tube_d: length = 12 mm in 10..14 mm "Трубка снаружи"
+  param glue: length = 0.15 mm in 0.1..0.3 mm "Зазор под клей"
+  param drop: length = 14 mm in 13..16 mm "До оси наклона"
+  param pin_d: length = 3 mm in 2..4 mm "Стальная ось"
+  sketch half on xz { outline = polygon([[tube_d / 2 + glue, 10 mm], [8.6 mm, 10 mm], [8.6 mm, -3.5 mm], [3.2 mm, -3.5 mm], [3.2 mm, -2.65 mm], [tube_d / 2 + glue, 0.3 mm]]) }
   // муфта надета на трубку и вклеена, трубка упирается в конус
   sleeve = revolve(half, axis: y)
-  sketch ear_plan on xz(5.35) { outline = circle(d: 12, center: [0, -drop]) + rect(12, drop - 2, center: [0, -(drop + 2) / 2]) }
+  sketch ear_plan on xz(5.35 mm) { outline = circle(d: 12 mm, center: [0, -drop]) + rect(12 mm, drop - 2 mm, center: [0, -(drop + 2 mm) / 2]) }
   // вилка держит ось наклона
-  ear_front = extrude(ear_plan, 3)
-  sketch ear_back_plan on xz(-8.35) { outline = circle(d: 12, center: [0, -drop]) + rect(12, drop - 2, center: [0, -(drop + 2) / 2]) }
-  ear_back = extrude(ear_back_plan, 3)
-  sketch pin_plan on xz { outline = circle(d: pin_d + 0.1, center: [0, -drop]) }
+  ear_front = extrude(ear_plan, 3 mm)
+  sketch ear_back_plan on xz(-8.35 mm) { outline = circle(d: 12 mm, center: [0, -drop]) + rect(12 mm, drop - 2 mm, center: [0, -(drop + 2 mm) / 2]) }
+  ear_back = extrude(ear_back_plan, 3 mm)
+  sketch pin_plan on xz { outline = circle(d: pin_d + 0.1 mm, center: [0, -drop]) }
   // ось сидит туго здесь и свободно в звене
   pin_hole = cut(pin_plan)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame pitch = place(origin: [0, 0, -drop], z: [0, 1, 0], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, 0, 10], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Шестерня на рейку" {
   material "360 brass"
   color "#d6b45c"
   made by machine
   or made by print, material "PETG"
   param teeth: count = 20 in 10..24 "Зубья"
-  param wide: length = 7 in 4..10 "Ширина"
-  sketch plan on xy { outline = gear(teeth, module: 1, backlash: 0.1) }
+  param wide: length = 7 mm in 4..10 mm "Ширина"
+  sketch plan on xy { outline = gear(teeth, module: 1 mm, backlash: 0.1 mm) }
   // катится по зубчатой рейке
   wheel = extrude(plan, wide)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

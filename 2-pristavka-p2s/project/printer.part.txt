@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Bambu Lab P2S" {
   material "ABS"
   color "#3a3d42"
@@ -6,24 +6,24 @@ part "Bambu Lab P2S" {
   designation "Bambu Lab P2S, покупной, не переделывается"
   mass 14900 g
   // Размеры корпуса с сайта Bambu Lab: 392x406x478 мм. Перёд на Y = 0, низ на столе.
-  param wide: length = 392 in 380..400 "Ширина принтера"
-  param deep: length = 406 in 390..420 "Глубина принтера"
-  param tall: length = 478 in 460..490 "Высота принтера"
+  param wide: length = 392 mm in 380..400 mm "Ширина принтера"
+  param deep: length = 406 mm in 390..420 mm "Глубина принтера"
+  param tall: length = 478 mm in 460..490 mm "Высота принтера"
   // rough: чистый проём за стеклом снят с фото и прикинут, проверить линейкой
-  param open_wide: length = 304 in 260..330 "Ширина проёма"
-  param open_low: length = 42 in 30..80 "Низ проёма над столом"
-  param open_top: length = 407 in 340..420 "Верх проёма над столом"
-  sketch base_plan on xy { outline = rect(wide, deep, center: [0, deep / 2], corner: 10) }
+  param open_wide: length = 304 mm in 260..330 mm "Ширина проёма"
+  param open_low: length = 42 mm in 30..80 mm "Низ проёма над столом"
+  param open_top: length = 407 mm in 340..420 mm "Верх проёма над столом"
+  sketch base_plan on xy { outline = rect(wide, deep, center: [0, deep / 2], corner: 10 mm) }
   body = extrude(base_plan, tall)
-  sketch room_plan on xz { outline = rect(open_wide, open_top - open_low, center: [0, (open_top + open_low) / 2], corner: 6) }
+  sketch room_plan on xz { outline = rect(open_wide, open_top - open_low, center: [0, (open_top + open_low) / 2], corner: 6 mm) }
   // камера печати, видна через открытую дверцу
-  room = cut(room_plan, depth: deep - 40)
-  room_edge = chamfer(edges(body.front, room.walls), 1)
-  sketch screen_plan on xz { outline = rect(90, 34, center: [-120, 446], corner: 4) }
+  room = cut(room_plan, depth: deep - 40 mm)
+  room_edge = chamfer(edges(body.front, room.walls), 1 mm)
+  sketch screen_plan on xz { outline = rect(90 mm, 34 mm, center: [-120 mm, 446 mm], corner: 4 mm) }
   // экран над дверцей, место условное
-  screen = extrude(screen_plan, 2)
+  screen = extrude(screen_plan, 2 mm)
   color screen.end "#16181b"
   color room.walls "#6d737a"
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame hinge = place(origin: [-open_wide / 2 - 11, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame hinge = place(origin: [-open_wide / 2 - 11 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

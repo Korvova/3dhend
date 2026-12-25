@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Гнездо 24 В" {
   material "ABS"
   color "#1b1d20"
   bought
   designation "Гнездо питания 5.5x2.5 мм на панель, отверстие 12 мм, не меньше 5 А"
-  sketch plan on xz(517) { outline = circle(d: 11.8, center: [66, 42]) }
-  neck = extrude(plan, 18.01)
-  sketch lip_plan on xz(535) { outline = circle(d: 15, center: [66, 42]) - circle(d: 5.6, center: [66, 42]) }
-  lip = extrude(lip_plan, 2)
+  sketch plan on xz(517 mm) { outline = circle(d: 11.8 mm, center: [66 mm, 42 mm]) }
+  neck = extrude(plan, 18.01 mm)
+  sketch lip_plan on xz(535 mm) { outline = circle(d: 15 mm, center: [66 mm, 42 mm]) - circle(d: 5.6 mm, center: [66 mm, 42 mm]) }
+  lip = extrude(lip_plan, 2 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

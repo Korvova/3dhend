@@ -1,39 +1,39 @@
-partdown 2
+partdown 3
 part "Плечевой кронштейн" {
   material "PETG"
   color "#d5d8dc"
   made by print(walls: 6, infill: 100)
   or made by machine, material "6061-T6"
   // Печатается стенкой X = 22 вниз. Ось плеча на высоте 290.
-  sketch wall_plan on yz(22) { outline = polygon([[-40, 228], [18, 228], [18, 262], [13, 296], [6, 303], [-6, 303], [-13, 296], [-40, 272]]) }
-  wall = extrude(wall_plan, 6)
-  sketch house_plan on yz(28) { outline = circle(d: 26, center: [0, 290]) }
+  sketch wall_plan on yz(22 mm) { outline = polygon([[-40 mm, 228 mm], [18 mm, 228 mm], [18 mm, 262 mm], [13 mm, 296 mm], [6 mm, 303 mm], [-6 mm, 303 mm], [-13 mm, 296 mm], [-40 mm, 272 mm]]) }
+  wall = extrude(wall_plan, 6 mm)
+  sketch house_plan on yz(28 mm) { outline = circle(d: 26 mm, center: [0, 290 mm]) }
   // труба с двумя подшипниками оси плеча
-  house = extrude(house_plan, 24)
-  sketch foot_plan on xy(228) { outline = rect(41, 58, center: [42.5, -11]) }
-  foot = extrude(foot_plan, 5)
-  sketch rib_plan on xz(35.5) { outline = polygon([[22, 228], [63, 228], [63, 240], [34, 272], [22, 272]]) }
+  house = extrude(house_plan, 24 mm)
+  sketch foot_plan on xy(228 mm) { outline = rect(41 mm, 58 mm, center: [42.5 mm, -11 mm]) }
+  foot = extrude(foot_plan, 5 mm)
+  sketch rib_plan on xz(35.5 mm) { outline = polygon([[22 mm, 228 mm], [63 mm, 228 mm], [63 mm, 240 mm], [34 mm, 272 mm], [22 mm, 272 mm]]) }
   // ребро держит стенку от качания
-  rib = extrude(rib_plan, 4.5)
-  rib_round = fillet(edges(wall.end, rib.start), 3)
-  sketch rib_front_plan on xz(-13.5) { outline = polygon([[22, 228], [63, 228], [63, 240], [34, 262], [22, 262]]) }
+  rib = extrude(rib_plan, 4.5 mm)
+  rib_round = fillet(edges(wall.end, rib.start), 3 mm)
+  sketch rib_front_plan on xz(-13.5 mm) { outline = polygon([[22 mm, 228 mm], [63 mm, 228 mm], [63 mm, 240 mm], [34 mm, 262 mm], [22 mm, 262 mm]]) }
   // второе ребро, вместе с первым держит кронштейн, когда мотор упёрся
-  rib_front = extrude(rib_front_plan, 4.5, down: true)
-  rib_front_round = fillet(edges(wall.end, rib_front.start), 3)
-  sketch bore_plan on yz(52) { outline = circle(d: 11, center: [0, 290]) }
-  axle_hole = cut(bore_plan, depth: 30)
-  sketch seat_a_plan on yz(27) { outline = circle(d: 16, center: [0, 290]) }
-  seat_a = cut(seat_a_plan, depth: 5)
-  sketch seat_b_plan on yz(52) { outline = circle(d: 16, center: [0, 290]) }
-  seat_b = cut(seat_b_plan, depth: 5)
-  sketch horn_plan on yz(28) { outline = circle(d: 23, center: [0, 260]) + repeat(circle(d: 2.3), at: grid(center: [-11.6, 260], count: [2, 2], step: [39.2, 18.7])) }
+  rib_front = extrude(rib_front_plan, 4.5 mm, down: true)
+  rib_front_round = fillet(edges(wall.end, rib_front.start), 3 mm)
+  sketch bore_plan on yz(52 mm) { outline = circle(d: 11 mm, center: [0, 290 mm]) }
+  axle_hole = cut(bore_plan, depth: 30 mm)
+  sketch seat_a_plan on yz(27 mm) { outline = circle(d: 16 mm, center: [0, 290 mm]) }
+  seat_a = cut(seat_a_plan, depth: 5 mm)
+  sketch seat_b_plan on yz(52 mm) { outline = circle(d: 16 mm, center: [0, 290 mm]) }
+  seat_b = cut(seat_b_plan, depth: 5 mm)
+  sketch horn_plan on yz(28 mm) { outline = circle(d: 23 mm, center: [0, 260 mm]) + repeat(circle(d: 2.3 mm), at: grid(center: [-11.6 mm, 260 mm], count: [2, 2], step: [39.2 mm, 18.7 mm])) }
   // вал мотора плеча и его винты
-  horn_hole = cut(horn_plan, depth: 6)
-  foot_holes = hole(foot.top, at: [[32, 9], [54, 9], [32, -28], [54, -28]], d: 3.4)
+  horn_hole = cut(horn_plan, depth: 6 mm)
+  foot_holes = hole(foot.top, at: [[32 mm, 9 mm], [54 mm, 9 mm], [32 mm, -28 mm], [54 mm, -28 mm]], d: 3.4 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame shoulder = place(origin: [0, 0, 290], z: [1, 0, 0], x: [0, 0, 1])
-  frame servo = place(origin: [26, 0, 260], z: [-1, 0, 0], x: [0, -1, 0])
-  frame bearing_a = place(origin: [22, 0, 290], z: [1, 0, 0], x: [0, 1, 0])
-  frame bearing_b = place(origin: [47, 0, 290], z: [1, 0, 0], x: [0, 1, 0])
-  frame print_bed = place(origin: [22, 0, 260], z: [-1, 0, 0], x: [0, 1, 0])
+  frame shoulder = place(origin: [0, 0, 290 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame servo = place(origin: [26 mm, 0, 260 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame bearing_a = place(origin: [22 mm, 0, 290 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bearing_b = place(origin: [47 mm, 0, 290 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [22 mm, 0, 260 mm], z: [-1, 0, 0], x: [0, 1, 0])
 }

@@ -1,10 +1,10 @@
-partdown 2
+partdown 3
 part "Ось плеча" {
   material "304 stainless"
   color "#cfd3d8"
   bought
   designation "Вал стальной 8 мм, длина 45 мм"
-  sketch plan on yz(11.2) { outline = circle(d: 8) }
-  rod = extrude(plan, 45)
+  sketch plan on yz(11.2 mm) { outline = circle(d: 8 mm) }
+  rod = extrude(plan, 45 mm)
   frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
 }

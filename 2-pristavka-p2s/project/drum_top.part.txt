@@ -1,21 +1,21 @@
-partdown 2
+partdown 3
 part "Барабан тросика, верх" {
   material "PETG"
   color "#e6cb7d"
-  made by print(walls: 4, infill: 100, layer: 0.12)
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
   or made by turn, material "360 brass"
-  param d: length = 12 in 10..14 "Диаметр намотки"
+  param d: length = 12 mm in 10..14 mm "Диаметр намотки"
   // Натяжитель: ослабить два винта М1.6, повернуть эту половинку, выбрать слабину, зажать.
-  sketch half on xz { outline = polygon([[0, 3.02], [d / 2 + 0.6, 3.02], [d / 2, 3.5], [d / 2, 5], [d / 2 + 0.9, 6], [0, 6]]) }
+  sketch half on xz { outline = polygon([[0, 3.02 mm], [d / 2 + 0.6 mm, 3.02 mm], [d / 2, 3.5 mm], [d / 2, 5 mm], [d / 2 + 0.9 mm, 6 mm], [0, 6 mm]]) }
   spool = revolve(half, axis: y)
-  sketch slots_plan on xy(6) {
-    band = circle(d: 9.8) - circle(d: 6.2)
-    wedge = polygon([[0, 0], [7, 3.3], [7, -3.3]]) + polygon([[0, 0], [-7, 3.3], [-7, -3.3]])
-    outline = (band & wedge) + circle(d: 2.2)
+  sketch slots_plan on xy(6 mm) {
+    band = circle(d: 9.8 mm) - circle(d: 6.2 mm)
+    wedge = polygon([[0, 0], [7 mm, 3.3 mm], [7 mm, -3.3 mm]]) + polygon([[0, 0], [-7 mm, 3.3 mm], [-7 mm, -3.3 mm]])
+    outline = (band & wedge) + circle(d: 2.2 mm)
   }
   slots = cut(slots_plan)
-  sketch key_plan on xy(6) { outline = repeat(circle(d: 1.6), at: [[0, 4], [0, -4]]) }
+  sketch key_plan on xy(6 mm) { outline = repeat(circle(d: 1.6 mm), at: [[0, 4 mm], [0, -4 mm]]) }
   // отверстия под ключ, чтобы натянуть
-  key_holes = cut(key_plan, depth: 2)
+  key_holes = cut(key_plan, depth: 2 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

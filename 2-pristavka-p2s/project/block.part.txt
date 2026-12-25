@@ -1,19 +1,19 @@
-partdown 2
+partdown 3
 part "Каретка рельса" {
   material "1018 steel"
   color "#8f959c"
   bought
   designation "MGN{rail:mm}H"
-  param rail: length = 12 in 7..12 "Рельс"
-  param long: length = 45.4 in 20..50 "Длина"
-  param wide: length = 27 in 15..30 "Ширина"
-  param total: length = 13 in 7..14 "Высота с рельсом"
-  param gap: length = 3 in 1..4 "Просвет снизу"
-  param tall: length = 8 in 5..8 "Высота рельса"
-  sketch section on yz(-long / 2) { outline = rect(wide, total - gap, center: [0, (total + gap) / 2], corner: 0.8) - rect(rail + 0.4, tall + 0.3, center: [0, (tall + 0.3) / 2]) }
+  param rail: length = 12 mm in 7..12 mm "Рельс"
+  param long: length = 45.4 mm in 20..50 mm "Длина"
+  param wide: length = 27 mm in 15..30 mm "Ширина"
+  param total: length = 13 mm in 7..14 mm "Высота с рельсом"
+  param gap: length = 3 mm in 1..4 mm "Просвет снизу"
+  param tall: length = 8 mm in 5..8 mm "Высота рельса"
+  sketch section on yz(-long / 2) { outline = rect(wide, total - gap, center: [0, (total + gap) / 2], corner: 0.8 mm) - rect(rail + 0.4 mm, tall + 0.3 mm, center: [0, (tall + 0.3 mm) / 2]) }
   // шариковая каретка, едет по рельсу без качания
   body = extrude(section, long)
-  taps = hole(body.top, at: grid(center: [0, 0], count: [2, 2], step: [long * 0.44, wide * 0.74]), d: rail * 0.21, depth: 2.5)
+  taps = hole(body.top, at: grid(center: [0, 0], count: [2, 2], step: [long * 0.44, wide * 0.74]), d: rail * 0.21, depth: 2.5 mm)
   color body.start "#2f8f5b"
   color body.end "#2f8f5b"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

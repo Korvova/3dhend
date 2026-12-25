@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Пример: коробочка" {
   material "PLA"
   color "#2f6fd6"
   made by print(walls: 3, infill: 15)
   // Пробная сборка для рук. Высота 0 это стол.
-  sketch plan on xy { outline = rect(40, 44, corner: 3) }
-  body = extrude(plan, 26)
-  top_edge = fillet(edges(body.top, body.sides), 1.5)
-  sketch pocket_plan on xy(26) { outline = circle(d: 34) }
-  pocket = cut(pocket_plan, depth: 23)
+  sketch plan on xy { outline = rect(40 mm, 44 mm, corner: 3 mm) }
+  body = extrude(plan, 26 mm)
+  top_edge = fillet(edges(body.top, body.sides), 1.5 mm)
+  sketch pocket_plan on xy(26 mm) { outline = circle(d: 34 mm) }
+  pocket = cut(pocket_plan, depth: 23 mm)
   // фаска направляет крышку, если рука промахнулась
-  pocket_edge = chamfer(edges(body.top, pocket.walls), 1.2)
+  pocket_edge = chamfer(edges(body.top, pocket.walls), 1.2 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,19 +1,19 @@
-partdown 2
+partdown 3
 part "Пример: крышка" {
   material "PLA"
   color "#ff7a1a"
   made by print(walls: 3, infill: 15)
   // Печатается пробкой вниз. Круглая, поэтому рука ставит её под любым углом.
-  sketch peg_plan on xy(-6) { outline = circle(d: 33.4) }
-  peg = extrude(peg_plan, 6.01)
-  peg_edge = chamfer(edges(peg.bottom, peg.sides), 1.2)
-  sketch cone_low on xy { outline = circle(d: 33.4) }
-  sketch cone_top on xy(3) { outline = circle(d: 39) }
+  sketch peg_plan on xy(-6 mm) { outline = circle(d: 33.4 mm) }
+  peg = extrude(peg_plan, 6.01 mm)
+  peg_edge = chamfer(edges(peg.bottom, peg.sides), 1.2 mm)
+  sketch cone_low on xy { outline = circle(d: 33.4 mm) }
+  sketch cone_top on xy(3 mm) { outline = circle(d: 39 mm) }
   cone = loft([cone_low, cone_top])
-  sketch rim_plan on xy(2.99) { outline = circle(d: 39) }
-  rim = extrude(rim_plan, 2.5)
-  sketch sign_plan on xy(5.4) { outline = rect(4, 20) }
+  sketch rim_plan on xy(2.99 mm) { outline = circle(d: 39 mm) }
+  rim = extrude(rim_plan, 2.5 mm)
+  sketch sign_plan on xy(5.4 mm) { outline = rect(4 mm, 20 mm) }
   // ручка под щипцы
-  sign = extrude(sign_plan, 16)
+  sign = extrude(sign_plan, 16 mm)
   frame shoulder = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
