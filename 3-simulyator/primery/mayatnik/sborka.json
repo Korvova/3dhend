@@ -1,0 +1,34 @@
+{
+ "name": "Маятник",
+ "units": "mm",
+ "material": "PLA",
+ "parts": [
+  {
+   "file": "1-osnovanie.stl",
+   "assembled_mm": [
+    0,
+    0,
+    0.0
+   ],
+   "order": 1
+  },
+  {
+   "file": "2-stojka.stl",
+   "assembled_mm": [
+    0,
+    0,
+    6.0
+   ],
+   "order": 2
+  },
+  {
+   "file": "3-mayatnik.stl",
+   "assembled_mm": [
+    0,
+    0,
+    17.473205080756887
+   ],
+   "order": 3
+  }
+ ]
+}
