@@ -1,0 +1,10 @@
+partdown 3
+part "Концевик головки" {
+  material "ABS"
+  color "#1b1d20"
+  bought
+  designation "Микровыключатель 20x6x10 мм с лапкой"
+  sketch plan on xy { outline = rect(6 mm, 20 mm) }
+  case = extrude(plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

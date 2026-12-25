@@ -1,0 +1,14 @@
+partdown 3
+part "Лист экрана" {
+  material "polycarbonate"
+  color "#cfe6f2"
+  made by saw
+  designation "Поликарбонат монолитный 3 мм, лист {long:mm}x{tall:mm} мм"
+  param long: length = 101 mm in 40..120 mm "Длина"
+  param tall: length = 122 mm in 60..130 mm "Высота"
+  param holes: length = 33 mm in 20..80 mm "Между винтами"
+  param off: length = 0 in -30..30 mm "Сдвиг винтов"
+  sketch plan on xy { outline = rect(long, tall, center: [0, -tall / 2], corner: 2 mm) - repeat(circle(d: 3.4 mm), at: [[off - holes / 2, -7 mm], [off + holes / 2, -7 mm]]) }
+  sheet = extrude(plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 3
+assembly "Поворотная платформа с тисками" {
+  param turned: angle = 0 deg in -180..180 deg "Поворот платформы"
+  param half_open: length = 20 mm in 8..36 mm "Половина раствора губок"
+  // Деталь всегда встаёт в середину: обе губки едут навстречу от одной шестерни.
+  use base = part("platform_base.part")
+  use turn_mount = part("turn_mount.part")
+  joint turn_mount_fixed = fixed(base.home, turn_mount.home, same_way: true)
+  use turn_servo = part("servo_big.part")
+  joint turn_servo_mount = fixed(turn_mount.servo, turn_servo.horn_face, same_way: true)
+  use shuttle = part("stop_shuttle.part")
+  joint shuttle_slide = revolute(base.axis, shuttle.home, limit: -15..15 deg, at: max(0 deg, turned - 171.2 deg) + min(0 deg, turned + 171.2 deg), same_way: true)
+
+  use platform = part("platform.part")
+  joint turn = revolute(base.axis, platform.home, limit: -180..180 deg, at: turned, same_way: true)
+  use hub = part("turn_hub.part")
+  joint hub_mount = fixed(platform.home, hub.home, same_way: true)
+  use cover = part("platform_cover.part")
+  joint cover_mount = fixed(platform.home, cover.home, same_way: true)
+
+  use jaw_servo = part("servo_small.part")
+  joint jaw_servo_mount = fixed(platform.jaw_servo, jaw_servo.horn_face, same_way: true)
+  use slides = part("vise_slide.part", copies: 2)
+  joint clamp = prismatic(platform.slide_a, slides[0].seat, limit: 8 mm..36 mm, at: half_open, same_way: true)
+  joint clamp_far = prismatic(platform.slide_b, slides[1].seat, follows: clamp, ratio: 1, at: half_open, same_way: true)
+  use middle_gear = part("vise_gear_middle.part")
+  joint middle_turn = revolute(platform.middle_gear, middle_gear.seat, follows: clamp, per_turn: -50.265 mm, at: (20 mm - half_open) / 50.265 mm * 360 deg, same_way: true)
+  use idler_gear = part("vise_gear.part", teeth: 14, bore: 3.2 mm)
+  joint idler_turn = revolute(platform.idler_gear, idler_gear.seat, follows: clamp, per_turn: 43.982 mm, at: (half_open - 20 mm) / 43.982 mm * 360 deg, same_way: true)
+  use drive_gear = part("vise_gear.part")
+  joint drive_turn = revolute(platform.drive_gear, drive_gear.seat, follows: clamp, per_turn: -50.265 mm, at: (20 mm - half_open) / 50.265 mm * 360 deg, same_way: true)
+  use middle_pin = part("steel_pin.part")
+  joint middle_pin_mount = fixed(platform.middle_pin, middle_pin.seat, same_way: true)
+  use idler_pin = part("steel_pin.part", d: 3 mm, long: 8 mm)
+  joint idler_pin_mount = fixed(platform.idler_pin, idler_pin.seat, same_way: true)
+
+  use jaws = part("vise_jaw.part", copies: 2)
+  joint jaw_a_mount = fixed(slides[0].jaw, jaws[0].seat, same_way: true)
+  joint jaw_b_mount = fixed(slides[1].jaw, jaws[1].seat, same_way: true)
+  use pads = part("jaw_pad.part", copies: 2)
+  joint pad_a_mount = fixed(jaws[0].seat, pads[0].seat, same_way: true)
+  joint pad_b_mount = fixed(jaws[1].seat, pads[1].seat, same_way: true)
+}

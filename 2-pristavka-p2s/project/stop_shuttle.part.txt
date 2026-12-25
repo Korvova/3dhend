@@ -1,0 +1,12 @@
+partdown 3
+part "Ползун упора" {
+  material "PETG"
+  color "#d8483a"
+  made by print(walls: 5, infill: 100)
+  or made by machine, material "6061-T6"
+  // Лежит в пазу опоры. Простой упор не дал бы целого оборота, этот отъезжает и даёт.
+  sketch plan on xy(50.2 mm) { outline = path([-5.988 mm, -68.439 mm], arc([5.988 mm, -68.439 mm], through: [-0.000 mm, -68.700 mm]), line([5.517 mm, -63.059 mm]), arc([-5.517 mm, -63.059 mm], through: [-0.000 mm, -63.300 mm])) }
+  body = extrude(plan, 9 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -66 mm, 50.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

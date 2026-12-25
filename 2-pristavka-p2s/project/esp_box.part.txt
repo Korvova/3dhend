@@ -1,0 +1,22 @@
+partdown 3
+part "Коробка для ESP32" {
+  material "PETG"
+  color "#d9dce0"
+  made by print(walls: 3, infill: 30)
+  // Висит на стойке сзади. Внутри место под плату ESP32 и две платы с развязкой.
+  param board_long: length = 55 mm in 45..60 mm "Плата ESP32, длина"
+  param board_wide: length = 28 mm in 24..32 mm "Плата ESP32, ширина"
+  sketch plan on xz(210 mm) { outline = rect(80 mm, 96 mm, center: [270 mm, 190 mm], corner: 4 mm) }
+  box = extrude(plan, 26 mm)
+  sketch room_plan on xz(237 mm) { outline = rect(74 mm, 90 mm, center: [270 mm, 190 mm], corner: 2 mm) }
+  room = cut(room_plan, depth: 24 mm)
+  sketch rest_plan on xz(212.9 mm) { outline = repeat(circle(d: 5 mm), at: grid(center: [250 mm, 190 mm], count: [2, 2], step: [board_wide - 5 mm, board_long - 5 mm])) }
+  rests = extrude(rest_plan, 5 mm)
+  sketch post_plan on xz(214 mm) { outline = repeat(circle(d: 6.4 mm), at: [[270 mm, 160 mm], [270 mm, 220 mm]]) }
+  post_screws = cut(post_plan, depth: 4 mm)
+  sketch wire_plan on xz(228 mm) { outline = repeat(rect(12 mm, 8 mm), at: [[250 mm, 236 mm], [290 mm, 236 mm], [290 mm, 144 mm]]) + rect(14 mm, 8 mm, center: [250 mm, 144 mm]) }
+  // выходы проводов и гнездо USB снизу
+  wires = cut(wire_plan, depth: 10 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [270 mm, -210 mm, 190 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

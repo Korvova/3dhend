@@ -1,0 +1,14 @@
+partdown 3
+part "Пружина подъёма" {
+  material "304 stainless"
+  color "#c0c5ca"
+  bought
+  designation "Пружина постоянного усилия, лента, 12 Н (1,2 кг), вытяжка не меньше 170 мм, ширина 10 мм"
+  // Тянет инструмент вверх почти вдвое сильнее его веса: без тока он уходит вверх сам.
+  param out: length = 32 mm in 20..200 mm "Лента вытянута"
+  sketch reel_plan on xz { outline = circle(d: 22 mm) - circle(d: 5 mm) }
+  reel = extrude(reel_plan, 10 mm)
+  sketch tape_plan on xz { outline = rect(0.3 mm, out, center: [11 mm - 0.15 mm, -out / 2]) }
+  tape = extrude(tape_plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

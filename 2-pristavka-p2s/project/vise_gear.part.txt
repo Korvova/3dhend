@@ -1,0 +1,15 @@
+partdown 3
+part "Шестерня тисков" {
+  material "PETG"
+  color "#d6b45c"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by machine, material "360 brass"
+  param teeth: count = 16 in 14..16 "Зубья"
+  param bore: length = 2.6 mm in 2..4.2 mm "Отверстие"
+  sketch plan on xy { outline = gear(teeth, module: 1.5 mm, pressure_angle: 25 deg, backlash: 0.15 mm) }
+  wheel = extrude(plan, 3.7 mm)
+  sketch bore_plan on xy(9 mm) { outline = circle(d: bore) }
+  axle = cut(bore_plan, depth: 9.01 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

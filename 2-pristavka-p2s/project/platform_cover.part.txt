@@ -1,0 +1,19 @@
+partdown 3
+part "Крышка платформы" {
+  material "PETG"
+  color "#eceef0"
+  made by print(walls: 4, infill: 60)
+  or made by laser, material "6061-T6"
+  // На ней стоит деталь. Под ней спрятаны рейки и шестерни. Край вровень со столом.
+  sketch plan on xy(70.5 mm) { outline = circle(d: 150 mm) - repeat(rect(38.6 mm, 8.6 mm), at: [[36 mm, 20 mm], [36 mm, -20 mm], [-36 mm, 20 mm], [-36 mm, -20 mm]]) }
+  plate = extrude(plan, 3.5 mm)
+  screws = hole(plate.top, at: [[55 mm, 40 mm], [-55 mm, 40 mm], [55 mm, -40 mm], [-55 mm, -40 mm], [0, 67 mm], [0, -67 mm], [25 mm, 33 mm], [-25 mm, 33 mm], [25 mm, -33 mm], [-25 mm, -33 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  sketch pin_plan on xy(72.9 mm) { outline = circle(d: 4.1 mm) }
+  // верх оси средней шестерни
+  pin_hole = cut(pin_plan, depth: 2.41 mm)
+  sketch mark_plan on xy(74 mm) { outline = polygon([[0, -71 mm], [2 mm, -76 mm], [-2 mm, -76 mm]]) }
+  // риска: напротив риски на столе платформа стоит в нуле
+  mark = cut(mark_plan, depth: 0.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 70.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

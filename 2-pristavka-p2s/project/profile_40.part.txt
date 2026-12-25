@@ -1,0 +1,11 @@
+partdown 3
+part "Профиль 40x40" {
+  material "6063-T5"
+  color "#c3c8ce"
+  bought
+  designation "Алюминиевый профиль 4040, паз 8, отрезать {long:mm} мм"
+  param long: length = 416 mm in 200..600 mm "Длина"
+  sketch plan on xy { outline = rect(40 mm, 40 mm, corner: 2 mm) - circle(d: 6.8 mm) - repeat(rect(8.2 mm, 12 mm), at: [[0, 14.1 mm], [0, -14.1 mm]]) - repeat(rect(12 mm, 8.2 mm), at: [[14.1 mm, 0], [-14.1 mm, 0]]) - repeat(rect(9 mm, 9 mm, corner: 1 mm), at: [[13 mm, 13 mm], [-13 mm, 13 mm], [13 mm, -13 mm], [-13 mm, -13 mm]]) }
+  bar = extrude(plan, long)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

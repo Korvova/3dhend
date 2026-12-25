@@ -1,0 +1,23 @@
+partdown 3
+part "Опора платформы" {
+  material "PETG"
+  color "#d5d8dc"
+  made by print(walls: 4, infill: 15)
+  // Стоит на дне станции. Широкое кольцо несёт платформу и нажим рук, мотор в середине только крутит.
+  sketch half on xz { outline = polygon([[84 mm, 16 mm], [84 mm, 69 mm], [79.8 mm, 69 mm], [79.8 mm, 56 mm], [60 mm, 56 mm], [60 mm, 40 mm], [78 mm, 22 mm], [78 mm, 16 mm]]) }
+  ring = revolve(half, axis: y)
+  sketch pad_plan on xy(16 mm) { outline = repeat(circle(d: 14 mm), at: [[62.354 mm, 36.000 mm], [-62.354 mm, 36.000 mm], [-62.354 mm, -36.000 mm], [62.354 mm, -36.000 mm]]) }
+  // приливы под винты М4 снизу
+  pads = extrude(pad_plan, 20 mm)
+  sketch wire_plan on xy(28 mm) { outline = rect(26 mm, 30 mm, center: [0, -76 mm]) }
+  // окно для кабелей двух моторов
+  wire_gate = cut(wire_plan, depth: 12.01 mm)
+  sketch slot_plan on xy(56 mm) { outline = path([-23.599 mm, -64.839 mm], arc([23.599 mm, -64.839 mm], through: [-0.000 mm, -69.000 mm]), line([21.547 mm, -59.201 mm]), arc([-21.547 mm, -59.201 mm], through: [-0.000 mm, -63.000 mm])) }
+  // в этом пазу ходит ползун упора: по 15 градусов в обе стороны
+  stop_slot = cut(slot_plan, depth: 6 mm)
+  sketch screw_plan on xy(29 mm) { outline = repeat(circle(d: 3.4 mm), at: [[62.354 mm, 36.000 mm], [-62.354 mm, 36.000 mm], [-62.354 mm, -36.000 mm], [62.354 mm, -36.000 mm]]) }
+  floor_screws = cut(screw_plan, depth: 13.01 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 16 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

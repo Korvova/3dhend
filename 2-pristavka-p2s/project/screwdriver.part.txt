@@ -1,0 +1,19 @@
+partdown 3
+part "Электроотвёртка" {
+  material "ABS"
+  color "#3a3d42"
+  bought
+  designation "Прямая электроотвёртка, вероятно Xiaomi Mijia MJDDLSD004QW, своя"
+  mass 350 g
+  // rough: модель, размеры и вес не подтверждены, качалка принята спереди, измерить свою
+  param long: length = 179 mm in 150..200 mm "Длина"
+  param dia: length = 35 mm in 30..38 mm "Диаметр"
+  param bit_out: length = 75 mm in 60..80 mm "Вылет с ограничителем и битой"
+  sketch body_plan on xy(bit_out) { outline = circle(d: dia) }
+  body = extrude(body_plan, long)
+  sketch rocker_plan on xz(-dia / 2 + 1.5 mm) { outline = rect(10 mm, 26 mm, center: [0, bit_out + 96 mm], corner: 3 mm) }
+  rocker = extrude(rocker_plan, 2 mm, down: true)
+  color rocker.sides "#c9ccd0"
+  color rocker.end "#c9ccd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

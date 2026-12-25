@@ -14,7 +14,7 @@ part "Крышка электроники передняя" {
   // выходы проводов к рукам, с обеих сторон
   side_exits = cut(side_exit)
   sketch front_exit on xz(210 mm) { outline = repeat(rect(16 mm, 12 mm), at: [[-50 mm, 22 mm], [50 mm, 22 mm]]) }
-  // выходы проводов к моторам держателей
+  // выходы проводов к моторам платформы и тисков
   front_exits = cut(front_exit, depth: 6 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, -287.3 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])

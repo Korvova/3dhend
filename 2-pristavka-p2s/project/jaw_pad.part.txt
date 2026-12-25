@@ -1,0 +1,11 @@
+partdown 3
+part "Накладка губки" {
+  material "TPU 95A"
+  color "#3f4147"
+  made by print(walls: 3, infill: 40)
+  // Мягкая: держит деталь трением и не царапает. Клеится на губку.
+  sketch plan on xy(0.7 mm) { outline = rect(2 mm, 58 mm, center: [1 mm, 0]) }
+  pad = extrude(plan, 16.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [2 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Кабельная цепь" {
+  material "ABS"
+  color "#26282b"
+  bought
+  designation "Кабельная цепь 10x10 мм, радиус 18 мм, длина 300 мм"
+  // Лежит на балке. Форма перерисовывается вслед за кареткой.
+  param cart: length = 246 mm in -47..246 mm "Каретка"
+  let tip = (cart + 98 mm + 183 mm) / 2
+  sketch plan on xz(191 mm) {
+    low = rect(tip - 98 mm, 11 mm, center: [(tip + 98 mm) / 2, 426 mm])
+    high = rect(tip - cart, 11 mm, center: [(tip + cart) / 2, 462 mm])
+    bend = circle(d: 47 mm, center: [tip, 444 mm]) - circle(d: 25 mm, center: [tip, 444 mm]) - rect(30 mm, 60 mm, center: [tip - 15 mm, 444 mm])
+    outline = low + high + bend
+  }
+  chain = extrude(plan, 14 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

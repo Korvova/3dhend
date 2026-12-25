@@ -1,0 +1,11 @@
+partdown 3
+part "Реле с колодкой" {
+  material "ABS"
+  color "#3a5fae"
+  bought
+  designation "Реле 24 В постоянного тока, 3 переключающие группы по 10 А, с колодкой под винт"
+  mass 60 g
+  sketch plan on xy { outline = rect(74 mm, 28 mm, corner: 2 mm) }
+  body = extrude(plan, 40 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

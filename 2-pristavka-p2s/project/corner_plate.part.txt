@@ -1,0 +1,10 @@
+partdown 3
+part "Пластина угловая" {
+  material "1018 steel"
+  color "#aeb4bb"
+  bought
+  designation "Соединительная пластина Г-образная для профиля 40x40, 100x100x4 мм, паз 8"
+  sketch plan on yz { outline = polygon([[0, 0], [100 mm, 0], [100 mm, -40 mm], [40 mm, -40 mm], [40 mm, -100 mm], [0, -100 mm]]) - repeat(circle(d: 8.4 mm), at: [[20 mm, -20 mm], [50 mm, -20 mm], [82 mm, -20 mm], [20 mm, -50 mm], [20 mm, -82 mm]]) }
+  plate = extrude(plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Лоток с винтами" {
+  material "PETG"
+  color "#f2c230"
+  made by print(walls: 4, infill: 30)
+  // Шесть винтов М3х16 стоят головкой вверх. Рука берёт их сбоку, сначала из ближнего к ней ряда.
+  sketch plan on xy { outline = rect(30 mm, 36 mm, corner: 3 mm) }
+  block = extrude(plan, 18 mm)
+  sketch pit_plan on xy(18 mm) { outline = repeat(circle(d: 3.4 mm), at: grid(center: [0, 0], count: [2, 3], step: [14 mm, 11 mm])) }
+  pits = cut(pit_plan, depth: 5 mm)
+  pit_rims = chamfer(edges(block.top, pits.walls), 0.6 mm)
+  screws = hole(block.top, at: [[-2 mm, 12 mm], [0, -12 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pit_1 = place(origin: [7 mm, -11 mm, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pit_2 = place(origin: [-7 mm, -11 mm, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pit_3 = place(origin: [7 mm, 0, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pit_4 = place(origin: [-7 mm, 0, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

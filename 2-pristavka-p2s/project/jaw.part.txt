@@ -23,6 +23,9 @@ part "Губка щипцов" {
   sketch teeth_plan on xz { outline = repeat(circle(d: 0.7 mm), at: row(from: [pad_low[0] + 1.2 mm * s, pad_low[1] + 1.2 mm * c], to: [pad_top[0] - 1.2 mm * s, pad_top[1] - 1.2 mm * c], count: 8)) }
   // насечка против скольжения
   grip_teeth = cut(teeth_plan)
+  sketch notch_plan on xz { outline = circle(d: 3.2 mm, center: [grip_half * c - 24 mm * s - 0.7 mm * c, -grip_half * s - 24 mm * c - 0.7 mm * s]) }
+  // поперечная канавка: держит винт М3 за стержень, головкой вверх
+  screw_notch = cut(notch_plan)
   frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame grip = place(origin: [-24 mm * s, 0, -24 mm * c], z: [s, 0, c], x: [c, 0, -s])
   frame print_bed = place(origin: [2 mm, 4.2 mm, -14 mm], z: [0, 1, 0], x: [1, 0, 0])

@@ -1,0 +1,16 @@
+partdown 3
+part "Крышка хомута" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 5, infill: 60)
+  // Прижимает инструмент двумя винтами М3. Зазор с ползунком 0,8 мм выбирается прокладкой.
+  param dia: length = 20.6 mm in 18..38 mm "Диаметр инструмента, измерить"
+  param liner: length = 1.5 mm in 1..2.5 mm "Мягкая прокладка"
+  let bore = dia + 2 * liner
+  sketch plan on xy { outline = rect(bore + 17 mm, 10 mm, center: [0, 5.4 mm]) + circle(d: bore + 8 mm) - rect(bore + 40 mm, 60 mm, center: [0, -29.6 mm]) - circle(d: bore) }
+  body = extrude(plan, 14 mm)
+  sketch screw_plan on xz { outline = repeat(circle(d: 3.4 mm), at: [[-bore / 2 - 5 mm, 7 mm], [bore / 2 + 5 mm, 7 mm]]) }
+  screws = cut(screw_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

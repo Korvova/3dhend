@@ -1,0 +1,42 @@
+partdown 3
+part "Плита каретки" {
+  material "6061-T6"
+  color "#d9dce0"
+  made by machine
+  // Едет по балке. Спереди три рельса: слева отвёртка, справа гравер, в середине толкатель.
+  sketch plan on xz(151 mm) { outline = rect(124 mm, 240 mm, center: [0, 310 mm], corner: 3 mm) + rect(30 mm, 60 mm, center: [71 mm, 220 mm], corner: 3 mm) + rect(26 mm, 34 mm, center: [0, 441 mm], corner: 3 mm) }
+  plate = extrude(plan, 6 mm)
+  sketch block_plan on xz(151 mm) { outline = repeat(circle(d: 3.4 mm), at: grid(center: [0, 400 mm], count: [2, 2], step: [20 mm, 20 mm])) }
+  block_screws = cut(block_plan)
+  sketch rail_plan on xz(151 mm) { outline = repeat(circle(d: 2.5 mm), at: grid(center: [0, 300 mm], count: [3, 5], step: [47 mm, 40 mm])) }
+  // винты М3 трёх рельсов
+  rail_screws = cut(rail_plan)
+  sketch push_plan on xz(151 mm) { outline = rect(12.6 mm, 23.8 mm, center: [-20.2 mm, 290.55 mm]) + repeat(circle(d: 1.7 mm), at: [[-20.2 mm, 276.55 mm], [-20.2 mm, 304.55 mm]]) }
+  push_servo_room = cut(push_plan)
+  sketch cross_plan on xz(151 mm) { outline = rect(12.6 mm, 23.8 mm, center: [23 mm, 373.55 mm]) + repeat(circle(d: 1.7 mm), at: [[23 mm, 359.55 mm], [23 mm, 387.55 mm]]) }
+  cross_servo_room = cut(cross_plan)
+  sketch ear_plan on xz(158 mm) { outline = rect(12.6 mm, 32.6 mm, center: [23 mm, 373.55 mm]) }
+  // уши мотора хода утоплены
+  cross_ears = cut(ear_plan, depth: 3 mm)
+  sketch small_plan on xz(151 mm) { outline = repeat(circle(d: 2.5 mm), at: [[38 mm, 424 mm], [56 mm, 424 mm], [-38 mm, 424 mm], [-56 mm, 424 mm], [0, 444 mm], [0, 453 mm], [81 mm, 239 mm], [81 mm, 247 mm], [40 mm, 192 mm], [66 mm, 192 mm], [-3.2 mm, 420.5 mm], [6.3 mm, 420.5 mm]]) }
+  small_screws = cut(small_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cross = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame block = place(origin: [0, -157 mm, 400 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame rail_push = place(origin: [0, -151 mm, 300 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_grav = place(origin: [47 mm, -151 mm, 300 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_driver = place(origin: [-47 mm, -151 mm, 300 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame push_servo = place(origin: [-20.2 mm, -151 mm, 285 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame cross_servo = place(origin: [23 mm, -163 mm, 368 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_switch = place(origin: [0, -151 mm, 420.5 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame reel_grav = place(origin: [42 mm, -152.1 mm, 441 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame reel_driver = place(origin: [-52 mm, -152.1 mm, 441 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame reel_base_grav = place(origin: [47 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame reel_base_driver = place(origin: [-47 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screen_right = place(origin: [83 mm, -101.4 mm, 250 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screen_front = place(origin: [47.5 mm, -52 mm, 250 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame screen_left = place(origin: [12 mm, -79 mm, 250 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame screen_back = place(origin: [46.5 mm, -148 mm, 199 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -151 mm, 310 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

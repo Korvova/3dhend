@@ -1,0 +1,15 @@
+partdown 3
+part "Колпачок" {
+  material "PETG"
+  color "#9fd3e6"
+  made by print(walls: 3, infill: 100)
+  // Прозрачный PETG. Пружина держит его ниже кончика. Упёрся в деталь, и кончик выходит только на глубину работы.
+  param nose: length = 7 mm in 5..9 mm "Отверстие для кончика"
+  sketch half on xz { outline = polygon([[nose / 2, -5 mm], [7 mm, -5 mm], [14 mm, 3.4 mm], [14 mm, 17 mm], [16.5 mm, 17 mm], [16.5 mm, 19 mm], [14 mm, 19 mm], [14 mm, 30.9 mm], [12.5 mm, 30.9 mm], [12.5 mm, 4.5 mm], [nose / 2, -3 mm]]) }
+  cup = revolve(half, axis: y)
+  sketch pin_plan on yz { outline = circle(d: 1.7 mm, center: [0, 27.8 mm]) }
+  // два винта М2 ходят в прорезях направляющей
+  pins = cut(pin_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 30.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

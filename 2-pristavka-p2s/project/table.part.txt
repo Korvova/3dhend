@@ -3,33 +3,25 @@ part "Рабочий стол станции" {
   material "PETG"
   color "#eceef0"
   made by print(walls: 4, infill: 30)
-  // Печатается столешницей вниз, ножки и приливы под держатели растут вверх.
-  param post_x: length = 76 mm in 74..76 mm "Держатели от середины"
-  param post_y: length = -110 mm in -125..-100 mm "Держатели по глубине"
-  param top_z: length = 74 mm in 70..80 mm "Высота стола"
-  sketch top_plan on xy(top_z - 5 mm) { outline = rect(178 mm, 175 mm, center: [0, -107.5 mm], corner: 6 mm) }
+  // Печатается столешницей вниз, ножки растут вверх. В круглом окне крутится платформа.
+  param post_y: length = -110 mm in -112..-108 mm "Середина платформы по глубине"
+  param top_z: length = 74 mm in 73.8..74.5 mm "Высота стола"
+  sketch top_plan on xy(top_z - 5 mm) { outline = rect(178 mm, 175 mm, center: [0, -107.5 mm], corner: 6 mm) - circle(d: 151 mm, center: [0, post_y]) }
+  // край окна нависает над платформой на 4 мм и не даёт ей подняться
   top = extrude(top_plan, 5 mm)
-  sketch boss_plan on xy(top_z - 16 mm) { outline = repeat(rect(28 mm, 33 mm), at: [[-post_x + 1.5 mm, post_y], [post_x - 1.5 mm, post_y]]) }
-  // приливы снизу: в них сидят гайки и штифты держателей
-  boss = extrude(boss_plan, 11.01 mm)
+  sketch skirt_plan on xy(45 mm) { outline = rect(178 mm, 175 mm, center: [0, -107.5 mm], corner: 6 mm) - rect(170 mm, 167 mm, center: [0, -107.5 mm], corner: 2 mm) - circle(d: 169 mm, center: [0, post_y]) }
+  // борт снизу по краю: держит узкие полоски стола у окна
+  skirt = extrude(skirt_plan, top_z - 50 mm + 0.01 mm)
   sketch leg_plan on xy(16 mm) { outline = repeat(rect(14 mm, 14 mm, corner: 2 mm), at: [[-80 mm, -186 mm], [80 mm, -186 mm], [-80 mm, -29 mm], [80 mm, -29 mm]]) }
   legs = extrude(leg_plan, top_z - 21 mm + 0.01 mm)
-  sketch rib_plan on xy(top_z - 13 mm) { outline = rect(146 mm, 4 mm, center: [0, -186 mm]) + rect(146 mm, 4 mm, center: [0, -29 mm]) + rect(118 mm, 4 mm, center: [0, -80 mm]) }
-  // рёбра снизу не дают столу прогибаться
-  ribs = extrude(rib_plan, 8.01 mm)
-  sketch screw_plan on xy(top_z) { outline = repeat(circle(d: 3.4 mm), at: [[-post_x + 9 mm, post_y - 11 mm], [-post_x + 9 mm, post_y + 11 mm], [post_x - 9 mm, post_y - 11 mm], [post_x - 9 mm, post_y + 11 mm]]) }
-  // винты М3 держателей входят сверху
-  holder_screws = cut(screw_plan, depth: 16.1 mm)
-  sketch nut_plan on xy(top_z - 7 mm) { outline = repeat(rect(5.8 mm, 12 mm), at: [[-post_x + 9 mm, post_y - 13.8 mm], [-post_x + 9 mm, post_y + 13.8 mm], [post_x - 9 mm, post_y - 13.8 mm], [post_x - 9 mm, post_y + 13.8 mm]]) }
-  // гайки М3 задвигают сбоку: они не крутятся и не падают, когда винт вынут
-  nut_slots = cut(nut_plan, depth: 2.8 mm)
-  sketch pin_plan on xy(top_z) { outline = repeat(circle(d: 4 mm), at: [[-post_x - 7 mm, post_y - 11 mm], [-post_x - 7 mm, post_y + 11 mm], [post_x + 7 mm, post_y - 11 mm], [post_x + 7 mm, post_y + 11 mm]]) }
-  // штифты вдавлены на 10 мм, дно не даёт им провалиться
-  pin_holes = cut(pin_plan, depth: 10 mm)
   leg_screws = hole(legs.bottom, at: [[-80 mm, 186 mm], [80 mm, 186 mm], [-80 mm, 29 mm], [80 mm, 29 mm]], d: 3.4 mm, depth: 14 mm)
+  sketch mark_plan on xy(top_z) { outline = polygon([[0, post_y - 77 mm], [2 mm, post_y - 75 mm], [-2 mm, post_y - 75 mm]]) }
+  // риска нуля платформы
+  mark = cut(mark_plan, depth: 0.8 mm)
+  sketch tray_plan on xy(top_z) { outline = repeat(circle(d: 2.5 mm), at: [[-76 mm, -28 mm], [-74 mm, -52 mm]]) }
+  // винты М3 лотка
+  tray_screws = cut(tray_plan, depth: 12 mm)
+  frame tray = place(origin: [-74 mm, -40 mm, top_z], z: [0, 0, 1], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame work = place(origin: [0, post_y, top_z], z: [0, 0, 1], x: [1, 0, 0])
-  frame holder_left = place(origin: [-post_x, post_y, top_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame holder_right = place(origin: [post_x, post_y, top_z], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
 }

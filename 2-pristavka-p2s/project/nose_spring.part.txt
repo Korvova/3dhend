@@ -1,0 +1,11 @@
+partdown 3
+part "Пружина колпачка" {
+  material "304 stainless"
+  color "#c0c5ca"
+  bought
+  designation "Пружина сжатия, внутренний 28.5 мм, проволока 0.8 мм, длина 45 мм, около 0.15 Н/мм"
+  // Нарисована трубкой, сжатой до 32 мм.
+  sketch plan on xy(19 mm) { outline = circle(d: 31 mm) - circle(d: 29 mm) }
+  coil = extrude(plan, 32 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

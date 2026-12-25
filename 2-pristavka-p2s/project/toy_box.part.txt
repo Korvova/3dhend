@@ -11,5 +11,8 @@ part "Пример: коробочка" {
   pocket = cut(pocket_plan, depth: 23 mm)
   // фаска направляет крышку, если рука промахнулась
   pocket_edge = chamfer(edges(body.top, pocket.walls), 1.2 mm)
+  sketch hole_plan on xy(26 mm) { outline = repeat(circle(d: 2.6 mm), at: [[15.5 mm, 17.5 mm], [-15.5 mm, -17.5 mm]]) }
+  // сюда отвёртка закручивает М3: винт сам режет резьбу
+  screw_holes = cut(hole_plan, depth: 13 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

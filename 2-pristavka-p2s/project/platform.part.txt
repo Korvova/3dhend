@@ -1,0 +1,52 @@
+partdown 3
+part "Платформа" {
+  material "PETG"
+  color "#d9dce0"
+  made by print(walls: 4, infill: 25)
+  or made by machine, material "6061-T6"
+  // Высоты как у станции: 74 мм это верх стола. Губки тисков едут вдоль X.
+  sketch flange_plan on xy(56 mm) { outline = circle(d: 159.2 mm) }
+  // нижний край шире: столешница нависает над ним, платформа не может опрокинуться
+  flange = extrude(flange_plan, 12.5 mm)
+  sketch neck_plan on xy(68.49 mm) { outline = circle(d: 150 mm) }
+  neck = extrude(neck_plan, 2.01 mm)
+  sketch channel_plan on xy(70.5 mm) { outline = rect(134.8 mm, 50.4 mm) }
+  // по этому руслу едут оба ползунка
+  channel = cut(channel_plan, depth: 4.6 mm)
+  sketch gear_plan on xy(70.5 mm) { outline = circle(d: 28.4 mm) + circle(d: 25.4 mm, center: [0, 22.5 mm]) + circle(d: 28.4 mm, center: [0, 45 mm]) }
+  // три шестерни лежат под ползунками, пальцам туда не попасть
+  gear_room = cut(gear_plan, depth: 8.5 mm)
+  sketch case_plan on xy(60.3 mm) { outline = rect(23.8 mm, 12.7 mm, center: [5.55 mm, 45 mm]) }
+  // мотор губок вставляют снизу
+  servo_room = cut(case_plan, depth: 4.31 mm)
+  sketch horn_plan on xy(62.1 mm) { outline = circle(d: 10 mm, center: [0, 45 mm]) }
+  horn_room = cut(horn_plan, depth: 6.11 mm)
+  sketch ear_plan on xy(61 mm) { outline = repeat(circle(d: 1.7 mm), at: [[-8.45 mm, 45 mm], [19.55 mm, 45 mm]]) }
+  ear_screws = cut(ear_plan, depth: 5.01 mm)
+  sketch clip_plan on xy(65 mm) { outline = circle(d: 2.5 mm, center: [-20 mm, 45 mm]) }
+  // сюда винт скобы: она держит кабель мотора губок
+  clip_screw = cut(clip_plan, depth: 9.01 mm)
+  sketch key_plan on xy(59.7 mm) { outline = rect(20.3 mm, 28.3 mm) }
+  // сюда входит ступица мотора поворота: она только крутит, вес на неё не ложится
+  key_room = cut(key_plan, depth: 3.71 mm)
+  sketch pin_plan on xy(62.1 mm) { outline = circle(d: 4 mm) }
+  pin_hole = cut(pin_plan, depth: 6.11 mm)
+  sketch idler_plan on xy(62 mm) { outline = circle(d: 3 mm, center: [0, 22.5 mm]) }
+  idler_hole = cut(idler_plan, depth: 5 mm)
+  sketch groove_plan on xy(59.6 mm) { outline = circle(d: 138.4 mm) - circle(d: 125.6 mm) - rect(8 mm, 12 mm, center: [0, 66 mm]) }
+  // перемычка в канавке толкает ползун упора, тот останавливает платформу чуть дальше половины оборота
+  stop_groove = cut(groove_plan, depth: 3.61 mm)
+  sketch screw_plan on xy(70.5 mm) { outline = repeat(circle(d: 2.5 mm), at: [[55 mm, 40 mm], [-55 mm, 40 mm], [55 mm, -40 mm], [-55 mm, -40 mm], [0, 67 mm], [0, -67 mm], [25 mm, 33 mm], [-25 mm, 33 mm], [25 mm, -33 mm], [-25 mm, -33 mm]]) }
+  cover_screws = cut(screw_plan, depth: 9 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame jaw_servo = place(origin: [0, 45 mm, 62 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive_gear = place(origin: [0, 45 mm, 62.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame idler_gear = place(origin: [0, 22.5 mm, 62.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle_gear = place(origin: [0, 0, 62.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle_pin = place(origin: [0, 0, 56.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame idler_pin = place(origin: [0, 22.5 mm, 57.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide_a = place(origin: [0, 0, 66 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide_b = place(origin: [0, 0, 66 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame work = place(origin: [0, 0, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 56 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

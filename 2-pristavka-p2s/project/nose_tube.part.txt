@@ -1,0 +1,17 @@
+partdown 3
+part "Направляющая колпачка" {
+  material "PETG"
+  color "#d8483a"
+  made by print(walls: 4, infill: 60)
+  // Начало: кончик сверла или биты поднятого инструмента, ось инструмента по Z.
+  sketch flange_plan on xy(51 mm) { outline = rect(32 mm, 34 mm, center: [0, -8 mm], corner: 2 mm) - circle(d: 21.4 mm) }
+  flange = extrude(flange_plan, 6 mm)
+  sketch tube_plan on xy(24.6 mm) { outline = circle(d: 24.4 mm) - circle(d: 21.4 mm) }
+  tube = extrude(tube_plan, 26.41 mm)
+  screws = hole(flange.top, at: [[-10 mm, -19 mm], [10 mm, -19 mm]], d: 3.4 mm)
+  sketch slot_plan on yz { outline = rect(2.4 mm, 23 mm, center: [0, 38 mm]) }
+  // в прорезях ходят два винтика колпачка
+  slots = cut(slot_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 57 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

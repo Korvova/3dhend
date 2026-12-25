@@ -1,0 +1,16 @@
+partdown 3
+part "Ограничитель момента с битой" {
+  material "1018 steel"
+  color "#8b9097"
+  bought
+  // rough: диаметр и длина зависят от марки, приняты с запасом
+  designation "Переходник-ограничитель момента 0.5 Н·м, хвостовик 1/4, гнездо под биты 1/4, плюс магнитная бита H2.5 длиной 25 мм"
+  mass 60 g
+  sketch body_plan on xy(14 mm) { outline = circle(d: 14 mm) }
+  body = extrude(body_plan, 46 mm)
+  sketch shank_plan on xy(59.9 mm) { outline = polygon([[3.66 mm, 0], [1.83 mm, 3.17 mm], [-1.83 mm, 3.17 mm], [-3.66 mm, 0], [-1.83 mm, -3.17 mm], [1.83 mm, -3.17 mm]]) }
+  shank = extrude(shank_plan, 15 mm)
+  sketch tip_plan on xy { outline = polygon([[1.42 mm, 0], [0.71 mm, 1.23 mm], [-0.71 mm, 1.23 mm], [-1.42 mm, 0], [-0.71 mm, -1.23 mm], [0.71 mm, -1.23 mm]]) }
+  tip = extrude(tip_plan, 14.01 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

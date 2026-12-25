@@ -1,0 +1,12 @@
+partdown 3
+part "Крышка коробки ESP32" {
+  material "PETG"
+  color "#d9dce0"
+  made by print(walls: 3, infill: 40)
+  sketch plan on xz(236 mm) { outline = rect(80 mm, 96 mm, center: [270 mm, 190 mm], corner: 4 mm) }
+  lid = extrude(plan, 2.5 mm)
+  sketch lip_plan on xz(233 mm) { outline = rect(73.6 mm, 89.6 mm, center: [270 mm, 190 mm], corner: 2 mm) - rect(69 mm, 85 mm, center: [270 mm, 190 mm]) }
+  lip = extrude(lip_plan, 3.01 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [270 mm, -238.5 mm, 190 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

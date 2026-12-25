@@ -1,0 +1,82 @@
+{
+ "title": "Плита каретки: нажим битой",
+ "format": "4.156",
+ "target": 3,
+ "body": "side.plate",
+ "inputs": ["50 N"],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d1azf7vx2166136261;axis=z;parts=01pwn,1,0 067zc,16,0 0dhtn,1,0 0exeq,1,1 0vpqg,2,0 0wlaq,2,0 1rgnp,2,0 24ydg,1,0 2cejk,1,0 2sbai,1,0 2tams,2,0 3toib,2,2 3umko,1,0 40875,2,0 40t71,1,0 4guna,2,0 4xqu2,4,0 56l8h,2,0 593qj,2,0 5fj60,1,0 5gc79,1,0 5gvij,1,0 63t8h,1,0 669pt,1,0 6f6ai,4,0 7ewt6,1,0 7tmys,4,0 7w25x,3,0 7w3wf,2,0 89ni1,2,0 8fuu8,3,0 8sul5,1,0 8uwzf,2,0 ac20g,6,0 ag50z,1,0 assng,6,0 c0e3i,5,0 cie9w,6,0 cx4t2,2,0 de7y7,2,0 dlee9,6,1 eqj8x,9,0 fchsz,2,1 fh292,2,0 fk6he,1,0 fmy1b,4,0 fq9pr,2,0 g01b0,2,0 g1wly,4,0 g68r9,1,0 g85z4,2,0 g99y6,1,0 goa1r,4,1 h38rc,1,0 h3m7y,1,0 h99z3,1,0 htf70,1,0 i2mgd,2,0 i4l7q,1,0 ibmvv,1,0 ilrg4,2,0 imork,2,0 k8tt8,2,0 kjqll,2,0 kqqbw,2,0 kzc4e,2,0 lgfiy,2,0 lslme,1,0 m90os,3,0 man9v,1,0 mv8vf,2,2 narwh,1,0 nbww8,4,2 nhtp4,2,0 ny4rz,4,0 o4gwn,1,0 ofs0o,1,0 okcdy,1,0 oyuyh,1,0 piyds,2,0 plva5,13,2 q17mq,1,0 q76k2,2,0 qk6e3,2,0 qls5a,2,0 qusya,6,0 rfz6d,1,0 sgscn,1,0 sset3,1,0 t3b50,6,3 tujcp,2,0 v1o82,1,1 v5xnf,2,0 yaqju,4,0;0exeq:contact=-62,86,-10,10 -157,-151,-157,-157 190,458,436,458;3toib:contact=-62,86,-61,33,-33,61 -157,-151,-157,-157,-151,-151 190,458,419,419,449,449;dlee9:contact=-62,86,-22.7,22.7 -157,-151,-157,-157 190,458,386.5,413.5;fchsz:contact=-62,86,-10,10 -157,-151,-151,-151 190,458,417.5,423.5;goa1r:contact=-62,86,-28.1,-12.3 -157,-151,-151,-151 190,458,277,293;mv8vf:contact=-62,86,-52,42,-42,52 -157,-151,-157,-157,-151,-151 190,458,409,409,452,452;nbww8:contact=-62,86,10,83,83,86 -157,-151,-151,-151,-151,-151 190,458,190,190,199,250;plva5:contact=-62,86,-26.3,16.9,-14.1,29.1 -157,-151,-157,-157,-151,-151 190,458,274.6,357.6,306.5,389.5;t3b50:contact=-62,86,-51.5,-4.5,42.5,-42.5,4.5,51.5 -157,-151,-151,-151,-151,-151,-151,-151 190,458,200,200,200,400,400,400;v1o82:contact=-62,86,12,83 -157,-151,-151,-151 190,458,236,250;dlee9:material=1018 steel;50 N @  @ 50=50;#=1rpuvqh",
+  "touches": "0=0.25;0:dlee9=0.25;1=0.25;1:dlee9=0.25;2=0.25;2:dlee9=0.25;3=0.25;3:dlee9=0.25;4=1;4:dlee9=1;5=1;5:dlee9=1;6=0",
+  "strength": "formed=;settings=1o5yncp;layers=0,rs,0",
+  "answer": "source=d1azf7vx2166136261;axis=z;solid=2848287298;strength=3673184331;up=[0,0,1];asked=3534910595;seconds=13",
+  "edges": "ywl19w=z 386.5~392.5 190~458 near max0:381.25 max1:391.7,x -22~22 -62~86 middle max1:-8.3 min2:8.3|rail_screws hole [0,1,0] from [-1.25,-157,378.75] to [1.25,-151,381.25] 0t7z-4k5s-314-ewq1-8x3q-@qt0y|block_screws hole [0,1,0] from [-11.7,-157,388.3] to [-8.3,-151,391.7] 0t7z-lbb2-314-24pq-m580-@71pt|block_screws hole [0,1,0] from [8.3,-157,388.3] to [11.7,-151,391.7] 0t7z-em1k-314-qhbv-hbj1-@1xaa;1e4ueiw=z 407.5~413.5 190~458 median max0:411.7 min:190,x -22~22 -62~86 middle max0:-8.3 min1:8.3|block_screws hole [0,1,0] from [-11.7,-157,408.3] to [-8.3,-151,411.7] 0t7z-c520-314-hbj1-qhbv-@xmir|block_screws hole [0,1,0] from [8.3,-157,408.3] to [11.7,-151,411.7] 0t7z-nsam-314-m580-24pq-@0mh8;6floty=x -47~-47 -48.25~-45.75 middle min:-48.25 max:-45.75,y -110~-110 -157~-151 near max:-151 max:-151,z 100~100 258.75~301.25 near min:258.75 min:258.75"
+ },
+ "partBox": [
+  [-62,-157,190],
+  [86,-151,458]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": "60 s",
+ "clamps": [
+  {
+   "name": "Винт блока 1",
+   "faces": [
+    "block_screws hole [0,1,0] from [8.3,-157,408.3] to [11.7,-151,411.7] 0t7z-nsam-314-m580-24pq-@0mh8"
+   ]
+  },
+  {
+   "name": "Винт блока 2",
+   "faces": [
+    "block_screws hole [0,1,0] from [-11.7,-157,408.3] to [-8.3,-151,411.7] 0t7z-c520-314-hbj1-qhbv-@xmir"
+   ]
+  },
+  {
+   "name": "Винт блока 3",
+   "faces": [
+    "block_screws hole [0,1,0] from [8.3,-157,388.3] to [11.7,-151,391.7] 0t7z-em1k-314-qhbv-hbj1-@1xaa"
+   ]
+  },
+  {
+   "name": "Винт блока 4",
+   "faces": [
+    "block_screws hole [0,1,0] from [-11.7,-157,388.3] to [-8.3,-151,391.7] 0t7z-lbb2-314-24pq-m580-@71pt"
+   ]
+  },
+  {
+   "name": "Край блока снизу",
+   "faces": [
+    "plate flat [0,-1,0] from [-62,-157,190] to [86,-157,458] 0t7z-lpm3-78-@69vo"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["386.5 mm","392.5 mm"],
+    "x": ["-22 mm","22 mm"]
+   }
+  },
+  {
+   "name": "Край блока сверху",
+   "faces": [
+    "plate flat [0,-1,0] from [-62,-157,190] to [86,-157,458] 0t7z-lpm3-78-@69vo"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["407.5 mm","413.5 mm"],
+    "x": ["-22 mm","22 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Нажим через рельс",
+   "faces": [
+    "rail_screws hole [0,1,0] from [-48.25,-157,258.75] to [-45.75,-151,261.25] 0t7z-z6zz-314-62hx-2twr-@455v",
+    "rail_screws hole [0,1,0] from [-48.25,-157,298.75] to [-45.75,-151,301.25] 0t7z-2v6i-314-wd50-lr77-@9n0o"
+   ],
+   "through": ["-47 mm","-110 mm","100 mm"],
+   "force": [0,0,"50 N"],
+   "supports": false
+  }
+ ]
+}

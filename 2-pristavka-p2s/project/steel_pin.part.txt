@@ -1,0 +1,11 @@
+partdown 3
+part "Штифт стальной" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  param d: length = 4 mm in 3..4 mm "Диаметр"
+  param long: length = 16 mm in 8..20 mm "Длина"
+  sketch plan on xy { outline = circle(d: d) }
+  rod = extrude(plan, long)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

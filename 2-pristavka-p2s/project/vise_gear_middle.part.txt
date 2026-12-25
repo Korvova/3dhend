@@ -1,0 +1,16 @@
+partdown 3
+part "Средняя шестерня тисков" {
+  material "PETG"
+  color "#d6b45c"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by machine, material "360 brass"
+  // Нижний венец крутит мотор, верхний цепляет сразу обе рейки.
+  sketch low_plan on xy { outline = gear(16, module: 1.5 mm, pressure_angle: 25 deg, backlash: 0.15 mm) }
+  low_wheel = extrude(low_plan, 3.7 mm)
+  sketch upper_plan on xy(3.69 mm) { outline = gear(16, module: 1 mm, pressure_angle: 25 deg, backlash: 0.1 mm) }
+  top_wheel = extrude(upper_plan, 4.41 mm)
+  sketch bore_plan on xy(9 mm) { outline = circle(d: 4.2 mm) }
+  axle = cut(bore_plan, depth: 9.01 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

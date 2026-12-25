@@ -1,0 +1,18 @@
+partdown 3
+part "Ступица платформы" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 6, infill: 100)
+  or made by machine, material "6061-T6"
+  // Привинчена к диску мотора. Плоский шип крутит платформу и свободно ходит вверх-вниз.
+  sketch disc_plan on xy(51 mm) { outline = circle(d: 19.6 mm) }
+  disc = extrude(disc_plan, 3.01 mm)
+  sketch key_plan on xy(54 mm) { outline = rect(20 mm, 28 mm, corner: 1 mm) }
+  key = extrude(key_plan, 5.5 mm)
+  screws = hole(key.top, at: [[4.95 mm, 4.95 mm], [-4.95 mm, 4.95 mm], [-4.95 mm, -4.95 mm], [4.95 mm, -4.95 mm]], d: 2.8 mm, counterbore_d: 5.2 mm, counterbore_depth: 4.5 mm)
+  sketch pin_plan on xy(59.5 mm) { outline = circle(d: 4.4 mm) }
+  pin_room = cut(pin_plan, depth: 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 51 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 59.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

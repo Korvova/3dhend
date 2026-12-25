@@ -7,8 +7,8 @@ part "Крышка электроники задняя" {
   body = extrude(plan, 57.8 mm)
   sketch in_plan on xy(71 mm) { outline = rect(170 mm, 162.1 mm, center: [0, -450.95 mm]) }
   room = cut(in_plan, depth: 54.9 mm)
-  sketch rear_plan on xz(535 mm) { outline = circle(d: 22.4 mm, center: [-52 mm, 46 mm]) + circle(d: 12.2 mm, center: [66 mm, 42 mm]) + circle(d: 12.7 mm, center: [42 mm, 42 mm]) }
-  // отверстия под красную кнопку, гнездо 24 В и предохранитель
+  sketch rear_plan on xz(535 mm) { outline = circle(d: 22.4 mm, center: [-52 mm, 46 mm]) + circle(d: 12.2 mm, center: [66 mm, 42 mm]) + circle(d: 12.7 mm, center: [42 mm, 42 mm]) + circle(d: 16.4 mm, center: [54 mm, 61 mm]) }
+  // отверстия под красную кнопку, кнопку пуска, гнездо 24 В и предохранитель
   rear_holes = cut(rear_plan, depth: 4 mm)
   sketch slot_plan on yz { outline = repeat(slot(from: [0, -9 mm], to: [0, 9 mm], width: 3 mm), at: row(from: [-500 mm, 40 mm], to: [-390 mm, 40 mm], count: 12)) }
   // щели для воздуха сбоку, чтобы сверху ничего не упало внутрь

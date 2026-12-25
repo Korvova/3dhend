@@ -1,0 +1,17 @@
+partdown 3
+part "Рамка экрана" {
+  material "PETG"
+  color "#d9dce0"
+  made by print(walls: 5, infill: 60)
+  // К ней снаружи привинчены прозрачные листы вокруг гравера.
+  sketch plan on xy(236 mm) { outline = rect(4 mm, 99 mm, center: [81 mm, -101.5 mm]) + rect(71 mm, 4 mm, center: [47.5 mm, -54 mm]) + rect(4 mm, 54 mm, center: [14 mm, -79 mm]) + rect(9 mm, 5 mm, center: [78.5 mm, -148.5 mm]) }
+  bars = extrude(plan, 14 mm)
+  sketch screw_plan on xz(151 mm) { outline = repeat(circle(d: 3.4 mm), at: [[77 mm, 239 mm], [77 mm, 247 mm]]) }
+  screws = cut(screw_plan, depth: 8 mm)
+  sketch front_plan on xz(56 mm) { outline = repeat(circle(d: 2.5 mm), at: [[24 mm, 243 mm], [70 mm, 243 mm]]) }
+  front_screws = cut(front_plan, depth: 4 mm)
+  sketch side_plan on yz { outline = repeat(circle(d: 2.5 mm), at: [[-65 mm, 243 mm], [-98 mm, 243 mm], [-135 mm, 243 mm]]) }
+  side_screws = cut(side_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [47 mm, -100 mm, 250 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

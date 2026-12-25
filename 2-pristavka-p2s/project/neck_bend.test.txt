@@ -1,6 +1,6 @@
 {
  "title": "Шейка: упор руки",
- "format": "3.154",
+ "format": "4.156",
  "target": 3,
  "body": "left.turret_base",
  "inputs": [
@@ -8,10 +8,10 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d1v6jf6f2166136261;axis=z;parts=01pwn,1,0 067zc,18,2 0dhtn,1,0 0edl1,2,0 0wlaq,2,1 1rgnp,2,0 4guna,2,0 593qj,2,0 6f6ai,4,0 7tmys,4,0 7w25x,3,0 7w3wf,2,0 89ni1,2,0 8fuu8,3,0 8uwzf,2,0 ac20g,6,0 assng,6,0 c0e3i,6,1 cie9w,6,0 cx4t2,2,1 de7y7,2,0 dlee9,2,0 eqj8x,6,0 fh292,2,1 fmy1b,4,0 fq9pr,2,0 g01b0,2,0 g5eka,2,0 g85z4,2,0 g99y6,1,0 goa1r,4,0 h3m7y,1,0 h99z3,1,0 htf70,1,0 i4l7q,1,0 ibmvv,1,0 imork,1,0 k8tt8,2,0 kqqbw,2,0 lslme,1,0 m90os,3,0 meui1,2,0 narwh,1,0 nhtp4,2,0 o4gwn,1,0 ofs0o,1,0 oyuyh,1,0 plva5,12,0 q76k2,2,0 qls5a,2,1 qusya,6,0 rfz6d,1,0 sset3,1,0 t3b50,2,0 tujcp,2,0 xhws3,2,0;067zc:contact=-19,63,-19,-19,23.3,23.3 -40,19,-23.3,-23.3,19,19 194,228,197,214,201,218;0wlaq:contact=-19,63,-19,23.1 -40,19,-23.1,19 194,228,201,214;c0e3i:contact=-19,63,-15.1,22.3 -40,19,-36.3,14.3 194,228,194,194;cx4t2:contact=-19,63,22,63 -40,19,-40,18 194,228,228,228;fh292:contact=-19,63,-19,33.3 -40,19,-40,19 194,228,194,218;qls5a:contact=-19,63,-6,6 -40,19,-3.8,19 194,228,194,228;fh292:material=PETG;067zc:material=304 stainless;0wlaq:material=PETG;1.9 N m / 392 mm=4.846939;#=47cy79",
+  "loads": "source=d1azf7vx2166136261;axis=z;parts=01pwn,1,0 067zc,16,2 0dhtn,1,0 0exeq,1,0 0vpqg,2,0 0wlaq,2,1 1rgnp,2,0 24ydg,1,0 2cejk,1,0 2sbai,1,0 2tams,2,0 3toib,2,0 3umko,1,0 40875,2,0 40t71,1,0 4guna,2,0 4xqu2,4,0 56l8h,2,0 593qj,2,0 5fj60,1,0 5gc79,1,0 5gvij,1,0 63t8h,1,0 669pt,1,0 6f6ai,4,0 7ewt6,1,0 7tmys,4,0 7w25x,3,0 7w3wf,2,0 89ni1,2,0 8fuu8,3,0 8sul5,1,0 8uwzf,2,0 ac20g,6,0 ag50z,1,0 assng,6,0 c0e3i,5,1 cie9w,6,0 cx4t2,2,1 de7y7,2,0 dlee9,6,0 eqj8x,9,0 fchsz,2,0 fh292,2,1 fk6he,1,0 fmy1b,4,0 fq9pr,2,0 g01b0,2,0 g1wly,4,0 g68r9,1,0 g85z4,2,0 g99y6,1,0 goa1r,4,0 h38rc,1,0 h3m7y,1,0 h99z3,1,0 htf70,1,0 i2mgd,2,0 i4l7q,1,0 ibmvv,1,0 ilrg4,2,0 imork,1,0 k8tt8,2,0 kjqll,2,0 kqqbw,2,0 kzc4e,2,0 lgfiy,2,0 lslme,1,0 m90os,3,0 man9v,1,0 mv8vf,2,0 narwh,1,0 nbww8,4,0 nhtp4,2,0 ny4rz,4,0 o4gwn,1,0 ofs0o,1,0 okcdy,1,0 oyuyh,1,0 p6dbk,1,0 piyds,2,0 plva5,13,0 q17mq,1,0 q76k2,2,0 qk6e3,2,0 qls5a,2,1 qusya,6,0 rfz6d,1,0 sgscn,1,0 sset3,1,0 t3b50,6,0 tujcp,2,0 v1o82,1,0 v5xnf,2,0 yaqju,4,0;067zc:contact=-19,63,-19,-19,23.3,23.3 -40,19,-23.3,-23.3,19,19 194,228,197,214,201,218;0wlaq:contact=-19,63,-19,23.1 -40,19,-23.1,19 194,228,201,214;c0e3i:contact=-19,63,-15.1,22.3 -40,19,-36.3,14.3 194,228,194,194;cx4t2:contact=-19,63,22,63 -40,19,-40,18 194,228,228,228;fh292:contact=-19,63,-19,33.3 -40,19,-40,19 194,228,194,218;qls5a:contact=-19,63,-6,6 -40,19,-3.8,19 194,228,194,228;fh292:material=PETG;067zc:material=304 stainless;0wlaq:material=PETG;1.9 N m / 392 mm @ =4.846939;#=iqv7dl",
   "touches": "0=1;0:fh292=1;0:067zc=0.46;0:0wlaq=0.74;1=0",
   "strength": "formed=",
-  "answer": "source=d1v6jf6f2166136261;axis=z;solid=1693941372;strength=4070876686;up=[0,0,1];asked=3243666478;seconds=16"
+  "answer": "source=d1azf7vx2166136261;axis=z;solid=1693941372;strength=4070876686;up=[0,0,1];asked=3243666478;seconds=11"
  },
  "partBox": [
   [-19,-40,194],
@@ -19,7 +19,7 @@
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
- "seconds": 60,
+ "duration": "60 s",
  "clamps": [
   {
    "name": "Подшипники",
@@ -37,8 +37,8 @@
     "bracket_screws hole [0,0,-1] from [30.3,-29.7,222.6] to [33.7,-26.3,228] 0t7z-lbb2-314-d4n8-1et0-@9mxn",
     "bracket_screws hole [0,0,-1] from [52.3,-29.7,222.6] to [55.7,-26.3,228] 0t7z-em1k-314-vuyj-wy5p-@ji2c"
    ],
-   "newtons": [0,0,-10],
-   "torque_Nmm": [3200,0,0],
+   "force": [0,0,"-10 N"],
+   "torque": ["3200 N·mm",0,0],
    "supports": false
   }
  ]

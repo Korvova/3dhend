@@ -1,0 +1,21 @@
+partdown 3
+part "Держатель пружины и упор" {
+  material "PETG"
+  color "#d9dce0"
+  made by print(walls: 5, infill: 60)
+  // На оси М4 крутится пружина подъёма. Снизу наклеена резинка 3 мм: в неё приходит ползунок.
+  sketch base_plan on xy(419 mm) { outline = rect(28 mm, 14 mm, center: [0, -144 mm]) }
+  base = extrude(base_plan, 11 mm)
+  sketch tape_plan on xy(430 mm) { outline = rect(12 mm, 3 mm, center: [0, -141.5 mm]) }
+  tape_slot = cut(tape_plan, depth: 12 mm)
+  sketch cheek_plan on yz(-10.5 mm) { outline = polygon([[-137 mm, 429.9 mm], [-157 mm, 430.2 mm], [-158 mm, 446 mm], [-152 mm, 449 mm], [-146 mm, 447 mm], [-137 mm, 432 mm]]) }
+  cheek_a = extrude(cheek_plan, 4 mm)
+  sketch cheek_plan_2 on yz(6.5 mm) { outline = polygon([[-137 mm, 429.9 mm], [-157 mm, 430.2 mm], [-158 mm, 446 mm], [-152 mm, 449 mm], [-146 mm, 447 mm], [-137 mm, 432 mm]]) }
+  cheek_b = extrude(cheek_plan_2, 4 mm)
+  sketch axle_plan on yz { outline = circle(d: 4.2 mm, center: [-152.1 mm, 441 mm]) }
+  axle = cut(axle_plan)
+  sketch screw_plan on xz { outline = repeat(circle(d: 3.4 mm), at: [[-9 mm, 424 mm], [9 mm, 424 mm]]) }
+  screws = cut(screw_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -137 mm, 430 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

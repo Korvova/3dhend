@@ -1,0 +1,22 @@
+partdown 3
+part "Стойка мотора поворота" {
+  material "PETG"
+  color "#d5d8dc"
+  made by print(walls: 5, infill: 40)
+  or made by machine, material "6061-T6"
+  // Мотор вставляют снизу и привинчивают за верх. Печатается верхом вниз.
+  sketch top_plan on xy(49 mm) { outline = rect(54 mm, 32 mm, center: [13 mm, 0]) & circle(d: 75 mm) }
+  top = extrude(top_plan, 4 mm)
+  sketch horn_plan on xy(53 mm) { outline = circle(d: 21 mm) }
+  // диск мотора крутится в этом окне
+  horn_hole = cut(horn_plan, depth: 4 mm)
+  sketch wall_plan on xy(16 mm) { outline = (repeat(rect(54 mm, 3.35 mm), at: [[13 mm, 14.325 mm], [13 mm, -14.325 mm]])) & circle(d: 75 mm) }
+  walls = extrude(wall_plan, 33.01 mm)
+  sketch foot_plan on xy(16 mm) { outline = repeat(rect(34 mm, 13 mm), at: [[10 mm, 22 mm], [10 mm, -22 mm]]) }
+  feet = extrude(foot_plan, 14 mm)
+  servo_screws = hole(top.top, at: [[31.2 mm, 9.35 mm], [31.2 mm, -9.35 mm]], d: 2.3 mm, countersink_d: 4.4 mm)
+  floor_screws = hole(feet.bottom, at: [[0, 22 mm], [20 mm, 22 mm], [0, -22 mm], [20 mm, -22 mm]], d: 3.4 mm, depth: 11 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo = place(origin: [0, 0, 51 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 53 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

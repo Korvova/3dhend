@@ -1,0 +1,12 @@
+partdown 3
+part "Кнопка пуск" {
+  material "ABS"
+  color "#2f8f5b"
+  bought
+  designation "Кнопка зелёная без фиксации, 16 мм, один замыкающий контакт, 24 В"
+  sketch neck_plan on xz(505 mm) { outline = circle(d: 16 mm, center: [54 mm, 61 mm]) }
+  neck = extrude(neck_plan, 30.01 mm)
+  sketch cap_plan on xz(535 mm) { outline = circle(d: 20 mm, center: [54 mm, 61 mm]) }
+  cap = extrude(cap_plan, 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

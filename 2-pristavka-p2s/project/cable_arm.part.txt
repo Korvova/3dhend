@@ -1,0 +1,15 @@
+partdown 3
+part "Вынос кабеля" {
+  material "PETG"
+  color "#d9dce0"
+  made by print(walls: 5, infill: 60)
+  // Держит подвижный конец кабельной цепи. Стяжка в прорезях снимает натяг с проводов инструментов.
+  sketch side_view on yz(-10 mm) { outline = polygon([[-157 mm, 436 mm], [-162 mm, 436 mm], [-162 mm, 468 mm], [-206 mm, 468 mm], [-206 mm, 472 mm], [-157 mm, 472 mm]]) }
+  body = extrude(side_view, 20 mm)
+  sketch screw_plan on xz { outline = repeat(circle(d: 3.4 mm), at: [[0, 444 mm], [0, 453 mm]]) }
+  screws = cut(screw_plan)
+  sketch tie_plan on xy { outline = repeat(rect(2 mm, 5 mm), at: [[-6 mm, -172 mm], [6 mm, -172 mm]]) + repeat(circle(d: 3.4 mm), at: [[0, -190 mm], [0, -201 mm]]) }
+  ties = cut(tie_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -180 mm, 472 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

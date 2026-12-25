@@ -1,0 +1,47 @@
+partdown 3
+part "Ползунок гравера" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 5, infill: 60)
+  // Держит гравер двумя хомутами. Кнопка, регулятор и гнездо зарядки остаются открыты.
+  param dia: length = 20.6 mm in 18.1 mm..23.1 mm "Диаметр инструмента, измерить"
+  param liner: length = 1.5 mm in 1..2.5 mm "Мягкая прокладка"
+  let bore = dia + 2 * liner
+  sketch plan on xz(135 mm) { outline = rect(28 mm, 154 mm, center: [47 mm, 339 mm], corner: 2 mm) }
+  plate = extrude(plan, 6 mm)
+  sketch rib_plan on xz(124 mm) { outline = repeat(rect(3.4 mm, 154 mm), at: [[34.7 mm, 339 mm], [59.3 mm, 339 mm]]) }
+  // рёбра по краям, головки винтов проходят между ними
+  ribs = extrude(rib_plan, 11.5 mm)
+  sketch shelf_plan on xy(323 mm) { outline = rect(30 mm, 23.4 mm, center: [19.0 mm, -122.7 mm]) - circle(d: dia + 4 mm, center: [47 mm, -110 mm]) }
+  // полка с диском лежит на магните толкателя
+  shelf = extrude(shelf_plan, 15.5 mm)
+  sketch top_plan on xy(338.4 mm) { outline = rect(21 mm, 23.4 mm, center: [23.5 mm, -122.7 mm]) - circle(d: dia + 4 mm, center: [47 mm, -110 mm]) }
+  shelf_top = extrude(top_plan, 5.6 mm)
+  sketch root_plan on xy(323 mm) { outline = rect(34 mm, 7 mm, center: [40 mm, -132.5 mm]) }
+  // пятка: полка держится за плиту ниже винтов блока
+  root = extrude(root_plan, 15.5 mm)
+  sketch heel_plan on xy(303 mm) { outline = rect(30 mm, 7 mm, center: [42 mm, -132.5 mm]) }
+  heel = extrude(heel_plan, 20.1 mm)
+  disc_screw = hole(shelf.bottom, at: [12.8 mm, 122 mm], d: 3.3 mm, depth: 12 mm)
+  sketch clamp_1_plan on xy(262 mm) { outline = rect(bore + 17 mm, 14 mm, center: [47 mm, -117.4 mm]) + rect(28 mm, 22 mm, center: [47 mm, -124.1 mm]) - circle(d: bore, center: [47 mm, -110 mm]) }
+  clamp_1 = extrude(clamp_1_plan, 14 mm)
+  sketch clamp_1_screws on xz(118.4 mm) { outline = repeat(circle(d: 4 mm), at: [[47 mm - bore / 2 - 5 mm, 269 mm], [47 mm + bore / 2 + 5 mm, 269 mm]]) }
+  // сюда вплавлены втулки М3
+  clamp_1_inserts = cut(clamp_1_screws, depth: 8 mm)
+  sketch clamp_2_plan on xy(388 mm) { outline = rect(bore + 17 mm, 14 mm, center: [47 mm, -117.4 mm]) + rect(28 mm, 22 mm, center: [47 mm, -124.1 mm]) - circle(d: bore, center: [47 mm, -110 mm]) }
+  clamp_2 = extrude(clamp_2_plan, 14 mm)
+  sketch clamp_2_screws on xz(118.4 mm) { outline = repeat(circle(d: 4 mm), at: [[47 mm - bore / 2 - 5 mm, 395 mm], [47 mm + bore / 2 + 5 mm, 395 mm]]) }
+  // сюда вплавлены втулки М3
+  clamp_2_inserts = cut(clamp_2_screws, depth: 8 mm)
+  sketch block_plan on xz(135 mm) { outline = repeat(circle(d: 3.4 mm), at: grid(center: [47 mm, 350 mm], count: [2, 2], step: [15 mm, 16 mm])) + circle(d: 3 mm, center: [47 mm, 411 mm]) }
+  block_screws = cut(block_plan)
+  nose_screws = hole(clamp_1.bottom, at: [[37 mm, 129 mm], [57 mm, 129 mm]], d: 2.5 mm, depth: 10 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift = place(origin: [0, 0, 205 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame block = place(origin: [47 mm, -141 mm, 350 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame disc = place(origin: [12.8 mm, -122 mm, 323 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tool = place(origin: [47 mm, -110 mm, 205 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hold_1 = place(origin: [47 mm, -110 mm, 262 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hold_2 = place(origin: [47 mm, -110 mm, 388 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [47 mm, -141 mm, 339 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Уголок 35" {
+  material "A380"
+  color "#aeb4bb"
+  bought
+  designation "Уголок литой для профиля 40x40, 35x35x35 мм, паз 8"
+  sketch plan on xz(17.5 mm) { outline = polygon([[0, 0], [35 mm, 0], [35 mm, 5 mm], [5 mm, 5 mm], [5 mm, 35 mm], [0, 35 mm]]) }
+  body = extrude(plan, 35 mm, down: true)
+  sketch rib_plan on xz(17.5 mm) { outline = polygon([[4.9 mm, 4.9 mm], [35 mm, 4.9 mm], [4.9 mm, 35 mm]]) }
+  rib_a = extrude(rib_plan, 4 mm, down: true)
+  sketch rib_plan_2 on xz(-13.5 mm) { outline = polygon([[4.9 mm, 4.9 mm], [35 mm, 4.9 mm], [4.9 mm, 35 mm]]) }
+  rib_b = extrude(rib_plan_2, 4 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

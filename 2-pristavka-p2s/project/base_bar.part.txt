@@ -9,6 +9,8 @@ part "Полоса основания" {
   // винты рельса М3, полы М4 крепятся по внутреннему краю
   rail_taps = hole(bar.top, at: row(from: [115 mm, -549.5 mm], to: [115 mm, -24.5 mm], count: 8), d: 2.5 mm)
   floor_taps = hole(bar.top, at: [[92 mm, -547 mm], [92 mm, -397 mm], [92 mm, -362.5 mm], [92 mm, -212.5 mm], [92 mm, -178 mm], [92 mm, -28 mm]], d: 3.3 mm)
+  // снизу привинчена полоса под стойку каретки
+  strip_taps = hole(bar.bottom, at: [[92 mm, 142 mm], [128 mm, 142 mm], [92 mm, 238 mm], [128 mm, 238 mm]], d: 4.2 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame foot_1 = place(origin: [110 mm, -40 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame foot_2 = place(origin: [110 mm, -287 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])

@@ -9,6 +9,11 @@ assembly "Приставка с руками к P2S" {
   param part_x: length = 0 in -60..60 mm "Деталь на пластине, вбок"
   param part_y: length = 128 mm in 40..190 mm "Деталь от края пластины"
   param door_open: angle = 90 deg in 85..90 deg "Дверца открыта"
+  param turned: angle = -18 deg in -180..180 deg "Поворот платформы"
+  param half_open: length = 20 mm in 8..36 mm "Половина раствора тисков"
+  param cart: length = 246 mm in -47..246 mm "Каретка: справа стоянка"
+  param grav_z: length = 205 mm in 80..205 mm "Высота сверла"
+  param driver_z: length = 205 mm in 80..205 mm "Высота биты"
   let left_z = 137 mm + lift
   let left_flat = sqrt(392 mm * 392 mm - (290 mm - left_z) * (290 mm - left_z))
   let left_turn = asin(115 mm / left_flat)
@@ -100,6 +105,25 @@ assembly "Приставка с руками к P2S" {
   use top_camera = part("camera.part")
   joint top_camera_mount = fixed(cam_plate.camera, top_camera.seat, same_way: true)
 
+  // Каретка с гравером и отвёрткой приходит справа
+  use side = assembly("side.asm", cart: cart, grav_z: grav_z, driver_z: driver_z)
+  joint side_mount = fixed(home, side.strip.home, same_way: true)
+  use tray = part("screw_tray.part")
+  joint tray_mount = fixed(table.tray, tray.seat, same_way: true)
+  use screws = part("screw_m3.part", copies: 4)
+  joint screw_1 = fixed(tray.pit_1, screws[0].seat, same_way: true)
+  joint screw_2 = fixed(tray.pit_2, screws[1].seat, same_way: true)
+  joint screw_3 = fixed(tray.pit_3, screws[2].seat, same_way: true)
+  joint screw_4 = fixed(tray.pit_4, screws[3].seat, same_way: true)
+  // Пуск: без него моторы не включаются и после красной кнопки, и после пропажи тока
+  use start_button = part("start_button.part")
+  joint start_button_fixed = fixed(home, start_button.home, same_way: true)
+  use relays = part("relay.part", copies: 2)
+  frame relay_1_at = place(origin: [-45 mm, -345 mm, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame relay_2_at = place(origin: [-45 mm, -310 mm, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint relay_1_mount = fixed(relay_1_at, relays[0].seat, same_way: true)
+  joint relay_2_mount = fixed(relay_2_at, relays[1].seat, same_way: true)
+
   // Две руки: левая собирает, правая достаёт деталь из принтера
   use left = assembly("arm.asm", to_in: 115 mm, to_y: -110 mm, to_z: left_z)
   use right = assembly("arm.asm", mirror: yz, to_in: 115 mm - part_x, to_y: plate_in + part_y, to_z: right_z)
@@ -108,15 +132,14 @@ assembly "Приставка с руками к P2S" {
   joint left_arm_mount = fixed(left_rail_at, left.base_rail.seat, same_way: true)
   joint right_arm_mount = fixed(right_rail_at, right.base_rail.seat, same_way: true)
 
-  // Два держателя, привинчены к столу
-  use holder_left = assembly("holder.asm")
-  use holder_right = assembly("holder.asm", mirror: yz)
-  joint holder_left_mount = fixed(table.holder_left, holder_left.bracket.mount, same_way: true)
-  joint holder_right_mount = fixed(table.holder_right, holder_right.bracket.mount, same_way: true)
+  // Крутящаяся платформа с одними тисками в середине
+  use turntable = assembly("turntable.asm", turned: turned, half_open: half_open)
+  frame turntable_at = place(origin: [0, -110 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint turntable_mount = fixed(turntable_at, turntable.base.home, same_way: true)
 
   // Пробная сборка: коробочка и крышка
   use toy_box = part("toy_box.part")
-  joint toy_box_place = fixed(table.work, toy_box.base, same_way: true)
+  joint toy_box_place = fixed(turntable.platform.work, toy_box.base, same_way: true)
   use lids = part("toy_lid.part", copies: 2)
   frame lid_way = place(origin: [0, -110 mm, 100 mm], z: [0, 0, 1], x: [sin(left_turn), cos(left_turn), 0])
   joint lid_in = prismatic(lid_way, lids[0].shoulder, limit: 0..60 mm, at: lift, same_way: true)

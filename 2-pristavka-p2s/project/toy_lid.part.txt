@@ -3,7 +3,7 @@ part "Пример: крышка" {
   material "PLA"
   color "#ff7a1a"
   made by print(walls: 3, infill: 15)
-  // Печатается пробкой вниз. Круглая, поэтому рука ставит её под любым углом.
+  // Печатается пробкой вниз, под ушками нужна поддержка. Под ушки коробочку подворачивает платформа.
   sketch peg_plan on xy(-6 mm) { outline = circle(d: 33.4 mm) }
   peg = extrude(peg_plan, 6.01 mm)
   peg_edge = chamfer(edges(peg.bottom, peg.sides), 1.2 mm)
@@ -12,6 +12,11 @@ part "Пример: крышка" {
   cone = loft([cone_low, cone_top])
   sketch rim_plan on xy(2.99 mm) { outline = circle(d: 39 mm) }
   rim = extrude(rim_plan, 2.5 mm)
+  sketch ear_plan on xy(1.7 mm) { outline = slot(from: [9 mm, -7.96 mm], to: [17.51 mm, -15.49 mm], width: 9.4 mm) + slot(from: [-9 mm, 7.96 mm], to: [-17.51 mm, 15.49 mm], width: 9.4 mm) }
+  // ушки под два винта М3
+  ears = extrude(ear_plan, 3.79 mm)
+  sketch hole_plan on xy(5.49 mm) { outline = repeat(circle(d: 3.4 mm), at: [[17.51 mm, -15.49 mm], [-17.51 mm, 15.49 mm]]) }
+  screw_holes = cut(hole_plan, depth: 6 mm)
   sketch sign_plan on xy(5.4 mm) { outline = rect(4 mm, 20 mm) }
   // ручка под щипцы
   sign = extrude(sign_plan, 16 mm)

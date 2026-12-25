@@ -1,0 +1,11 @@
+partdown 3
+part "Стальной диск" {
+  material "1018 steel"
+  color "#aeb4bb"
+  designation "Диск из мягкой стали 25x5 мм, под винт М4 впотай"
+  made by machine
+  sketch plan on xy { outline = circle(d: 24.6 mm) }
+  disc = extrude(plan, 5 mm)
+  screw = hole(disc.bottom, at: [0, 0], d: 4.4 mm, countersink_d: 8.4 mm)
+  frame seat = place(origin: [0, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

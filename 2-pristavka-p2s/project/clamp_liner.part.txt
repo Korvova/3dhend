@@ -1,0 +1,11 @@
+partdown 3
+part "Прокладка хомута" {
+  material "TPU 95A"
+  color "#26282b"
+  made by print(walls: 3, infill: 100)
+  param dia: length = 20.6 mm in 18..38 mm "Диаметр инструмента, измерить"
+  param liner: length = 1.5 mm in 1..2.5 mm "Толщина"
+  sketch plan on xy { outline = circle(d: dia + 2 * liner) - circle(d: dia) - rect(dia, 0.8 mm, center: [dia / 2, 0]) }
+  body = extrude(plan, 14 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

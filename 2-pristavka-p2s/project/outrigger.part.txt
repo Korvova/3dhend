@@ -1,0 +1,14 @@
+partdown 3
+part "Полоса под стойку" {
+  material "1018 steel"
+  color "#aeb4bb"
+  bought
+  designation "Полоса стальная 120x4 мм, отрезать 425 мм"
+  // Лежит на столе под обеими полосами основания и выносит опору вправо, под стойку.
+  sketch plan on xy { outline = rect(425 mm, 120 mm, center: [77.5 mm, -190 mm], corner: 3 mm) }
+  bar = extrude(plan, 4 mm)
+  bar_screws = hole(bar.bottom, at: [[92 mm, 142 mm], [128 mm, 142 mm], [92 mm, 238 mm], [128 mm, 238 mm], [-92 mm, 142 mm], [-128 mm, 142 mm], [-92 mm, 238 mm], [-128 mm, 238 mm]], d: 5.3 mm, countersink_d: 10.4 mm)
+  post_screw = hole(bar.bottom, at: [270 mm, 190 mm], d: 8.4 mm, countersink_d: 15.5 mm)
+  angle_screws = hole(bar.top, at: [[232 mm, -190 mm], [270 mm, -152 mm], [270 mm, -228 mm]], d: 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

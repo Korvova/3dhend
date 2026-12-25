@@ -1,0 +1,12 @@
+partdown 3
+part "Электромагнит" {
+  material "1018 steel"
+  color "#5d6268"
+  bought
+  designation "Электромагнит удерживающий ZYE1-P25/20, 24 В, 4 Вт, 50 Н, 25x20 мм, резьба М4"
+  mass 50 g
+  sketch plan on xy { outline = circle(d: 25 mm) }
+  body = extrude(plan, 20 mm)
+  thread = hole(body.bottom, at: [0, 0], d: 3.3 mm, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

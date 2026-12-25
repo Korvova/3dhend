@@ -1,0 +1,24 @@
+partdown 3
+part "Губка тисков сменная" {
+  material "PETG"
+  color "#8f82e6"
+  made by print(walls: 5, infill: 60)
+  or made by machine, material "6061-T6"
+  // Держится двумя винтами М3 сверху. Под другую деталь печатают другую пару.
+  param wide: length = 60 mm in 50..70 mm "Ширина губки"
+  param tall: length = 18 mm in 10..24 mm "Высота губки"
+  sketch wall_plan on xy { outline = rect(6 mm, wide, center: [5 mm, 0]) }
+  wall = extrude(wall_plan, tall)
+  sketch foot_plan on xy { outline = rect(14 mm, wide, center: [13 mm, 0]) }
+  foot = extrude(foot_plan, 4 mm)
+  sketch rib_plan on xz(-2 mm) { outline = polygon([[7.9 mm, 3.9 mm], [19.5 mm, 3.9 mm], [7.9 mm, tall - 2 mm]]) }
+  // рёбра не дают губке отгибаться
+  rib_middle = extrude(rib_plan, 4 mm)
+  sketch rib_side_a on xz(-29 mm) { outline = polygon([[7.9 mm, 3.9 mm], [19.5 mm, 3.9 mm], [7.9 mm, tall - 2 mm]]) }
+  rib_a = extrude(rib_side_a, 3 mm)
+  sketch rib_side_b on xz(26 mm) { outline = polygon([[7.9 mm, 3.9 mm], [19.5 mm, 3.9 mm], [7.9 mm, tall - 2 mm]]) }
+  rib_b = extrude(rib_side_b, 3 mm)
+  screws = hole(foot.top, at: [[14 mm, 20 mm], [14 mm, -20 mm]], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [2 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}
