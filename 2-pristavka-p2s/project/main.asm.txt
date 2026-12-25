@@ -62,7 +62,7 @@ assembly "Приставка с руками к P2S" {
   use stop_button = part("stop_button.part")
   // 220 В в станции нет: покупной закрытый адаптер стоит рядом, сюда приходит только 24 В
   use adapter = part("adapter.part")
-  frame adapter_at = place(origin: [205 mm, -470 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame adapter_at = place(origin: [205 mm, -565 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint adapter_place = fixed(adapter_at, adapter.seat, same_way: true)
   use dc_socket = part("dc_socket.part")
   use fuse_holder = part("fuse_holder.part")
@@ -135,6 +135,14 @@ assembly "Приставка с руками к P2S" {
   frame relay_2_at = place(origin: [-45 mm, -310 mm, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
   joint relay_1_mount = fixed(relay_1_at, relays[0].seat, same_way: true)
   joint relay_2_mount = fixed(relay_2_at, relays[1].seat, same_way: true)
+
+  // Корзина для готового справа: левая рука поворачивается к ней поперёк станции. Слева мешает открытая дверца
+  use basket_base = part("basket_base.part")
+  joint basket_base_fixed = fixed(home, basket_base.home, same_way: true)
+  use basket = part("basket.part")
+  joint basket_place = fixed(basket_base.basket, basket.seat, same_way: true)
+  use basket_mat = part("basket_mat.part")
+  joint basket_mat_place = fixed(basket.mat, basket_mat.seat, same_way: true)
 
   // Две руки: левая собирает, правая достаёт деталь из принтера
   use left = assembly("arm.asm", to_in: 115 mm, to_y: -110 mm, to_z: left_z)

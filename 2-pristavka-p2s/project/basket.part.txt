@@ -1,0 +1,22 @@
+partdown 3
+part "Корзина для готового" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 3, infill: 20)
+  or made by print, material "PLA"
+  // Стоит в подставке справа от станции. Чтобы забрать готовое, корзину поднимают целиком.
+  param wide: length = 140 mm in 100..160 mm "Ширина"
+  param deep: length = 120 mm in 90..125 mm "Глубина"
+  param tall: length = 60 mm in 40..70 mm "Высота стенок"
+  param wall: length = 2.4 mm in 1.6..3.2 mm "Стенка"
+  sketch plan on xy { outline = rect(wide, deep, corner: 14 mm) }
+  body = extrude(plan, tall)
+  foot_edge = chamfer(edges(body.bottom, body.sides), 1.5 mm)
+  hollow = shell(open: body.top, wall: wall)
+  sketch scoop_plan on yz(wide / 2 + 5 mm) { outline = rect(70 mm, 44 mm, center: [0, tall], corner: 12 mm) }
+  // вырез снаружи: сюда проходит рука, стенка со стороны робота целая
+  scoop = cut(scoop_plan, depth: 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mat = place(origin: [0, 0, wall], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

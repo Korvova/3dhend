@@ -1,0 +1,11 @@
+partdown 3
+part "Коврик корзины" {
+  material "Felt" (density: 200 kg/m3)
+  color "#d9d3c7"
+  bought
+  designation "Войлок на клею 3 мм, вырезать 132x112 мм"
+  // Смягчает касание: деталь рука ставит, а не бросает.
+  sketch plan on xy { outline = rect(132 mm, 112 mm, corner: 10 mm) }
+  mat = extrude(plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

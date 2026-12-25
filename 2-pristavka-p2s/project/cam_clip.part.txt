@@ -4,17 +4,17 @@ part "Держатель камеры на руке" {
   color "#6f5fd6"
   made by print(walls: 4, infill: 60)
   // Начало: середина платы камеры. Перед держателя смотрит по -Z, трубка проходит ниже, по -Y.
-  param off: length = 28.5 mm in 28..32 mm "От трубки до середины камеры"
+  param off: length = 30 mm in 30..34 mm "От трубки до середины камеры"
   param tilt: angle = 8 deg in 0..12 deg "Наклон камеры к щипцам"
-  // rough: камера ещё не куплена, прорези подходят к отверстиям квадратом от 26 до 35 мм
-  param holes: length = 34 mm in 26..35 mm "Между отверстиями платы"
+  // rough: плата взята на глаз по фото из магазина, вырезы около 30x30 мм. Прорези берут от 24 до 39 мм вбок
+  param wide: length = 30.4 mm in 24..39 mm "Между винтами вбок"
+  param tall: length = 30 mm in 26..38 mm "Между винтами вверх"
   param tube_d: length = 12 mm in 10..12.5 mm "Трубка"
   param long: length = 22 mm in 20..26 mm "Длина хомута"
   let s = sin(tilt)
   let c = cos(tilt)
-  let half = holes / 2
-  sketch plate_plan on xy { outline = rect(42 mm, 42 mm, corner: 4 mm) - rect(21 mm, 21 mm, corner: 3 mm) - slot(from: [12.8 mm, 12.8 mm], to: [17.6 mm, 17.6 mm], width: 2.4 mm) - slot(from: [-12.8 mm, 12.8 mm], to: [-17.6 mm, 17.6 mm], width: 2.4 mm) - slot(from: [12.8 mm, -12.8 mm], to: [17.6 mm, -17.6 mm], width: 2.4 mm) - slot(from: [-12.8 mm, -12.8 mm], to: [-17.6 mm, -17.6 mm], width: 2.4 mm) }
-  // косые прорези: винты М2 подходят к платам разного размера
+  sketch plate_plan on xy { outline = rect(46 mm, tall + 12 mm, corner: 4 mm) - rect(20 mm, tall - 9 mm, corner: 3 mm) - slot(from: [11.8 mm, tall / 2], to: [19.6 mm, tall / 2], width: 3.4 mm) - slot(from: [-11.8 mm, tall / 2], to: [-19.6 mm, tall / 2], width: 3.4 mm) - slot(from: [11.8 mm, -tall / 2], to: [19.6 mm, -tall / 2], width: 3.4 mm) - slot(from: [-11.8 mm, -tall / 2], to: [-19.6 mm, -tall / 2], width: 3.4 mm) }
+  // винты М3 стоят в прорезях, прижимают края платы широкими шайбами
   plate = extrude(plate_plan, 4 mm)
   sketch saddle_plan on yz(-14 mm) { outline = polygon([[-off + 0.3 mm / c, 0], [-off + 11 mm / c, 0], [-off + 11 mm * c - long * s, 11 mm * s + long * c], [-off + 0.3 mm * c - long * s, 0.3 mm * s + long * c]]) }
   // верхняя половина хомута: разрез по оси трубки, камеру можно снять, не разбирая кисть
@@ -32,9 +32,9 @@ part "Держатель камеры на руке" {
   tie_slot = cut(tie_plan)
   frame seat = place(origin: [0, -off, 0], z: [0, -s, c], x: [1, 0, 0])
   frame camera = place(origin: [0, 0, -5 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame spacer_1 = place(origin: [half, half, 0], z: [0, 0, -1], x: [1, 0, 0])
-  frame spacer_2 = place(origin: [-half, half, 0], z: [0, 0, -1], x: [1, 0, 0])
-  frame spacer_3 = place(origin: [half, -half, 0], z: [0, 0, -1], x: [1, 0, 0])
-  frame spacer_4 = place(origin: [-half, -half, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_1 = place(origin: [wide / 2, tall / 2, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_2 = place(origin: [-wide / 2, tall / 2, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_3 = place(origin: [wide / 2, -tall / 2, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_4 = place(origin: [-wide / 2, -tall / 2, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }
