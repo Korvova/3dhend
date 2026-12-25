@@ -16,6 +16,11 @@ part "Крышка электроники передняя" {
   sketch front_exit on xz(210 mm) { outline = repeat(rect(16 mm, 12 mm), at: [[-50 mm, 22 mm], [50 mm, 22 mm]]) }
   // выходы проводов к моторам платформы и тисков
   front_exits = cut(front_exit, depth: 6 mm)
+  sketch door_plan on xy(74 mm) { outline = repeat(rect(15 mm, 18 mm, corner: 2 mm), at: [[-77 mm, -221 mm], [77 mm, -221 mm]]) + repeat(circle(d: 3.4 mm), at: [[-60 mm, -230 mm], [-60 mm, -212 mm], [60 mm, -230 mm], [60 mm, -212 mm], [-76.5 mm, -262 mm], [-76.5 mm, -248 mm], [76.5 mm, -262 mm], [76.5 mm, -248 mm]]) }
+  // сверху вводы кабелей рук, рядом винты вводов и концов кабельных цепей
+  doors = cut(door_plan, depth: 4 mm)
+  frame hood_right = place(origin: [77 mm, -221 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hood_left = place(origin: [-77 mm, -221 mm, 74 mm], z: [0, 0, 1], x: [-1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, -287.3 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -16,6 +16,10 @@ part "Крышка электроники задняя" {
   sketch side_exit on yz { outline = rect(14 mm, 12 mm, center: [-519 mm, 22 mm]) }
   // выходы проводов концевиков и верхней камеры
   side_exits = cut(side_exit)
+  sketch door_plan on xy(74 mm) { outline = rect(15 mm, 18 mm, center: [33 mm, -507 mm], corner: 2 mm) + repeat(circle(d: 3.4 mm), at: [[16 mm, -516 mm], [16 mm, -498 mm]]) }
+  // ввод кабеля верхней камеры с двумя винтами
+  door = cut(door_plan, depth: 4 mm)
+  frame hood = place(origin: [33 mm, -507 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, -452.5 mm, 74 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

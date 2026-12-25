@@ -32,6 +32,9 @@ part "Блок моторов кисти" {
   sketch gear_room_plan on xy(-4 mm) { outline = circle(d: 22.5 mm, center: [axis_x, 0]) }
   // место для шестерни трубки
   gear_room = cut(gear_room_plan, depth: 8 mm)
+  sketch pad_screw_plan on yz(40.75 mm) { outline = repeat(circle(d: 1.7 mm), at: [[0, -45 mm], [0, -25 mm]]) }
+  // саморезы держателя кабеля
+  pad_screws = cut(pad_screw_plan, depth: 4 mm)
   sketch roll_shelf_plan on xy(-17 mm) { outline = rect(37.5 mm, 17 mm, center: [32.75 mm, -19.6 mm]) - rect(23.8 mm, 12.7 mm, center: [axis_x + 5.55 mm, -20 mm]) - repeat(circle(d: 1.7 mm), at: [[axis_x - 8.45 mm, -20 mm], [axis_x + 19.55 mm, -20 mm]]) }
   // полка под мотор вращения трубки
   roll_shelf = extrude(roll_shelf_plan, wall)
@@ -55,6 +58,7 @@ part "Блок моторов кисти" {
   frame spring_hook = place(origin: [21 mm, 7.5 mm, 53.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame shoulder = place(origin: [axis_x, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
   frame tube_axis = place(origin: [axis_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cable_pad = place(origin: [40.75 mm, 0, -35 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame low_bearing = place(origin: [axis_x, 0, -58 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame top_bearing = place(origin: [axis_x, 0, -17 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame roll_servo = place(origin: [axis_x, -20 mm, -11 mm], z: [0, 0, 1], x: [1, 0, 0])

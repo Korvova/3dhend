@@ -1,0 +1,28 @@
+partdown 3
+part "Кабельная цепь руки" {
+  material "ABS"
+  color "#26282b"
+  bought
+  designation "Кабельная цепь 10x15 мм, радиус 18 мм, с открывающимися крышками, длина 400 мм"
+  // Лежит на крышке электроники. Форма перерисовывается вслед за рукой. Оси как у руки: X внутрь станции.
+  // rough: наружный размер звена 14x21 мм и радиус взяты типовые, проверить у купленной
+  param ride: length = -400 mm in -505..-30 mm "Место руки на рельсе"
+  let bend = (ride - 505 mm) / 2
+  let tip = ride + 25 mm
+  sketch plan on yz(28 mm) {
+    low = rect(-240 mm - bend, 14 mm, center: [(bend - 240 mm) / 2, 81 mm])
+    high = rect(tip - bend, 14 mm, center: [(tip + bend) / 2, 131 mm])
+    turn_back = circle(d: 64 mm, center: [bend, 106 mm]) - circle(d: 36 mm, center: [bend, 106 mm]) - rect(80 mm, 80 mm, center: [bend + 40 mm, 106 mm])
+    outline = low + high + turn_back
+  }
+  links = extrude(plan, 21 mm)
+  sketch inside_plan on yz(46 mm) {
+    low_in = rect(-239 mm - bend, 10 mm, center: [(bend - 239 mm) / 2, 81 mm])
+    high_in = rect(tip + 1 mm - bend, 10 mm, center: [(tip + 1 mm + bend) / 2, 131 mm])
+    turn_in = circle(d: 60 mm, center: [bend, 106 mm]) - circle(d: 40 mm, center: [bend, 106 mm]) - rect(80 mm, 80 mm, center: [bend + 40 mm, 106 mm])
+    outline = low_in + high_in + turn_in
+  }
+  // внутри место 10x15 мм: два кабеля моторов и кабель камеры
+  inside = cut(inside_plan, depth: 15 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

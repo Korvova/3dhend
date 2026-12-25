@@ -1,10 +1,22 @@
 partdown 3
-part "Крепление верхней камеры" {
+part "Держатель верхней камеры" {
   material "PETG"
   color "#c9ccd1"
-  made by print(walls: 4, infill: 50)
-  sketch plan on xy(496 mm) { outline = rect(27 mm, 26 mm, center: [0, -135 mm], corner: 3 mm) - rect(14 mm, 12 mm, center: [0, -135 mm]) }
+  made by print(walls: 4, infill: 60)
+  // Висит под перекладиной на двух винтах М5 с гайками в пазу. Прорези те же, что у камер на руках.
+  param holes: length = 34 mm in 26..35 mm "Между отверстиями платы"
+  let half = holes / 2
+  sketch plan on xy(496 mm) { outline = move(rect(42 mm, 42 mm, corner: 4 mm) - rect(21 mm, 21 mm, corner: 3 mm) - slot(from: [12.8 mm, 12.8 mm], to: [17.6 mm, 17.6 mm], width: 2.4 mm) - slot(from: [-12.8 mm, 12.8 mm], to: [-17.6 mm, 17.6 mm], width: 2.4 mm) - slot(from: [12.8 mm, -12.8 mm], to: [17.6 mm, -17.6 mm], width: 2.4 mm) - slot(from: [-12.8 mm, -12.8 mm], to: [-17.6 mm, -17.6 mm], width: 2.4 mm), by: [0, -135 mm]) + rect(20 mm, 50 mm, center: [0, -180.5 mm], corner: 2 mm) }
   plate = extrude(plan, 4 mm)
+  beam_screws = hole(plate.bottom, at: [[0, 171 mm], [0, 197 mm]], d: 5.4 mm)
+  sketch tie_plan on xy(496 mm) { outline = repeat(rect(2.4 mm, 5 mm, corner: 1 mm), at: [[-7 mm, -184 mm], [7 mm, -184 mm]]) }
+  // стяжка держит кабель, а не разъём камеры
+  ties = cut(tie_plan)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame camera = place(origin: [0, -135 mm, 496 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame camera = place(origin: [0, -135 mm, 491 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_1 = place(origin: [half, half - 135 mm, 496 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_2 = place(origin: [-half, half - 135 mm, 496 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_3 = place(origin: [half, -half - 135 mm, 496 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_4 = place(origin: [-half, -half - 135 mm, 496 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -160 mm, 500 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

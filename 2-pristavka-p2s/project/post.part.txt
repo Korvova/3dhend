@@ -14,6 +14,9 @@ part "Стойка руки" {
   sketch window_plan on xz(40 mm) { outline = rect(26 mm, 157 mm, center: [0, 111.5 mm]) }
   // сзади открыто: сюда ставят мотор и выводят провода
   window = cut(window_plan, depth: 4.5 mm)
+  sketch cable_plan on yz(22 mm) { outline = rect(18 mm, 14 mm, center: [-1 mm, 150 mm], corner: 4 mm) + repeat(circle(d: 3.4 mm), at: [[-8 mm, 104 mm], [3 mm, 104 mm]]) }
+  // сбоку входят кабели из цепи, ниже два винта М3 её полки
+  cable_door = cut(cable_plan, depth: 4.5 mm)
   sketch seat_plan on xy(218 mm) { outline = circle(d: 37 mm) }
   // гнездо двух подшипников поворота
   bearing_seat = cut(seat_plan, depth: 21 mm)

@@ -1,0 +1,21 @@
+partdown 3
+part "Полка кабельной цепи" {
+  material "PETG"
+  color "#c9ccd1"
+  made by print(walls: 5, infill: 60)
+  // Привинчена к стойке изнутри станции, держит подвижный конец цепи. Печатается полкой вниз.
+  sketch wall_plan on yz(22 mm) { outline = rect(32 mm, 26 mm, center: [2 mm, 111 mm], corner: 2 mm) }
+  wall = extrude(wall_plan, 4 mm)
+  sketch shelf_plan on xy(120 mm) { outline = rect(27 mm, 23 mm, center: [35.5 mm, 12.5 mm]) }
+  shelf = extrude(shelf_plan, 4 mm)
+  sketch rib_plan on xz(-10 mm) { outline = polygon([[25.9 mm, 98.5 mm], [30 mm, 98.5 mm], [47 mm, 115.5 mm], [47 mm, 120.1 mm], [25.9 mm, 120.1 mm]]) }
+  // косынка под полкой
+  rib = extrude(rib_plan, 5 mm, down: true)
+  sketch wall_screws on yz { outline = repeat(circle(d: 3.4 mm), at: [[-8 mm, 104 mm], [3 mm, 104 mm]]) }
+  // винты М3х12 к стойке, гайки внутри неё
+  screws = cut(wall_screws)
+  sketch chain_screws on xy(124 mm) { outline = repeat(circle(d: 3.4 mm), at: [[38.5 mm, 5.5 mm], [38.5 mm, 19.5 mm]]) }
+  link_screws = cut(chain_screws, depth: 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [35 mm, 5 mm, 124 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

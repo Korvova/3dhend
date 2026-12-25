@@ -1,14 +1,40 @@
 partdown 3
-part "Хомут камеры" {
+part "Держатель камеры на руке" {
   material "PETG"
   color "#6f5fd6"
   made by print(walls: 4, infill: 60)
-  // Зажат на трубке, камера смотрит вдоль неё на щипцы.
-  sketch plan on xy { outline = circle(d: 20 mm) + rect(25 mm, 8 mm, center: [0, 11 mm]) + rect(25 mm, 4 mm, center: [0, 13 mm]) - circle(d: 12.1 mm) - rect(2 mm, 12 mm, center: [0, -10 mm]) }
-  body = extrude(plan, 10 mm)
-  sketch plate_plan on xy { outline = rect(25 mm, 24 mm, center: [0, 24 mm], corner: 2 mm) - rect(12 mm, 10 mm, center: [0, 24 mm]) }
-  // полочка под плату камеры
-  plate = extrude(plate_plan, 3 mm)
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame camera = place(origin: [0, 24 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  // Начало: середина платы камеры. Перед держателя смотрит по -Z, трубка проходит ниже, по -Y.
+  param off: length = 28.5 mm in 28..32 mm "От трубки до середины камеры"
+  param tilt: angle = 8 deg in 0..12 deg "Наклон камеры к щипцам"
+  // rough: камера ещё не куплена, прорези подходят к отверстиям квадратом от 26 до 35 мм
+  param holes: length = 34 mm in 26..35 mm "Между отверстиями платы"
+  param tube_d: length = 12 mm in 10..12.5 mm "Трубка"
+  param long: length = 22 mm in 20..26 mm "Длина хомута"
+  let s = sin(tilt)
+  let c = cos(tilt)
+  let half = holes / 2
+  sketch plate_plan on xy { outline = rect(42 mm, 42 mm, corner: 4 mm) - rect(21 mm, 21 mm, corner: 3 mm) - slot(from: [12.8 mm, 12.8 mm], to: [17.6 mm, 17.6 mm], width: 2.4 mm) - slot(from: [-12.8 mm, 12.8 mm], to: [-17.6 mm, 17.6 mm], width: 2.4 mm) - slot(from: [12.8 mm, -12.8 mm], to: [17.6 mm, -17.6 mm], width: 2.4 mm) - slot(from: [-12.8 mm, -12.8 mm], to: [-17.6 mm, -17.6 mm], width: 2.4 mm) }
+  // косые прорези: винты М2 подходят к платам разного размера
+  plate = extrude(plate_plan, 4 mm)
+  sketch saddle_plan on yz(-14 mm) { outline = polygon([[-off + 0.3 mm / c, 0], [-off + 11 mm / c, 0], [-off + 11 mm * c - long * s, 11 mm * s + long * c], [-off + 0.3 mm * c - long * s, 0.3 mm * s + long * c]]) }
+  // верхняя половина хомута: разрез по оси трубки, камеру можно снять, не разбирая кисть
+  saddle = extrude(saddle_plan, 28 mm)
+  bore = cut(along: [[0, -off + 10 mm * s, -10 mm * c], [0, -off - 40 mm * s, 40 mm * c]], d: tube_d + 0.1 mm)
+  frame nut_side = place(origin: [0, -off + 11.5 mm * c - 9 mm * s, 11.5 mm * s + 9 mm * c], z: [0, c, s], x: [1, 0, 0])
+  sketch bolt_plan on nut_side { outline = repeat(circle(d: 3.4 mm), at: [[9.4 mm, 0], [-9.4 mm, 0]]) }
+  // два винта М3х16 стягивают половинки
+  bolts = cut(bolt_plan, depth: 14 mm)
+  sketch nut_plan on nut_side { outline = repeat(turn(ngon(6, across: 5.8 mm), 30 deg), at: [[9.4 mm, 0], [-9.4 mm, 0]]) }
+  // гнёзда гаек М3
+  nut_seats = cut(nut_plan, depth: 3.7 mm)
+  sketch tie_plan on yz { outline = polygon([[-off + 7.6 mm * c - 16.6 mm * s, 7.6 mm * s + 16.6 mm * c], [-off + 9.4 mm * c - 16.6 mm * s, 9.4 mm * s + 16.6 mm * c], [-off + 9.4 mm * c - 20 mm * s, 9.4 mm * s + 20 mm * c], [-off + 7.6 mm * c - 20 mm * s, 7.6 mm * s + 20 mm * c]]) }
+  // под этот мостик проходит стяжка: кабель тянет за неё, а не за разъём камеры
+  tie_slot = cut(tie_plan)
+  frame seat = place(origin: [0, -off, 0], z: [0, -s, c], x: [1, 0, 0])
+  frame camera = place(origin: [0, 0, -5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_1 = place(origin: [half, half, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_2 = place(origin: [-half, half, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_3 = place(origin: [half, -half, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame spacer_4 = place(origin: [-half, -half, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

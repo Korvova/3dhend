@@ -3,8 +3,8 @@ part "Пружина плеча" {
   material "304 stainless"
   color "#b9bec4"
   bought
-  designation "Пружина растяжения 0.5x8 мм, длина с петлями около 27 мм, жёсткость около 0.07 Н/мм"
-  // Уравновешивает пустую руку, чтобы без питания она не падала. Нарисована в том положении, где стоит рука.
+  designation "Пружина растяжения 0.6x8 мм, длина с петлями около 27 мм, жёсткость около 0.1 Н/мм, тянется до 100 мм"
+  // Уравновешивает пустую руку с камерой, чтобы без питания она не падала. Нарисована в том положении, где стоит рука.
   param lean: angle = 72 deg in 30..105 deg "Наклон руки"
   let to_y = 23 mm - 53.5 mm * sin(lean) - 7.5 mm * cos(lean)
   let to_z = 290 mm + 53.5 mm * cos(lean) - 7.5 mm * sin(lean) - 232 mm
@@ -12,8 +12,8 @@ part "Пружина плеча" {
   let uy = to_y / far
   let uz = to_z / far
   let body_long = far - 16 mm
-  coil = tube(along: helix(d: 7.5 mm, pitch: body_long / 21, turns: 21, about: place(origin: [7 mm, -23 mm + 8 mm * uy, 232 mm + 8 mm * uz], z: [0, uy, uz], x: [1, 0, 0])), d: 0.5 mm)
-  low_hook = tube(along: [[10.75 mm, -23 mm + 8 mm * uy, 232 mm + 8 mm * uz], [7 mm, -23 mm + 5 mm * uy, 232 mm + 5 mm * uz], [7 mm, -23 mm, 232 mm]], d: 0.5 mm, bend: 1 mm)
-  top_hook = tube(along: [[10.75 mm, -23 mm + (far - 8 mm) * uy, 232 mm + (far - 8 mm) * uz], [7 mm, -23 mm + (far - 5 mm) * uy, 232 mm + (far - 5 mm) * uz], [7 mm, -23 mm + to_y, 232 mm + to_z]], d: 0.5 mm, bend: 1 mm)
+  coil = tube(along: helix(d: 7.5 mm, pitch: body_long / 28, turns: 28, about: place(origin: [7 mm, -23 mm + 8 mm * uy, 232 mm + 8 mm * uz], z: [0, uy, uz], x: [1, 0, 0])), d: 0.6 mm)
+  low_hook = tube(along: [[10.75 mm, -23 mm + 8 mm * uy, 232 mm + 8 mm * uz], [7 mm, -23 mm + 5 mm * uy, 232 mm + 5 mm * uz], [7 mm, -23 mm, 232 mm]], d: 0.6 mm, bend: 1 mm)
+  top_hook = tube(along: [[10.75 mm, -23 mm + (far - 8 mm) * uy, 232 mm + (far - 8 mm) * uz], [7 mm, -23 mm + (far - 5 mm) * uy, 232 mm + (far - 5 mm) * uz], [7 mm, -23 mm + to_y, 232 mm + to_z]], d: 0.6 mm, bend: 1 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

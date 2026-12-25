@@ -3,18 +3,26 @@ part "Камера" {
   material "ABS"
   color "#1f6b45"
   bought
-  // rough: модель камеры не выбрана, размер платы 25x24 мм принят
-  designation "Модуль камеры, плата 25x24 мм"
-  mass 6 g
-  sketch board_plan on xy { outline = rect(25 mm, 24 mm, corner: 2 mm) - repeat(circle(d: 2.2 mm), at: [[-10.5 mm, 9 mm], [10.5 mm, 9 mm], [-10.5 mm, -9 mm], [10.5 mm, -9 mm]]) }
+  // rough: модель ещё не выбрана. Нарисована самая крупная из подходящих: плата 38x38 с объективом М12
+  designation "Камера USB (UVC), плата до 40x40 мм, угол 70-75 градусов, резкость от 10 см"
+  mass 20 g
+  param board: length = 38 mm in 28..40 mm "Плата камеры"
+  param holes: length = 34 mm in 24..36 mm "Между отверстиями"
+  param lens_long: length = 20 mm in 5..24 mm "Объектив вперёд от платы"
+  sketch board_plan on xy { outline = rect(board, board, corner: 1.5 mm) - repeat(circle(d: 2.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [holes, holes])) }
   // плата камеры
-  board = extrude(board_plan, 1.6 mm)
-  sketch lens_box on board.top { outline = rect(9 mm, 9 mm, corner: 1 mm) }
-  lens_house = extrude(lens_box, 4 mm)
-  sketch lens_plan on lens_house.top { outline = circle(d: 7 mm) }
-  lens = extrude(lens_plan, 3 mm)
-  color lens_house.sides "#202225"
+  card = extrude(board_plan, 1.6 mm)
+  sketch holder_plan on card.top { outline = rect(16 mm, 16 mm, corner: 2 mm) }
+  // держатель объектива
+  holder = extrude(holder_plan, lens_long * 0.55)
+  sketch lens_plan on holder.top { outline = circle(d: 14 mm) }
+  lens = extrude(lens_plan, lens_long * 0.45)
+  sketch glass_plan on lens.end { outline = circle(d: 9 mm) }
+  glass = cut(glass_plan, depth: 1 mm)
+  color holder.sides "#202225"
+  color holder.top "#202225"
   color lens.sides "#202225"
-  color lens.end "#3b6fd4"
+  color lens.end "#202225"
+  color glass.floor "#3b6fd4"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -104,6 +104,18 @@ assembly "Приставка с руками к P2S" {
   use cam_plate = part("cam_plate.part")
   use top_camera = part("camera.part")
   joint top_camera_mount = fixed(cam_plate.camera, top_camera.seat, same_way: true)
+  use top_spacers = part("cam_spacer.part", copies: 4)
+  joint top_spacer_1 = fixed(cam_plate.spacer_1, top_spacers[0].seat, same_way: true)
+  joint top_spacer_2 = fixed(cam_plate.spacer_2, top_spacers[1].seat, same_way: true)
+  joint top_spacer_3 = fixed(cam_plate.spacer_3, top_spacers[2].seat, same_way: true)
+  joint top_spacer_4 = fixed(cam_plate.spacer_4, top_spacers[3].seat, same_way: true)
+  // Вводы кабелей: две руки спереди, верхняя камера сзади
+  use hood_right = part("cable_hood.part")
+  joint hood_right_mount = fixed(cover_front.hood_right, hood_right.seat, same_way: true)
+  use hood_left = part("cable_hood.part", mirror: yz)
+  joint hood_left_mount = fixed(cover_front.hood_left, hood_left.seat, same_way: true)
+  use hood_back = part("cable_hood.part")
+  joint hood_back_mount = fixed(cover_back.hood, hood_back.seat, same_way: true)
 
   // Каретка с гравером и отвёрткой приходит справа
   use side = assembly("side.asm", cart: cart, grav_z: grav_z, driver_z: driver_z)

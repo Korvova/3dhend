@@ -1,0 +1,11 @@
+partdown 3
+part "Втулка под камеру" {
+  material "PA12"
+  color "#e9e7e0"
+  bought
+  designation "Втулка пластиковая под винт М2, высота 5 мм, наружный 4.5 мм"
+  // Поднимает плату над держателем: сзади у неё детали и разъём.
+  sketch plan on xy { outline = circle(d: 4.5 mm) - circle(d: 2.2 mm) }
+  sleeve = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

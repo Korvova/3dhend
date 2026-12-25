@@ -1,0 +1,16 @@
+partdown 3
+part "Держатель кабеля у плеча" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 4, infill: 100)
+  // Привинчен сбоку к блоку моторов. Ниже него кабель делает петлю вокруг трубки, выше уходит петлёй к стойке.
+  sketch plan on xy { outline = rect(12 mm, 29 mm, corner: 2 mm) }
+  base = extrude(plan, 3 mm)
+  sketch pad_plan on xy(2.9 mm) { outline = rect(12 mm, 11 mm) }
+  pad = extrude(pad_plan, 3.6 mm)
+  sketch tie_plan on yz { outline = rect(3.6 mm, 2 mm, center: [0, 3.6 mm]) }
+  // сюда проходит стяжка
+  tie_slot = cut(tie_plan)
+  screws = hole(base.top.near([0, 11 mm, 3 mm]), at: [[0, -10 mm], [0, 10 mm]], d: 2.3 mm, counterbore_d: 4.4 mm, counterbore_depth: 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

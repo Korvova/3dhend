@@ -1,0 +1,16 @@
+partdown 3
+part "Ввод кабеля" {
+  material "PETG"
+  color "#d5d8dc"
+  made by print(walls: 3, infill: 40)
+  // Козырёк над отверстием в крышке электроники: кабель входит сбоку, сверху внутрь ничего не падает.
+  sketch plan on xy { outline = rect(22 mm, 28 mm, center: [0, 0], corner: 2 mm) + rect(20 mm, 28 mm, center: [-12 mm, 0], corner: 2 mm) }
+  low = extrude(plan, 3 mm)
+  sketch top_plan on xy { outline = rect(22 mm, 28 mm, corner: 2 mm) }
+  body = extrude(top_plan, 17 mm)
+  sketch room_plan on xy(15 mm) { outline = rect(18 mm, 40 mm, center: [0, -8 mm], corner: 2 mm) }
+  room = cut(room_plan, depth: 15 mm)
+  screws = hole(low.top.near([-17 mm, 0, 3 mm]), at: [[-17 mm, -9 mm], [-17 mm, 9 mm]], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 17 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

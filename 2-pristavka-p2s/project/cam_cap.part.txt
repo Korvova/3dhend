@@ -1,0 +1,17 @@
+partdown 3
+part "Прижим держателя камеры" {
+  material "PETG"
+  color "#6f5fd6"
+  made by print(walls: 4, infill: 60)
+  // Вторая половина хомута. Ось трубки идёт по Z через начало. Печатается полукругом вверх.
+  param tube_d: length = 12 mm in 10..12.5 mm "Трубка"
+  param long: length = 22 mm in 20..26 mm "Длина хомута"
+  sketch plan on xy { outline = polygon([[-14 mm, -0.3 mm], [-14 mm, -7 mm], [-11 mm, -10 mm], [11 mm, -10 mm], [14 mm, -7 mm], [14 mm, -0.3 mm]]) - circle(d: tube_d + 0.1 mm) }
+  cap = extrude(plan, long)
+  bolts = hole(cap.front, at: [[-9.4 mm, 9 mm], [9.4 mm, 9 mm]], d: 3.4 mm)
+  sketch head_plan on xz(10 mm) { outline = repeat(circle(d: 6.2 mm), at: [[-9.4 mm, 9 mm], [9.4 mm, 9 mm]]) }
+  // головки винтов М3 утоплены, чтобы не цеплять проводами
+  heads = cut(head_plan, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -10 mm, 11 mm], z: [0, -1, 0], x: [1, 0, 0])
+}
