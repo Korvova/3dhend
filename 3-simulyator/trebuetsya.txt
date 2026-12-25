@@ -1,0 +1,14 @@
+mujoco==3.11.0
+numpy
+scipy
+numba
+trimesh
+manifold3d
+networkx
+lxml
+opencv-contrib-python-headless
+fastapi
+uvicorn
+websockets
+python-multipart
+build123d

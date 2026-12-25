@@ -1,0 +1,4 @@
+
+Не запустилось. Нужны Python 3.13 и библиотеки, один раз выполните в этой папке:
+  python -m pip install -r trebuetsya.txt
+

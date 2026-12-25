@@ -1,0 +1,23 @@
+{
+ "name": "Подставка с пластинкой",
+ "parts": [
+  {
+   "file": "1-osnovanie.stl",
+   "assembled_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": 0
+  },
+  {
+   "file": "2-plastinka.stl",
+   "assembled_mm": [
+    0.0,
+    0.0,
+    6.0
+   ],
+   "order": 1
+  }
+ ]
+}
