@@ -1,0 +1,28 @@
+partdown 3
+part "Подвижная губка тисков" {
+  material "PETG"
+  color "#e8e4da"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  // Высоты от палубы тисков. Лицо губки на Y0, губка уезжает к +Y. Ноль хода: губки сомкнуты.
+  let half_tip = 0.371 mm
+  let half_root = 1.19 mm
+  let shaft_y = 12.5 mm
+  sketch sled_plan on xy(0.15 mm) { sled = rect(15.8 mm, 12 mm, center: [0, 6 mm]) }
+  sled = extrude(sled_plan, 1.8 mm)
+  sketch neck_plan on xy(1 mm) { neck = rect(13.4 mm, 12 mm, center: [0, 6 mm]) }
+  neck = extrude(neck_plan, 4 mm)
+  sketch jaw_plan on xy(1 mm) { jaw = rect(13.4 mm, 5 mm, center: [0, 2.5 mm]) }
+  jaw = extrude(jaw_plan, 10.6 mm)
+  // мостик к рейке проходит над правой направляющей
+  sketch bridge_plan on xy(3.7 mm) { bridge = rect(11 mm, 9 mm, center: [10.7 mm, 4.5 mm]) }
+  bridge = extrude(bridge_plan, 3 mm)
+  sketch rack_plan on yz(11.2 mm) {
+    bar = rect(23.6 mm, 7.15 mm, center: [2.9 mm, 3.125 mm])
+    tooth = polygon([[-half_root, -0.4 mm], [-half_tip, -2.7 mm], [half_tip, -2.7 mm], [half_root, -0.4 mm]])
+    teeth = repeat(tooth, at: row(from: [shaft_y - 6 * pi * 1 mm, 0], to: [shaft_y, 0], count: 7))
+    outline = bar + teeth
+  }
+  rack = extrude(rack_plan, 4.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

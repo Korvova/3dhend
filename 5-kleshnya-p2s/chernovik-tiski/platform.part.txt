@@ -1,0 +1,37 @@
+partdown 3
+part "Дно площадки" {
+  material "PETG"
+  color "#f07a24"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Ноль под ручкой, на низе площадки. Висит вверх дном на полочках кронштейна, на столе стоит как нарисовано.
+  // why: внизу нет железа, кроме электромагнита: в столе принтера свои магниты, они держали бы площадку и без тока
+  let table_x = 36 mm
+  param coil_x = -32 mm in -33..-32 mm "Электромагнит, X"
+  sketch floor_plan on xy { floor_ = rect(101 mm, 43 mm, center: [6.5 mm, 0], corner: 5 mm) }
+  floor_ = extrude(floor_plan, 2.4 mm)
+  // бортик вокруг двух шестерён
+  sketch wall_plan on xy(2 mm) {
+    outer = rect(78 mm, 43 mm, center: [18 mm, 0], corner: 5 mm)
+    inner = rect(74.8 mm, 39.8 mm, center: [18 mm, 0], corner: 3.4 mm)
+    outline = outer - inner
+  }
+  walls = extrude(wall_plan, 7 mm)
+  // края, на которых площадка лежит в кронштейне
+  sketch flange_plan on xy { flanges = rect(8 mm, 30 mm, center: [-46.5 mm, 0], corner: 1.5 mm) + rect(8 mm, 30 mm, center: [59.5 mm, 0], corner: 1.5 mm) }
+  flanges = extrude(flange_plan, 4 mm)
+  // кольцо, по которому скользит шестерня тисков
+  sketch pad_plan on xy(2 mm) { pads = circle(d: 28 mm, center: [table_x, 0]) - circle(d: 23 mm, center: [table_x, 0]) }
+  pads = extrude(pad_plan, 0.9 mm)
+  // стойки, саморезы идут сверху, чтобы снизу металла не было
+  let spots = [[-17 mm, 16.4 mm], [-17 mm, -16.4 mm], [53 mm, 16.4 mm], [53 mm, -16.4 mm]]
+  sketch post_plan on xy(2 mm) { posts = repeat(circle(d: 5.8 mm), at: spots) }
+  posts = extrude(post_plan, 7 mm)
+  post_holes = hole(posts.end, at: spots, d: 2.1 mm, depth: 5.6 mm)
+  // электромагнит проходит сквозь дно, вокруг него воздух
+  coil_hole = hole(floor_.bottom, at: [[coil_x, 0]], d: 21.4 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame table_axis = place(origin: [table_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame coil_at = place(origin: [coil_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

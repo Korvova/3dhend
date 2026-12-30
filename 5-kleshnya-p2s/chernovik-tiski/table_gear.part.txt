@@ -1,0 +1,15 @@
+partdown 3
+part "Шестерня тисков" {
+  material "PETG"
+  color "#f2a33a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Такая же, как на моторе, поворот один к одному. Шейка проходит сквозь крышку и держит тиски.
+  sketch gear_plan on xy(3 mm) { outline = turn(gear(36, module: 1 mm, backlash: 0.12 mm), 5 deg) }
+  body = extrude(gear_plan, 5 mm)
+  sketch neck_plan on xy(7 mm) { neck = circle(d: 24 mm) }
+  neck = extrude(neck_plan, 5 mm)
+  relief = hole(body.bottom, at: [0, 0], d: 9 mm)
+  screws = hole(neck.end, at: ring(center: [0, 0], d: 14 mm, count: 3, start: 90 deg), d: 1.7 mm, depth: 7 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

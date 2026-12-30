@@ -1,0 +1,49 @@
+partdown 3
+part "Кронштейн на край принтера" {
+  material "PETG"
+  color "#3d6fd6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Ноль над ручкой площадки, низ полки на 2,7 мм ниже. Край принтера спереди, со стороны -Y. Площадка заезжает сзади и лежит на полочках.
+  param rise = 60 mm in 30..100 mm "Полка выше края принтера"
+  // rough: толщина и форма верхнего края принтера неизвестны, измерить
+  param rim = 7 mm in 3..20 mm "Толщина края"
+  param reach = 35 mm in 28..60 mm "От ручки до наружной стороны края"
+  let low = -2.7 mm
+  sketch shelf_plan on xy(low) { outline = rect(121.4 mm, 20 mm + reach + 5 mm, center: [6.5 mm, (20 mm - reach - 5 mm) / 2], corner: 3 mm) - rect(74 mm, 24 mm, center: [6.5 mm, 0], corner: 5 mm) }
+  shelf = extrude(shelf_plan, 5 mm)
+  // боковины с полочками: площадка лежит на них краями, магниты и ток не нужны
+  sketch side_plan on xz(16 mm) {
+    left = polygon([[-54.2 mm, 0], [-50.9 mm, 0], [-50.9 mm, low - 7 mm], [-44.6 mm, low - 7 mm], [-44.6 mm, low - 10 mm], [-54.2 mm, low - 10 mm]])
+    right = polygon([[67.2 mm, 0], [63.9 mm, 0], [63.9 mm, low - 7 mm], [57.6 mm, low - 7 mm], [57.6 mm, low - 10 mm], [67.2 mm, low - 10 mm]])
+    sides = left + right
+  }
+  sides = extrude(side_plan, 36 mm, down: true)
+  // порожек сзади: сама площадка не съедет, клешня её приподнимает
+  sketch bump_plan on yz(-54.2 mm) { bump = polygon([[15.5 mm, low - 7.5 mm], [15.5 mm, low - 6 mm], [15.9 mm, low - 5.7 mm], [16.6 mm, low - 5.7 mm], [20 mm, low - 9 mm], [20 mm, low - 10 mm], [15.5 mm, low - 10 mm]]) }
+  bump_left = extrude(bump_plan, 9.6 mm)
+  sketch bump_plan_2 on yz(57.6 mm) { bump = polygon([[15.5 mm, low - 7.5 mm], [15.5 mm, low - 6 mm], [15.9 mm, low - 5.7 mm], [16.6 mm, low - 5.7 mm], [20 mm, low - 9 mm], [20 mm, low - 10 mm], [15.5 mm, low - 10 mm]]) }
+  bump_right = extrude(bump_plan_2, 9.6 mm)
+  // заходы сзади: по высоте и по бокам
+  sketch ramp_plan on yz { ramp = polygon([[13 mm, low], [21 mm, low], [21 mm, low + 2.4 mm]]) }
+  ramp = cut(ramp_plan)
+  sketch flare_plan on xy(low) {
+    left = polygon([[-50.9 mm, 13 mm], [-50.9 mm, 21 mm], [-53 mm, 21 mm]])
+    right = polygon([[63.9 mm, 13 mm], [63.9 mm, 21 mm], [66 mm, 21 mm]])
+    flare = left + right
+  }
+  flare = cut(flare_plan, depth: 7 mm)
+  // две стойки стоят на крае
+  sketch leg_plan on xy(1 mm) { legs = rect(13 mm, reach + 5 mm - 23 mm, center: [-47.7 mm, -(reach + 28 mm) / 2], corner: 2 mm) + rect(13 mm, reach + 5 mm - 23 mm, center: [60.7 mm, -(reach + 28 mm) / 2], corner: 2 mm) }
+  legs = extrude(leg_plan, rise + 1 mm + 16 mm, down: true)
+  sketch bar_plan on xz(reach) { bar = rect(121.4 mm, 24 mm, center: [6.5 mm, -rise - 4 mm], corner: 3 mm) }
+  bar = extrude(bar_plan, 5 mm)
+  sketch slot_plan on yz { slot_ = rect(rim + 0.4 mm, 30 mm, center: [-reach + rim / 2, -rise - 15 mm]) }
+  rim_slot = cut(slot_plan)
+  clamp_holes = hole(bar.end, at: [[-47.7 mm, -rise - 9 mm], [60.7 mm, -rise - 9 mm]], d: 3.4 mm, depth: 5 mm)
+  // ушко: провод площадки уходит через него наружу, к грузику
+  sketch eye_plan on xz(reach + 5 mm) { eye = rect(18 mm, 22 mm, center: [10 mm, -10 mm], corner: 4 mm) - circle(d: 10 mm, center: [10 mm, -13 mm]) }
+  eye = extrude(eye_plan, 7 mm, down: true)
+  frame under = place(origin: [0, 0, low - 3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame place_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

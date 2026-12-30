@@ -1,0 +1,15 @@
+partdown 3
+part "Электромагнит 20x15" {
+  material "1018 steel"
+  color "#aeb4bb"
+  bought
+  designation "Электромагнит KK-P20/15, 5 В, отверстие М3"
+  mass 22 g
+  // rough: типовые размеры, у продавцов отличаются. Рабочая грань внизу, на Z0.
+  sketch can_plan on xy { can = circle(d: 20 mm) }
+  can = extrude(can_plan, 15 mm)
+  sketch ring_plan on xy(0.6 mm) { winding = circle(d: 16.6 mm) - circle(d: 8 mm) }
+  winding = cut(ring_plan, depth: 0.6 mm)
+  thread = hole(can.end, at: [0, 0], d: 2.6 mm, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

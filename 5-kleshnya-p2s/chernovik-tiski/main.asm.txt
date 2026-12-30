@@ -1,0 +1,105 @@
+partdown 3
+assembly "Клешня на головку P2S" {
+  // rough: сопло и лицо головки догадки, измерить; меняют макет и седло вместе
+  // why: дверца по словам хозяина в 20 мм от стола, значит головка выступает перед соплом меньше чем на 20 мм
+  param nozzle_out = 4 mm in 1..12 mm "Сопло ниже крышки"
+  param front = 18 mm in 10..45 mm "От сопла до лица головки"
+  param nozzle_z = 380 mm in 330..420 mm "Высота сопла над столом комнаты"
+
+  // rough: пределы хода головки с надетой клешнёй при макете камеры 336 мм; уточнить после замера
+  param head_left = -110 mm in -128..-80 mm "Предел влево с клешнёй"
+  param head_right = 106 mm in 80..128 mm "Предел вправо с клешнёй"
+  param head_front = -68 mm in -128..-40 mm "Предел вперёд с клешнёй"
+
+  // Площадка висит вверх дном над передним краем, впереди головки
+  param dock_x = 40 mm in -60..100 mm "Ручка площадки, X"
+  param dock_y = -113 mm in -130..-90 mm "Ручка площадки, Y"
+  param dock_up = 146.3 mm in 140..152 mm "Низ кронштейна выше сопла"
+  // rough: верхний край корпуса без крышки, по чужой модели
+  param rim_z = 469 mm in 440..480 mm "Верхний край принтера"
+
+  use printer = part("printer.part")
+  use bed = part("bed.part")
+  use sheet = part("sheet.part")
+  use beam = part("beam.part")
+  use head = part("head.part", nozzle_out: nozzle_out, front: front)
+  use bracket = part("bracket.part", rise: nozzle_z + dock_up + 2.7 mm - rim_z, reach: 148 mm + dock_y)
+  use platform = part("platform.part")
+  use platform_top = part("platform_top.part", coil_x: platform.coil_x)
+  use coil = part("electromagnet.part")
+  use table_servo = part("servo.part")
+  use servo_gear = part("servo_gear.part")
+  use table_gear = part("table_gear.part")
+  use vise = part("vise.part")
+  use vise_servo = part("servo.part")
+  use vise_pinion = part("jaw_pinion.part")
+  use vise_jaw = part("vise_jaw.part")
+  use saddle = part("saddle.part", nozzle_out: nozzle_out, front: front)
+  use clip = part("clip.part")
+  use clip_high = part("clip_high.part")
+  use catch = part("catch.part")
+  use block = part("block.part")
+  use fold_servo = part("servo.part")
+  use fold_horn = part("horn.part")
+  use turn_servo = part("servo.part")
+  use turn_horn = part("horn.part")
+  use ring_back = part("turn_ring.part", side: 0)
+  use ring_front = part("turn_ring.part", side: 1)
+  use yoke = part("yoke.part")
+  use jaw_servo = part("servo.part")
+  use rail = part("rail.part")
+  use pinion = part("jaw_pinion.part")
+  use jaws = part("jaw.part", copies: 2)
+
+  // Принтер: стол ходит вверх и вниз, головка влево-вправо и вперёд-назад.
+  frame bed_down = place(origin: [0, 0, nozzle_z], z: [0, 0, -1], x: [1, 0, 0])
+  joint bed_z = prismatic(bed_down, bed.home, limit: 0..256 mm, at: 110 mm, same_way: false)
+  joint sheet_on = fixed(bed.home, sheet.home, same_way: true)
+  frame beam_run = place(origin: [0, 0, nozzle_z], z: [0, 1, 0], x: [1, 0, 0])
+  joint head_y = prismatic(beam_run, beam.run, limit: head_front..120 mm, at: 0 mm, same_way: true)
+  joint head_x = prismatic(beam.slide, head.slide, limit: head_left..head_right, at: 0 mm, same_way: true)
+  joint saddle_on = fixed(head.home, saddle.home, same_way: true)
+
+  // Клешня: складывание на четверть оборота, поворот детали, сжатие.
+  joint fold = revolute(saddle.fold_axis, block.fold_axis, limit: 0..180 deg, at: 0 deg, same_way: true)
+  joint turn_ = revolute(block.turn_axis, yoke.turn_axis, limit: -90..90 deg, at: 90 deg, same_way: true)
+  joint grip = prismatic(rail.slide_right, jaws[0].home, limit: 0..16.5 mm, at: 5.5 mm, same_way: true)
+  joint grip_left = prismatic(rail.slide_left, jaws[1].home, follows: grip, ratio: 1, at: 5.5 mm, same_way: true)
+  joint pinion_turn = revolute(rail.pinion_axis, pinion.home, follows: grip, ratio: -9.549297 deg/mm, at: -52.521 deg, same_way: true)
+
+  joint catch_on = fixed(saddle.catch_at, catch.seat, same_way: true)
+  joint clip_a = fixed(saddle.clip_low, clip.seat, same_way: true)
+  joint clip_b = fixed(saddle.clip_high, clip_high.seat, same_way: true)
+  joint fold_servo_on = fixed(block.fold_servo, fold_servo.seat, same_way: true)
+  joint fold_horn_on = fixed(saddle.horn_at, fold_horn.seat, same_way: true)
+  joint turn_servo_on = fixed(block.turn_servo, turn_servo.seat, same_way: true)
+  joint turn_horn_on = fixed(yoke.horn_at, turn_horn.seat, same_way: true)
+  joint ring_a = fixed(block.ring_back, ring_back.seat, same_way: true)
+  joint ring_b = fixed(block.ring_front, ring_front.seat, same_way: true)
+  joint rail_on = fixed(yoke.home, rail.home, same_way: true)
+  joint jaw_servo_on = fixed(rail.servo_seat, jaw_servo.seat, same_way: true)
+
+  fit shaft = pressed(jaw_servo, pinion)
+  check no_collisions(sweep: [])
+
+  // Кронштейн и площадка с тисками
+  frame dock = place(origin: [dock_x, dock_y, nozzle_z + dock_up + 2.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint bracket_on = fixed(dock, bracket.place_at, same_way: true)
+  joint platform_on = fixed(bracket.under, platform.under)
+  joint top_on = fixed(platform.home, platform_top.home, same_way: true)
+  joint coil_on = fixed(platform.coil_at, coil.seat, same_way: true)
+  joint table_servo_on = fixed(platform_top.servo_seat, table_servo.seat, same_way: true)
+  // тиски: поворот шестернями один к одному, губка рейкой
+  joint table = revolute(platform.table_axis, table_gear.home, limit: -90..90 deg, at: 0 deg, same_way: true)
+  joint table_drive = revolute(platform_top.gear_axis, servo_gear.home, follows: table, ratio: -1, at: 0 deg, same_way: true)
+  joint vise_on = fixed(table_gear.home, vise.home, same_way: true)
+  joint vise_servo_on = fixed(vise.servo_seat, vise_servo.seat, same_way: true)
+  joint clamp = prismatic(vise.slide, vise_jaw.home, limit: 0..18 mm, at: 0 mm, same_way: true)
+  joint clamp_drive = revolute(vise.pinion_axis, vise_pinion.home, follows: clamp, ratio: 9.549297 deg/mm, at: 15 deg, same_way: true)
+  fit clamp_shaft = pressed(vise_servo, vise_pinion)
+  fit table_shaft = pressed(table_servo, servo_gear)
+
+  pose work = [fold: 0 deg]
+  pose up = [fold: 180 deg]
+  pose parked = [fold: 90 deg, turn_: 0 deg, grip: 5.5 mm]
+}
