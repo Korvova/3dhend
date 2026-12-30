@@ -1,0 +1,22 @@
+partdown 3
+part "Крышка платформы" {
+  material "PETG"
+  color "#f07a24"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Координаты как у дна. Кромка круглого окна держит зубья: тиски не вынуть вверх.
+  sketch plate_plan on xy(9.2 mm) { plate = rect(49.2 mm, 93.2 mm, center: [0, -22 mm], corner: 5 mm) - circle(d: 43 mm) }
+  plate = extrude(plate_plan, 2 mm)
+  // стойка мотора: мотор вставляется сверху валом вниз
+  sketch stand_plan on xy(11 mm) { stand = rect(36 mm, 16 mm, center: [-5.5 mm, -44 mm], corner: 1.5 mm) }
+  stand = extrude(stand_plan, 6.1 mm)
+  sketch body_plan on xy { opening = rect(23.3 mm, 12.7 mm, center: [-5.5 mm, -44 mm], corner: 0.4 mm) }
+  body_opening = cut(body_plan)
+  ear_screws = hole(stand.end, at: [[8.4 mm, -44 mm], [-19.4 mm, -44 mm]], d: 1.6 mm, depth: 6 mm)
+  let screw_spots = [[-20.6 mm, 20.6 mm], [20.6 mm, 20.6 mm], [-20.3 mm, -22 mm], [20.3 mm, -22 mm], [-20.6 mm, -64.6 mm], [20.6 mm, -64.6 mm]]
+  screws = hole(plate.end, at: screw_spots, d: 2.8 mm)
+  // сюда стяжкой привязан общий провод, дальше он уходит вперёд в открытую дверцу
+  tie_holes = hole(plate.end, at: [[-4 mm, -62 mm], [4 mm, -62 mm]], d: 2.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_seat = place(origin: [0, -44 mm, 13.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

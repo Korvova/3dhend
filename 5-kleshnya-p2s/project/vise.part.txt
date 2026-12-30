@@ -1,0 +1,50 @@
+partdown 3
+part "Поворотные тиски" {
+  material "PETG"
+  color "#3d6fd6"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Ноль на оси поворота, высоты от листа. Мотор лежит на боку внутри шестерни, вал к +X, он смотрит от мотора поворота.
+  param jaw_top = 31 mm in 28..31.2 mm "Верх губок над столом"
+  sketch gear_plan on xy(3.8 mm) { outline = gear(44, module: 1 mm, backlash: 0.14 mm) }
+  teeth = extrude(gear_plan, 5 mm)
+  // why: у самых зубьев шейка уже, иначе верхушки зубьев второй шестерни трут о неё
+  sketch neck_root_plan on xy(8.7 mm) { neck_root = circle(d: 41.4 mm) }
+  neck_root = extrude(neck_root_plan, 0.6 mm)
+  sketch neck_plan on xy(9.1 mm) { neck = circle(d: 42.4 mm) }
+  neck = extrude(neck_plan, 2.7 mm)
+  // коробка мотора, пролезает в окно крышки снизу
+  sketch box_plan on xy(11.7 mm) {
+    box = rect(18 mm, 26.6 mm, center: [-7.8 mm, 0], corner: 1.5 mm) + rect(18.4 mm, 36.4 mm, center: [1.2 mm, 0], corner: 2 mm)
+    outline = box & circle(d: 42.4 mm)
+  }
+  box = extrude(box_plan, 8 mm)
+  // карман мотора открыт в сторону вала
+  sketch body_plan on yz(30 mm) { pocket = rect(23.3 mm, 12.4 mm, center: [0, 12.1 mm]) }
+  body_pocket = cut(body_plan, depth: 45.4 mm)
+  sketch ear_plan on yz(30 mm) { pocket = rect(32.8 mm, 12.4 mm, center: [0, 12.1 mm]) }
+  ear_pocket = cut(ear_plan, depth: 29 mm)
+  sketch ear_screw_plan on yz(1 mm) { screws = circle(d: 1.6 mm, center: [13.9 mm, 12 mm]) + circle(d: 1.6 mm, center: [-13.9 mm, 12 mm]) }
+  ear_screws = cut(ear_screw_plan, depth: 7 mm)
+  // место шестерёнки
+  sketch pinion_plan on xy(20 mm) { room = rect(20 mm, 16 mm, center: [20.9 mm, 5.5 mm]) }
+  pinion_room = cut(pinion_plan, depth: 15.4 mm)
+  // провод выходит сзади над крышкой
+  sketch wire_plan on yz(-12 mm) { gap = rect(8 mm, 4 mm, center: [0, 14 mm], corner: 1 mm) }
+  wire_exit = cut(wire_plan, depth: 14 mm)
+  // деталь стоит на палубе между губками, по бокам направляющие
+  sketch rail_plan on xz(-18.2 mm) {
+    left = polygon([[-11.4 mm, 18.7 mm], [-8.2 mm, 18.7 mm], [-8.2 mm, 21.8 mm], [-7 mm, 21.8 mm], [-7 mm, 23.1 mm], [-11.4 mm, 23.1 mm]])
+    right = polygon([[10.4 mm, 18.7 mm], [8.2 mm, 18.7 mm], [8.2 mm, 21.8 mm], [7 mm, 21.8 mm], [7 mm, 23.1 mm], [10.4 mm, 23.1 mm]])
+    rails = left + right
+  }
+  rails = extrude(rail_plan, 25.2 mm)
+  // неподвижная губка
+  sketch jaw_plan on xy(18.7 mm) { jaw = rect(16 mm, 5 mm, center: [0, -9.5 mm], corner: 0.8 mm) }
+  fixed_jaw = extrude(jaw_plan, jaw_top - 18.7 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_seat = place(origin: [7.5 mm, 5.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pinion_axis = place(origin: [7.5 mm, 5.5 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, -7 mm, 19.7 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(teeth.start, at: [0, 0])
+}

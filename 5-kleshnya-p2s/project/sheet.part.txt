@@ -15,5 +15,8 @@ part "Съёмный лист (макет)" {
   // язычок сзади
   sketch tab_plan on xy { back_tab = rect(60 mm, 10 mm, center: [0, 131 mm]) }
   back_tab = extrude(tab_plan, 0.5 mm, down: true)
+  param station_x = 103 mm in 90..110 mm "Ось тисков, X от середины стола"
+  param station_y = -71 mm in -75..-40 mm "Ось тисков, Y от середины стола"
+  frame station = place(origin: [station_x, station_y, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

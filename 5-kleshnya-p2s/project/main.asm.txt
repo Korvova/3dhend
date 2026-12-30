@@ -4,30 +4,30 @@ assembly "Клешня на головку P2S" {
   // why: дверца по словам хозяина в 20 мм от стола, значит головка выступает перед соплом меньше чем на 20 мм
   param nozzle_out = 4 mm in 1..12 mm "Сопло ниже крышки"
   param front = 18 mm in 10..45 mm "От сопла до лица головки"
-  param nozzle_z = 380 mm in 330..420 mm "Высота сопла над столом комнаты"
+  // rough: в профиле P2S от сопла до крышки 141,5 мм, верх корпуса 469 мм, отсюда около 328; измерить
+  param nozzle_z = 330 mm in 300..400 mm "Высота сопла над столом комнаты"
 
+  // Вперёд только с открытой дверцей: сложенная клешня выходит в проём. С закрытой не дальше -68 мм.
+  // rough: дальше -118 мм седло в макете касается рамки над дверцей; настоящая головка доходит до -128, измерить зазор
   // rough: пределы хода головки с надетой клешнёй при макете камеры 336 мм; уточнить после замера
   param head_left = -110 mm in -128..-80 mm "Предел влево с клешнёй"
   param head_right = 106 mm in 80..128 mm "Предел вправо с клешнёй"
-  param head_front = -68 mm in -128..-40 mm "Предел вперёд с клешнёй"
-
-  // Площадка висит вверх дном над передним краем, впереди головки
-  param dock_x = 40 mm in -60..100 mm "Ручка площадки, X"
-  param dock_y = -113 mm in -130..-90 mm "Ручка площадки, Y"
-  param dock_up = 133 mm in 128..138 mm "Низ кронштейна выше сопла"
-  // rough: верхний край корпуса без крышки, по чужой модели
-  param rim_z = 469 mm in 440..480 mm "Верхний край принтера"
+  param head_front = -118 mm in -128..-40 mm "Предел вперёд с клешнёй"
 
   use printer = part("printer.part")
   use bed = part("bed.part")
   use sheet = part("sheet.part")
   use beam = part("beam.part")
   use head = part("head.part", nozzle_out: nozzle_out, front: front)
-  use bracket = part("bracket.part", rise: nozzle_z + dock_up + 2.7 mm - rim_z, reach: 148 mm + dock_y)
-  use strip = part("strip.part")
-  use platform = part("platform.part")
-  use petal_magnets = part("magnet.part", copies: 2, skin: platform.skin)
-  use handle_magnets = part("magnet.part", copies: 2, skin: platform.skin_handle)
+  use platform = part("platform_base.part")
+  use platform_cover = part("platform_cover.part")
+  use platform_magnets = part("magnet.part", copies: 4)
+  use table_servo = part("servo.part")
+  use servo_gear = part("servo_gear.part")
+  use vise = part("vise.part")
+  use vise_servo = part("servo.part")
+  use vise_pinion = part("jaw_pinion.part")
+  use vise_jaw = part("vise_jaw.part")
   use saddle = part("saddle.part", nozzle_out: nozzle_out, front: front)
   use clip = part("clip.part")
   use clip_high = part("clip_high.part")
@@ -55,7 +55,7 @@ assembly "Клешня на головку P2S" {
   joint saddle_on = fixed(head.home, saddle.home, same_way: true)
 
   // Клешня: складывание на четверть оборота, поворот детали, сжатие.
-  joint fold = revolute(saddle.fold_axis, block.fold_axis, limit: 0..180 deg, at: 0 deg, same_way: true)
+  joint fold = revolute(saddle.fold_axis, block.fold_axis, limit: 0..90 deg, at: 0 deg, same_way: true)
   joint turn_ = revolute(block.turn_axis, yoke.turn_axis, limit: -90..90 deg, at: 90 deg, same_way: true)
   joint grip = prismatic(rail.slide_right, jaws[0].home, limit: 0..16.5 mm, at: 5.5 mm, same_way: true)
   joint grip_left = prismatic(rail.slide_left, jaws[1].home, follows: grip, ratio: 1, at: 5.5 mm, same_way: true)
@@ -76,15 +76,20 @@ assembly "Клешня на головку P2S" {
   fit shaft = pressed(jaw_servo, pinion)
   check no_collisions(sweep: [])
 
-  // Кронштейн, полоска и площадка
-  frame dock = place(origin: [dock_x, dock_y, nozzle_z + dock_up + 2.7 mm], z: [0, 0, 1], x: [1, 0, 0])
-  joint bracket_on = fixed(dock, bracket.place_at, same_way: true)
-  joint strip_on = fixed(bracket.seat, strip.seat)
-  joint platform_on = fixed(bracket.under, platform.under)
-  joint petal_magnets_on = fixed(platform.petal_magnets, petal_magnets.seat, same_way: true)
-  joint handle_magnets_on = fixed(platform.handle_magnets, handle_magnets.seat, same_way: true)
+  // Платформа стоит на листе справа спереди всё время, держится магнитами
+  joint platform_on = fixed(sheet.station, platform.home, same_way: true)
+  joint magnets_on = fixed(platform.magnets, platform_magnets.seat)
+  joint cover_on = fixed(platform.home, platform_cover.home, same_way: true)
+  joint table_servo_on = fixed(platform_cover.servo_seat, table_servo.seat, same_way: true)
+  // тиски: поворот шестернями один к одному, губка рейкой
+  joint table = revolute(platform.table_axis, vise.home, limit: -90..90 deg, at: 0 deg, same_way: true)
+  joint table_drive = revolute(platform.gear_axis, servo_gear.home, follows: table, ratio: -1, at: 0 deg, same_way: true)
+  joint vise_servo_on = fixed(vise.servo_seat, vise_servo.seat, same_way: true)
+  joint clamp = prismatic(vise.slide, vise_jaw.home, limit: 0..18 mm, at: 0 mm, same_way: true)
+  joint clamp_drive = revolute(vise.pinion_axis, vise_pinion.home, follows: clamp, ratio: 9.549297 deg/mm, at: 15 deg, same_way: true)
+  fit clamp_shaft = pressed(vise_servo, vise_pinion)
+  fit table_shaft = pressed(table_servo, servo_gear)
 
   pose work = [fold: 0 deg]
-  pose up = [fold: 180 deg]
   pose parked = [fold: 90 deg, turn_: 0 deg, grip: 5.5 mm]
 }

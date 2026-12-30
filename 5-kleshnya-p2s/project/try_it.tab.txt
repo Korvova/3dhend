@@ -73,34 +73,97 @@
       "240 mm"
      ]
     }
-   ]
+   ],
+   "vise": [
+    {
+     "box": [
+      "17 mm",
+      "36 mm",
+      "8 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "15.7 mm"
+     ]
+    },
+    {
+     "box": [
+      "16 mm",
+      "5 mm",
+      "12.3 mm"
+     ],
+     "at": [
+      0,
+      "-9.5 mm",
+      "24.85 mm"
+     ]
+    }
+   ],
+   "vise_jaw": [
+    {
+     "box": [
+      "13.4 mm",
+      "5 mm",
+      "9.8 mm"
+     ],
+     "at": [
+      0,
+      "2.5 mm",
+      "6.4 mm"
+     ]
+    },
+    {
+     "box": [
+      "13.4 mm",
+      "12 mm",
+      "4.6 mm"
+     ],
+     "at": [
+      0,
+      "6 mm",
+      "2.6 mm"
+     ]
+    }
+   ],
+   "platform": [
+    {
+     "box": [
+      "49.2 mm",
+      "93.2 mm",
+      "3.2 mm"
+     ],
+     "at": [
+      0,
+      "-22 mm",
+      "1.6 mm"
+     ]
+    }
+   ],
+   "platform_cover": [
+    {
+     "box": [
+      "36 mm",
+      "16 mm",
+      "7.9 mm"
+     ],
+     "at": [
+      "-5.5 mm",
+      "-44 mm",
+      "13.15 mm"
+     ]
+    }
+   ],
+   "platform_magnets[0]": [],
+   "platform_magnets[1]": [],
+   "platform_magnets[2]": [],
+   "platform_magnets[3]": []
   },
   "finish": {
    "printer": "glass"
   },
   "loose": [
-   "platform",
-   "petal_magnets",
-   "handle_magnets"
-  ],
-  "bends": [
-   {
-    "part": "platform",
-    "from": [
-     "19 mm",
-     "-14 mm",
-     "6.6 mm"
-    ],
-    "to": [
-     "45 mm",
-     "14 mm",
-     "26 mm"
-    ]
-   }
-  ],
-  "hollow": [
-   "platform",
-   "bracket"
+   "platform"
   ]
  },
  "joints": {
@@ -126,6 +189,14 @@
   },
   "grip": {
    "start": "5.5 mm",
+   "sound": "motor"
+  },
+  "table": {
+   "start": 0,
+   "sound": "motor"
+  },
+  "clamp": {
+   "start": 0,
    "sound": "motor"
   }
  },
@@ -395,6 +466,43 @@
      "ghost": true
     }
    ]
+  },
+  "platform_wire": {
+   "on": "platform",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "0 mm",
+       "-60 mm",
+       "12.5 mm"
+      ],
+      [
+       "0 mm",
+       "-70 mm",
+       "12 mm"
+      ],
+      [
+       "2 mm",
+       "-90 mm",
+       "-4 mm"
+      ],
+      [
+       "6 mm",
+       "-110 mm",
+       "-60 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#e8a33a",
+     "ghost": true
+    }
+   ]
   }
  },
  "camera": {
@@ -405,7 +513,7 @@
   "at": [
    "5 mm",
    "-60 mm",
-   "368 mm"
+   "318 mm"
   ],
   "span": "440 mm"
  },
@@ -666,7 +774,7 @@
       "at": [
        "5 mm",
        "-40 mm",
-       "355 mm"
+       "305 mm"
       ],
       "span": "330 mm"
      }
@@ -691,24 +799,18 @@
    ]
   },
   {
-   "title": "Платформа сверху",
-   "duration": "30 s",
+   "title": "Платформа на столе",
+   "duration": "23.14 s",
    "expect": [
-    "platform on bracket",
+    "platform on sheet",
     "cap on post",
     "post on sheet"
    ],
    "inputs": [
     "35 mm <= jaws.reach <= 37 mm",
-    "9.5 mm <= platform.grip_wide <= 10.5 mm",
-    "31 mm <= platform.handle_tall <= 33 mm",
-    "13.9 mm <= platform.seat_x <= 14.1 mm",
-    "15.9 mm <= platform.seat_y <= 16.1 mm",
     "17.5 mm <= main.front <= 18.5 mm",
-    "379.5 mm <= main.nozzle_z <= 380.5 mm",
-    "39.5 mm <= main.dock_x <= 40.5 mm",
-    "-113.5 mm <= main.dock_y <= -112.5 mm",
-    "132.5 mm <= main.dock_up <= 133.5 mm"
+    "102.5 mm <= sheet.station_x <= 103.5 mm",
+    "-71.5 mm <= sheet.station_y <= -70.5 mm"
    ],
    "props": {
     "base": null,
@@ -716,49 +818,49 @@
     "post": {
      "at": [
       "bed",
-      "-10 mm",
-      "-60 mm",
+      "-30 mm",
+      "-70 mm",
       0
      ],
-     "mass": "10 g",
+     "mass": "8 g",
      "material": "PLA",
      "shapes": [
       {
        "box": [
         "14 mm",
-        "16 mm",
-        "44 mm"
+        "12 mm",
+        "30 mm"
        ],
        "at": [
         "0 mm",
         "0 mm",
-        "22 mm"
+        "15 mm"
        ],
        "color": "#2f7de1"
       },
       {
        "box": [
         "5 mm",
-        "16 mm",
-        "6 mm"
+        "5 mm",
+        "6.2 mm"
        ],
        "at": [
         "0 mm",
         "0 mm",
-        "47 mm"
+        "33 mm"
        ],
        "color": "#2f7de1"
       },
       {
        "box": [
-        "12 mm",
-        "16 mm",
+        "14 mm",
+        "5 mm",
         "4 mm"
        ],
        "at": [
         "0 mm",
         "0 mm",
-        "52 mm"
+        "38 mm"
        ],
        "color": "#2f7de1"
       }
@@ -767,8 +869,8 @@
     "cap": {
      "at": [
       "bed",
-      "-10 mm",
-      0,
+      "-30 mm",
+      "10 mm",
       0
      ],
      "mass": "8 g",
@@ -776,12 +878,38 @@
      "shapes": [
       {
        "box": [
-        "6 mm",
-        "20 mm",
+        "22 mm",
+        "7.8 mm",
         "3 mm"
        ],
        "at": [
-        "-7 mm",
+        "0 mm",
+        "-7.1 mm",
+        "1.5 mm"
+       ],
+       "color": "#2fa866"
+      },
+      {
+       "box": [
+        "22 mm",
+        "7.8 mm",
+        "3 mm"
+       ],
+       "at": [
+        "0 mm",
+        "7.1 mm",
+        "1.5 mm"
+       ],
+       "color": "#2fa866"
+      },
+      {
+       "box": [
+        "3.2 mm",
+        "6.4 mm",
+        "3 mm"
+       ],
+       "at": [
+        "-9.4 mm",
         "0 mm",
         "1.5 mm"
        ],
@@ -789,12 +917,12 @@
       },
       {
        "box": [
-        "6 mm",
-        "20 mm",
+        "3.2 mm",
+        "6.4 mm",
         "3 mm"
        ],
        "at": [
-        "7 mm",
+        "9.4 mm",
         "0 mm",
         "1.5 mm"
        ],
@@ -802,66 +930,79 @@
       },
       {
        "box": [
-        "3 mm",
-        "20 mm",
+        "2 mm",
+        "22 mm",
+        "8 mm"
+       ],
+       "at": [
+        "-10 mm",
+        "0 mm",
         "7 mm"
        ],
-       "at": [
-        "-8.5 mm",
-        "0 mm",
-        "6.5 mm"
-       ],
        "color": "#2fa866"
       },
       {
        "box": [
-        "3 mm",
-        "20 mm",
+        "2 mm",
+        "22 mm",
+        "8 mm"
+       ],
+       "at": [
+        "10 mm",
+        "0 mm",
         "7 mm"
        ],
+       "color": "#2fa866"
+      },
+      {
+       "box": [
+        "18 mm",
+        "2 mm",
+        "8 mm"
+       ],
        "at": [
-        "8.5 mm",
         "0 mm",
-        "6.5 mm"
+        "-10 mm",
+        "7 mm"
        ],
        "color": "#2fa866"
       },
       {
        "box": [
-        "14 mm",
-        "1.8 mm",
-        "10 mm"
+        "18 mm",
+        "2 mm",
+        "8 mm"
        ],
        "at": [
         "0 mm",
-        "9.1 mm",
-        "5 mm"
+        "10 mm",
+        "7 mm"
        ],
        "color": "#2fa866"
       },
       {
        "box": [
-        "20 mm",
-        "20 mm",
-        "2.4 mm"
+        "22 mm",
+        "22 mm",
+        "2 mm"
        ],
        "at": [
         "0 mm",
         "0 mm",
-        "11.2 mm"
+        "12 mm"
        ],
        "color": "#2fa866"
       },
       {
        "box": [
-        "9 mm",
         "12 mm",
-        "19.6 mm"
+        "9 mm",
+        "20 mm"
        ],
        "at": [
         "0 mm",
         "0 mm",
-        "22.2 mm"
+        "23 mm"
        ],
        "color": "#2fa866"
       }
@@ -870,10 +1011,10 @@
    },
    "joints": {
     "bed_z": {
-     "start": "155 mm"
+     "start": "170 mm"
     },
     "head_x": {
-     "start": "33.2 mm"
+     "start": "-47.2 mm"
     },
     "head_y": {
      "start": "20 mm"
@@ -881,29 +1022,29 @@
    },
    "camera": {
     "from": [
-     "24 deg",
-     "9 deg"
+     "-24 deg",
+     "16 deg"
     ],
     "at": [
-     "15 mm",
+     "25 mm",
      "-60 mm",
-     "392 mm"
+     "240 mm"
     ],
-    "span": "500 mm"
+    "span": "400 mm"
    },
    "steps": [
     {
      "t": "0 s",
      "for": "0.4 s",
      "drive": "bed_z",
-     "to": "150 mm",
+     "to": "140 mm",
      "hold": "999 s"
     },
     {
      "t": "0 s",
      "for": "0.1 s",
      "drive": "head_x",
-     "to": "33.2 mm",
+     "to": "-47.2 mm",
      "hold": "999 s"
     },
     {
@@ -936,456 +1077,289 @@
      "hold": "999 s"
     },
     {
-     "t": "0.5 s",
-     "for": "0.8 s",
-     "drive": "fold",
-     "to": "180 deg",
-     "hold": "999 s",
-     "button": "Пуск",
-     "most": "0.2 N·m"
-    },
-    {
-     "t": "0.5 s",
-     "for": "0.7 s",
-     "drive": "turn_",
-     "to": "90 deg",
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "clamp",
+     "to": "0 mm",
      "hold": "999 s"
     },
     {
-     "t": "1.2 s",
-     "for": "0.3 s",
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "table",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "0.15 N·m"
+    },
+    {
+     "t": "0.5 s",
+     "for": "0.8 s",
+     "drive": "fold",
+     "to": "0 deg",
+     "hold": "999 s",
+     "button": "Собрать",
+     "most": "0.2 N·m"
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.4 s",
      "drive": "grip",
      "to": "11 mm",
      "hold": "999 s"
     },
     {
-     "t": "1.2 s",
-     "for": "0.8 s",
-     "drive": "head_y",
-     "to": "-68 mm",
+     "t": "0.6 s",
+     "for": "0.7 s",
+     "drive": "clamp",
+     "to": "17 mm",
      "hold": "999 s"
     },
     {
-     "t": "2.05 s",
-     "for": "0.3 s",
+     "t": "0.7 s",
+     "for": "0.8 s",
+     "drive": "head_x",
+     "to": "-67.2 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "0.7 s",
+     "for": "0.8 s",
+     "drive": "head_y",
+     "to": "-25 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.9 s",
+     "drive": "bed_z",
+     "to": "62 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "2.55 s",
+     "for": "0.35 s",
      "drive": "grip",
-     "to": "2.5 mm",
+     "to": "3.5 mm",
      "hold": "999 s",
      "most": "20 N"
     },
     {
-     "t": "2.4 s",
-     "for": "0.9 s",
-     "drive": "head_y",
-     "to": "-15 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "3.32 s",
-     "for": "1.1 s",
-     "drive": "fold",
-     "to": "8 deg",
-     "hold": "999 s",
-     "most": "0.2 N·m"
-    },
-    {
-     "t": "3.82 s",
-     "for": "1 s",
-     "drive": "turn_",
-     "to": "-90 deg",
-     "hold": "999 s"
-    },
-    {
-     "t": "3.82 s",
+     "t": "2.95 s",
      "for": "0.8 s",
+     "drive": "bed_z",
+     "to": "150 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "3.55 s",
+     "for": "1.1 s",
      "drive": "head_x",
-     "to": "32.8 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "4.67 s",
-     "for": "0.9 s",
-     "drive": "bed_z",
-     "to": "72.5 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "5.62 s",
-     "for": "0.7 s",
-     "drive": "fold",
-     "to": "0 deg",
-     "hold": "999 s",
-     "most": "0.2 N·m"
-    },
-    {
-     "t": "5.62 s",
-     "for": "0.7 s",
-     "drive": "bed_z",
      "to": "64.8 mm",
      "hold": "999 s"
     },
     {
-     "t": "5.62 s",
-     "for": "0.7 s",
-     "drive": "head_x",
-     "to": "18.8 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "6.34 s",
-     "for": "0.3 s",
-     "drive": "head_x",
-     "to": "12.8 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "6.66 s",
-     "for": "0.3 s",
-     "drive": "grip",
-     "to": "11 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "6.98 s",
-     "for": "0.6 s",
-     "drive": "bed_z",
-     "to": "130 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "7.33 s",
-     "for": "0.8 s",
-     "drive": "head_x",
-     "to": "-47.2 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "7.33 s",
-     "for": "0.8 s",
-     "drive": "turn_",
-     "to": "0 deg",
-     "hold": "999 s"
-    },
-    {
-     "t": "8.08 s",
-     "for": "0.6 s",
-     "drive": "bed_z",
-     "to": "80 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "8.7 s",
-     "for": "0.3 s",
-     "drive": "grip",
-     "to": "5.5 mm",
-     "hold": "999 s",
-     "most": "20 N"
-    },
-    {
-     "t": "9.05 s",
-     "for": "0.6 s",
-     "drive": "bed_z",
-     "to": "135 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "9.5 s",
-     "for": "0.8 s",
-     "drive": "head_x",
-     "to": "44.8 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "10.3 s",
-     "for": "0.5 s",
-     "drive": "bed_z",
-     "to": "94 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "10.8 s",
-     "for": "0.7 s",
-     "drive": "bed_z",
-     "to": "86 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "11.55 s",
-     "for": "0.3 s",
-     "drive": "grip",
-     "to": "11 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "11.87 s",
-     "for": "0.6 s",
-     "drive": "bed_z",
-     "to": "130 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "12.32 s",
-     "for": "0.8 s",
-     "drive": "head_x",
-     "to": "-47.2 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "12.32 s",
-     "for": "0.8 s",
+     "t": "3.55 s",
+     "for": "1.1 s",
      "drive": "head_y",
-     "to": "45 mm",
+     "to": "-26 mm",
      "hold": "999 s"
     },
     {
-     "t": "12.32 s",
+     "t": "4.7 s",
      "for": "0.7 s",
-     "drive": "turn_",
-     "to": "90 deg",
+     "drive": "bed_z",
+     "to": "89.7 mm",
      "hold": "999 s"
     },
     {
-     "t": "13.12 s",
-     "for": "0.8 s",
+     "t": "5.42 s",
+     "for": "0.6 s",
+     "drive": "bed_z",
+     "to": "82.1 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "6.07 s",
+     "for": "0.3 s",
+     "drive": "grip",
+     "to": "11 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "6.39 s",
+     "for": "0.6 s",
+     "drive": "clamp",
+     "to": "12 mm",
+     "hold": "999 s",
+     "most": "10 N"
+    },
+    {
+     "t": "7.04 s",
+     "for": "0.7 s",
+     "drive": "bed_z",
+     "to": "155 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "7.64 s",
+     "for": "1.1 s",
+     "drive": "head_x",
+     "to": "-67.2 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "7.64 s",
+     "for": "1.1 s",
+     "drive": "head_y",
+     "to": "55 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "8.79 s",
+     "for": "1 s",
      "drive": "bed_z",
      "to": "60 mm",
      "hold": "999 s"
     },
     {
-     "t": "13.94 s",
-     "for": "0.3 s",
+     "t": "9.84 s",
+     "for": "0.35 s",
      "drive": "grip",
      "to": "2 mm",
      "hold": "999 s",
      "most": "20 N"
     },
     {
-     "t": "14.29 s",
-     "for": "0.7 s",
+     "t": "10.24 s",
+     "for": "1 s",
      "drive": "bed_z",
-     "to": "135 mm",
+     "to": "165 mm",
      "hold": "999 s"
     },
     {
-     "t": "14.89 s",
-     "for": "0.8 s",
+     "t": "11.09 s",
+     "for": "1.1 s",
      "drive": "head_x",
-     "to": "44.8 mm",
+     "to": "65.8 mm",
      "hold": "999 s"
     },
     {
-     "t": "14.89 s",
-     "for": "0.8 s",
+     "t": "11.09 s",
+     "for": "1.1 s",
      "drive": "head_y",
-     "to": "4 mm",
+     "to": "-26 mm",
      "hold": "999 s"
     },
     {
-     "t": "15.69 s",
-     "for": "0.5 s",
-     "drive": "bed_z",
-     "to": "111.5 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "16.24 s",
+     "t": "12.29 s",
      "for": "0.7 s",
-     "drive": "head_y",
-     "to": "-14.7 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "16.99 s",
-     "for": "0.9 s",
      "drive": "bed_z",
-     "to": "180 mm",
+     "to": "122.2 mm",
      "hold": "999 s"
     },
     {
-     "t": "17.79 s",
-     "for": "0.8 s",
+     "t": "13.04 s",
+     "for": "0.7 s",
+     "drive": "bed_z",
+     "to": "111.1 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "13.84 s",
+     "for": "1.2 s",
+     "drive": "table",
+     "to": "90 deg",
+     "hold": "999 s",
+     "most": "0.15 N·m"
+    },
+    {
+     "t": "15.19 s",
+     "for": "0.6 s",
+     "drive": "clamp",
+     "to": "17 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "15.84 s",
+     "for": "1 s",
+     "drive": "bed_z",
+     "to": "185 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "16.74 s",
+     "for": "1.1 s",
      "drive": "head_x",
-     "to": "-97.2 mm",
+     "to": "-67.2 mm",
      "hold": "999 s"
     },
     {
-     "t": "17.79 s",
-     "for": "0.8 s",
+     "t": "16.74 s",
+     "for": "1.1 s",
      "drive": "head_y",
-     "to": "65 mm",
+     "to": "15 mm",
      "hold": "999 s"
     },
     {
-     "t": "18.59 s",
-     "for": "0.7 s",
+     "t": "17.04 s",
+     "for": "1.1 s",
+     "drive": "table",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "0.15 N·m"
+    },
+    {
+     "t": "17.64 s",
+     "for": "0.6 s",
+     "drive": "clamp",
+     "to": "0 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "18.29 s",
+     "for": "1 s",
      "drive": "bed_z",
-     "to": "106.8 mm",
+     "to": "93.6 mm",
      "hold": "999 s"
     },
     {
-     "t": "19.31 s",
-     "for": "0.25 s",
+     "t": "19.34 s",
+     "for": "0.35 s",
      "drive": "grip",
      "to": "9 mm",
      "hold": "999 s"
     },
     {
-     "t": "19.58 s",
-     "for": "0.5 s",
-     "drive": "bed_z",
-     "to": "150 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "19.98 s",
-     "for": "0.8 s",
-     "drive": "head_x",
-     "to": "12.8 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "19.98 s",
-     "for": "0.8 s",
-     "drive": "head_y",
-     "to": "-15 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "19.98 s",
-     "for": "0.8 s",
-     "drive": "turn_",
-     "to": "-90 deg",
-     "hold": "999 s"
-    },
-    {
-     "t": "20.08 s",
-     "for": "0.2 s",
-     "drive": "grip",
-     "to": "11 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "20.78 s",
-     "for": "0.8 s",
-     "drive": "bed_z",
-     "to": "62 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "21.6 s",
-     "for": "0.3 s",
-     "drive": "grip",
-     "to": "2.5 mm",
-     "hold": "999 s",
-     "most": "20 N"
-    },
-    {
-     "t": "21.95 s",
-     "for": "0.7 s",
-     "drive": "fold",
-     "to": "8 deg",
-     "hold": "999 s",
-     "most": "0.2 N·m"
-    },
-    {
-     "t": "21.95 s",
-     "for": "0.7 s",
-     "drive": "bed_z",
-     "to": "70.5 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "21.95 s",
-     "for": "0.7 s",
-     "drive": "head_x",
-     "to": "26.8 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "22.67 s",
-     "for": "0.8 s",
-     "drive": "bed_z",
-     "to": "150 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "23.32 s",
-     "for": "0.8 s",
-     "drive": "head_x",
-     "to": "33.2 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "23.12 s",
-     "for": "1 s",
-     "drive": "turn_",
-     "to": "90 deg",
-     "hold": "999 s"
-    },
-    {
-     "t": "23.42 s",
-     "for": "1.1 s",
-     "drive": "fold",
-     "to": "180 deg",
-     "hold": "999 s",
-     "most": "0.2 N·m"
-    },
-    {
-     "t": "24.57 s",
+     "t": "19.74 s",
      "for": "0.9 s",
-     "drive": "head_y",
-     "to": "-68 mm",
+     "drive": "bed_z",
+     "to": "185 mm",
      "hold": "999 s"
     },
     {
-     "t": "25.52 s",
-     "for": "0.25 s",
-     "drive": "grip",
-     "to": "11 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "25.79 s",
-     "for": "0.7 s",
-     "drive": "head_y",
-     "to": "20 mm",
-     "hold": "999 s"
-    },
-    {
-     "t": "26.34 s",
-     "for": "0.8 s",
-     "drive": "fold",
-     "to": "90 deg",
-     "hold": "999 s",
-     "most": "0.2 N·m"
-    },
-    {
-     "t": "26.34 s",
+     "t": "20.84 s",
      "for": "0.3 s",
      "drive": "grip",
      "to": "5.5 mm",
      "hold": "999 s"
     },
     {
-     "t": "26.34 s",
-     "for": "0.7 s",
-     "drive": "turn_",
-     "to": "0 deg",
-     "hold": "999 s"
+     "t": "20.74 s",
+     "for": "0.8 s",
+     "drive": "fold",
+     "to": "90 deg",
+     "hold": "999 s",
+     "most": "0.2 N·m"
     }
    ]
   }
  ],
  "magnets": {
-  "petal_magnets": {
-   "grade": "N42"
-  },
-  "handle_magnets": {
+  "platform_magnets": {
    "grade": "N42"
   }
  },
  "steel": [
-  "strip",
   "sheet"
  ]
 }

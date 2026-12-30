@@ -1,0 +1,36 @@
+partdown 3
+part "Дно платформы" {
+  material "PETG"
+  color "#f07a24"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Ноль на оси тисков, на стальном листе. Мотор поворота спереди, в 44 мм от оси.
+  // why: стоит на шести ножках, под дном воздух: стол греет меньше
+  param air = 1.6 mm in 1.2..3 mm "Воздух под дном"
+  let spots = [[-19.7 mm, 19.7 mm], [19.7 mm, 19.7 mm], [-19.7 mm, -22 mm], [19.7 mm, -22 mm]]
+  let front_feet = [[-19.7 mm, -63.7 mm], [19.7 mm, -63.7 mm]]
+  sketch foot_plan on xy { feet = repeat(circle(d: 9.8 mm), at: spots) + repeat(circle(d: 9.8 mm), at: front_feet) }
+  feet = extrude(foot_plan, 3.2 mm)
+  sketch floor_plan on xy(air) { floor_ = rect(49.2 mm, 93.2 mm, center: [0, -22 mm], corner: 5 mm) }
+  floor_ = extrude(floor_plan, 3.2 mm - air)
+  // два круглых гнезда под шестерни
+  sketch wall_plan on xy(3 mm) {
+    outer = rect(49.2 mm, 93.2 mm, center: [0, -22 mm], corner: 5 mm)
+    wells = circle(d: 47.2 mm) + circle(d: 47.2 mm, center: [0, -44 mm])
+    outline = outer - wells
+  }
+  walls = extrude(wall_plan, 6.2 mm)
+  // кольцо, по которому скользит поворотная часть
+  sketch pad_plan on xy(3 mm) { pad = circle(d: 36 mm) - circle(d: 30 mm) }
+  pad = extrude(pad_plan, 0.8 mm)
+  // магниты вклеены снизу, до листа остаётся 0,8 мм
+  magnet_seats = hole(feet.start, at: spots, d: 8.1 mm, depth: 3.9 mm)
+  let screw_spots = [[-20.6 mm, 20.6 mm], [20.6 mm, 20.6 mm], [-20.3 mm, -22 mm], [20.3 mm, -22 mm], [-20.6 mm, -64.6 mm], [20.6 mm, -64.6 mm]]
+  screw_holes = hole(walls.end, at: screw_spots, d: 2.1 mm, depth: 4.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame table_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame gear_axis = place(origin: [0, -44 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame magnets = place(feet.start, at: spots)
+  // печатать на боку: тогда почти без поддержек
+  frame print_bed = place(walls.left, at: [0, 0])
+}

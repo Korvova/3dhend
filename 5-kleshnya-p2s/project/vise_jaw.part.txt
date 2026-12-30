@@ -13,11 +13,11 @@ part "Подвижная губка тисков" {
   sketch neck_plan on xy(1 mm) { neck = rect(13.4 mm, 12 mm, center: [0, 6 mm]) }
   neck = extrude(neck_plan, 4 mm)
   sketch jaw_plan on xy(1 mm) { jaw = rect(13.4 mm, 5 mm, center: [0, 2.5 mm]) }
-  jaw = extrude(jaw_plan, 10.6 mm)
+  jaw = extrude(jaw_plan, 10.3 mm)
   // мостик к рейке проходит над правой направляющей
-  sketch bridge_plan on xy(3.7 mm) { bridge = rect(11 mm, 9 mm, center: [10.7 mm, 4.5 mm]) }
+  sketch bridge_plan on xy(3.7 mm) { bridge = rect(12 mm, 9 mm, center: [11.2 mm, 4.5 mm]) }
   bridge = extrude(bridge_plan, 3 mm)
-  sketch rack_plan on yz(11.2 mm) {
+  sketch rack_plan on yz(12.2 mm) {
     bar = rect(23.6 mm, 7.15 mm, center: [2.9 mm, 3.125 mm])
     tooth = polygon([[-half_root, -0.4 mm], [-half_tip, -2.7 mm], [half_tip, -2.7 mm], [half_root, -0.4 mm]])
     teeth = repeat(tooth, at: row(from: [shaft_y - 6 * pi * 1 mm, 0], to: [shaft_y, 0], count: 7))
