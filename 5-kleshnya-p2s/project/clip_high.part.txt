@@ -1,0 +1,25 @@
+partdown 3
+part "Прижим оси, верхний" {
+  material "PETG"
+  color "#f2a33a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Держит ось сверху, а снизу в нём канавка: зуб блока проходит до упора 180 градусов.
+  sketch arc_plan on xy {
+    disc = circle(d: 47.6 mm)
+    wedge = polygon([[0, 0], [50 mm * cos(62 deg), -50 mm * sin(62 deg)], [70 mm, -50 mm * sin(62 deg)], [70 mm, 50 mm * sin(68.5 deg)], [50 mm * cos(68.5 deg), 50 mm * sin(68.5 deg)]])
+    outline = disc & wedge
+  }
+  arc_ = extrude(arc_plan, 4.7 mm)
+  sketch cone_plan on xz { half_ = polygon([[0, -1 mm], [15.3 mm, -1 mm], [15.3 mm, 1.8 mm], [13.8 mm, 3.85 mm], [13.8 mm, 6 mm], [0, 6 mm]]) }
+  cone_seat = cut(cone_plan, axis: y)
+  // канавка зуба
+  sketch track_plan on xy {
+    disc = circle(d: 40 mm)
+    wedge = polygon([[0, 0], [50 mm * cos(28 deg), -50 mm * sin(28 deg)], [70 mm, 0], [50 mm * cos(75 deg), 50 mm * sin(75 deg)]])
+    outline = disc & wedge
+  }
+  track = cut(track_plan, both: true, depth: 4.8 mm)
+  screw_holes = hole(arc_.bottom, at: [[22.05 mm * cos(-50.0 deg), 22.05 mm * sin(-50.0 deg)], [22.05 mm * cos(-5.0 deg), 22.05 mm * sin(-5.0 deg)], [22.05 mm * cos(22.7 deg), 22.05 mm * sin(22.7 deg)], [22.05 mm * cos(58.7 deg), 22.05 mm * sin(58.7 deg)]], d: 2.1 mm, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

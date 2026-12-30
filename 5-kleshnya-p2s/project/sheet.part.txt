@@ -1,0 +1,19 @@
+partdown 3
+part "Съёмный лист (макет)" {
+  material "Spring steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 900 MPa)
+  color "#8a7a4d"
+  bought
+  designation ""
+  // Стальной лист, к нему площадка держится магнитами. rough: толщина 0,5 мм без покрытия
+  sketch sheet_plan on xy { sheet = rect(256 mm, 256 mm, corner: 4 mm) }
+  sheet = extrude(sheet_plan, 0.5 mm, down: true)
+  // rough: ручка съёмного листа спереди, снята с картинки слайсера; левый угол без неё
+  param strip_deep = 9.5 mm in 0..20 mm "Вылет ручки листа"
+  param strip_start = 75 mm in 0..200 mm "Ручка начинается от левого угла"
+  sketch strip_plan on xy { strip = polygon([[-128 mm + strip_start, -126 mm], [-128 mm + strip_start, -128 mm], [-128 mm + strip_start + strip_deep, -128 mm - strip_deep - 0.01 mm], [127 mm, -128 mm - strip_deep - 0.01 mm], [127 mm, -126 mm]]) }
+  strip = extrude(strip_plan, 0.5 mm, down: true)
+  // язычок сзади
+  sketch tab_plan on xy { back_tab = rect(60 mm, 10 mm, center: [0, 131 mm]) }
+  back_tab = extrude(tab_plan, 0.5 mm, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

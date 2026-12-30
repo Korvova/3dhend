@@ -1,0 +1,13 @@
+partdown 3
+part "Балка головки (макет)" {
+  material "6061-T6"
+  color "#6d7178"
+  bought
+  designation ""
+  // rough: форма и место балки условные
+  sketch bar_plan on yz { bar = rect(14 mm, 16 mm, center: [66 mm, 80 mm], corner: 2 mm) }
+  bar = extrude(bar_plan, 332 mm, both: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame run = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

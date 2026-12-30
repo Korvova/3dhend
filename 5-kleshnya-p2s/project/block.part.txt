@@ -1,0 +1,69 @@
+partdown 3
+part "Блок моторов" {
+  material "PETG"
+  color "#3d6fd6"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Координаты как у седла: ось складывания X22 Z34, ось клешни X37,2 Y-57.
+  let p = [22 mm, 34 mm]
+  // спинка, к ней винтами прижат мотор складывания
+  sketch back_plan on xz(38.3 mm) { outline = polygon([[11.8 mm, 22 mm], [47.6 mm, 22 mm], [47.6 mm, 58.5 mm], [11.8 mm, 58.5 mm]], corner: [0.5 mm, 0.5 mm, 3 mm, 3 mm]) }
+  back = extrude(back_plan, 8.2 mm)
+  // полка мотора поворота
+  sketch shelf_plan on xy(22 mm) { outline = rect(19.2 mm, 44.7 mm, center: [38 mm, -60.65 mm], corner: 0.5 mm) }
+  shelf = extrude(shelf_plan, 12 mm)
+  // why: коробка вокруг мотора держит удар клешнёй, с открытым верхом полка в расчёте отламывалась
+  sketch gusset_plan on yz(28.4 mm) { outline = polygon([[-40 mm, 24 mm], [-83 mm, 24 mm], [-83 mm, 34 mm], [-68 mm, 58.5 mm], [-40 mm, 58.5 mm]]) }
+  gusset = extrude(gusset_plan, 19.2 mm)
+  // гнездо мотора поворота: мотор заходит спереди под крышу и опускается на 7 мм
+  sketch turn_ear_plan on xy(56 mm) { pocket = rect(12.7 mm, 35.2 mm, center: [37.2 mm, -62.7 mm], corner: 1.8 mm) }
+  turn_pocket = cut(turn_ear_plan, depth: 30 mm)
+  // спереди окно до самой полки, иначе вал не проходит
+  sketch front_plan on xz(90 mm) { window = rect(12.7 mm, 34 mm, center: [37.2 mm, 43 mm], corner: 3.5 mm) }
+  front_window = cut(front_plan, depth: 14 mm)
+  sketch turn_body_plan on xy(30 mm) { opening = rect(12.7 mm, 23.3 mm, center: [37.2 mm, -62.5 mm], corner: 0.4 mm) }
+  turn_opening = cut(turn_body_plan, depth: 20 mm)
+  sketch turn_screw_plan on xy(30 mm) { screws = circle(d: 1.6 mm, center: [37.2 mm, -48.6 mm]) + circle(d: 1.6 mm, center: [37.2 mm, -76.4 mm]) }
+  turn_screws = cut(turn_screw_plan, depth: 20 mm)
+  // отвёртка к заднему винту мотора проходит через крышу
+  sketch driver_plan on xy(70 mm) { access = circle(d: 5 mm, center: [37.2 mm, -48.6 mm]) }
+  driver_hole = cut(driver_plan, depth: 20 mm)
+  // конусный бортик оси складывания, его держит прижимное кольцо
+  sketch neck_plan on xz(36.9 mm) { neck = circle(d: 27 mm, center: p) }
+  neck = extrude(neck_plan, 2 mm)
+  sketch cone_low on xz(35 mm) { outline = circle(d: 30 mm, center: p) }
+  sketch cone_high on xz(37 mm) { outline = circle(d: 27 mm, center: p) }
+  cone = loft([cone_low, cone_high])
+  sketch rim_plan on xz(33.55 mm) { rim = circle(d: 30 mm, center: p) }
+  rim = extrude(rim_plan, 1.5 mm)
+  // тонкий зуб бортика проходит под верхним прижимом, упоры на 0 и 180 градусах
+  sketch tab_plan on xz(33.55 mm) {
+    ring_ = circle(d: 39 mm, center: p)
+    wedge = polygon([[22 mm - 11 mm, 34 mm - 0.81 mm], [22 mm - 40 mm * cos(4.2 deg - 10.8 deg), 34 mm - 40 mm * sin(4.2 deg - 10.8 deg)], [22 mm - 40 mm * cos(4.2 deg + 10.8 deg), 34 mm - 40 mm * sin(4.2 deg + 10.8 deg)]])
+    tab = ring_ & wedge
+  }
+  tab = extrude(tab_plan, 1.9 mm)
+  // гнездо мотора складывания: мотор вставляется спереди
+  sketch fold_ear_plan on xz(80 mm) { pocket = rect(12.7 mm, 36.9 mm, center: [22 mm, 37.45 mm]) }
+  fold_pocket = cut(fold_ear_plan, depth: 37.7 mm)
+  sketch fold_body_plan on xz(80 mm) { opening = rect(12.7 mm, 23.3 mm, center: [22 mm, 39.5 mm]) }
+  fold_opening = cut(fold_body_plan, depth: 41.7 mm)
+  // отверстие под вал и бобышки мотора
+  sketch boss_plan on xz { bosses = circle(d: 12.2 mm, center: p) + circle(d: 6.4 mm, center: [22 mm, 41 mm]) }
+  boss_hole = cut(boss_plan)
+  sketch fold_screw_plan on xz { screws = circle(d: 1.6 mm, center: [22 mm, 25.6 mm]) + circle(d: 1.6 mm, center: [22 mm, 53.4 mm]) }
+  fold_screws = cut(fold_screw_plan)
+  // лунки шарикового фиксатора: внизу, сложено, вверху
+  sketch dimple_plan on xz(34.35 mm) { dimples = circle(d: 3.2 mm, center: [34.8 mm, 34 mm]) + circle(d: 3.2 mm, center: [22 mm, 46.8 mm]) + circle(d: 3.2 mm, center: [9.2 mm, 34 mm]) }
+  dimples = cut(dimple_plan, depth: 2 mm)
+  // саморезы снизу держат кольцо оси поворота
+  sketch ring_screw_plan on xy(26 mm) { screws = repeat(circle(d: 2.1 mm), at: [[32.2 mm, -40.7 mm], [42.2 mm, -40.7 mm], [32.2 mm, -74.5 mm], [42.2 mm, -74.5 mm]]) }
+  ring_screws = cut(ring_screw_plan, depth: 8 mm)
+  frame print_bed = place(shelf.bottom, at: [0, 0])
+  frame fold_axis = place(origin: [22 mm, -33.25 mm, 34 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame fold_servo = place(origin: [22 mm, -38.3 mm, 34 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame turn_servo = place(origin: [37.2 mm, -57 mm, 22 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame turn_axis = place(origin: [37.2 mm, -57 mm, 22 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame ring_back = place(origin: [37.2 mm, -57 mm, 22 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_front = place(origin: [37.2 mm, -57 mm, 22 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

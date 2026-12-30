@@ -1,0 +1,22 @@
+partdown 3
+part "Корпус P2S (макет, открыт)" {
+  material "ABS"
+  color "#c9ccd1"
+  bought
+  designation ""
+  mass 13 kg
+  // Ноль: середина стола по X и Y, низ корпуса на столе комнаты Z0.
+  // rough: от края стола до дверцы 20 мм со слов хозяина, на глаз
+  // rough: снаружи 390 х 392 по чужой модели, внутри всё догадки: измерить
+  param inside = 336 mm in 300..360 mm "Ширина камеры внутри"
+  param front_gap = 148 mm in 135..200 mm "От середины стола до двери, худший случай"
+  sketch box_plan on xy { box = rect(390 mm, 392 mm, center: [0, 196 mm - front_gap], corner: 14 mm) }
+  box = extrude(box_plan, 469 mm)
+  // камера, сверху крышка снята
+  sketch room_plan on xy(500 mm) { room = rect(inside, 366 mm, center: [0, 190 mm - front_gap], corner: 8 mm) }
+  room = cut(room_plan, depth: 458 mm)
+  // проём двери
+  sketch door_plan on xz(front_gap + 10 mm) { door = rect(320 mm, 371 mm, center: [0, 227.5 mm], corner: 10 mm) }
+  door_way = cut(door_plan, depth: 40 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

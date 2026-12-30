@@ -1,0 +1,19 @@
+partdown 3
+part "Прижим оси, нижний" {
+  material "PETG"
+  color "#f2a33a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Эта дуга и верхняя держат ось складывания, а её торец служит жёстким упором рабочего положения.
+  sketch arc_plan on xy {
+    disc = circle(d: 39.6 mm)
+    wedge = polygon([[0, 0], [30 mm * cos(62 deg), -30 mm * sin(62 deg)], [40 mm, -30 mm * sin(62 deg)], [40 mm, 30 mm * sin(62 deg)], [30 mm * cos(62 deg), 30 mm * sin(62 deg)]])
+    outline = disc & wedge
+  }
+  arc_ = extrude(arc_plan, 4.7 mm)
+  // конус тянет ось к седлу без перекоса
+  sketch cone_plan on xz { half_ = polygon([[0, -1 mm], [15.3 mm, -1 mm], [15.3 mm, 1.8 mm], [13.8 mm, 3.85 mm], [15.2 mm, 5 mm], [15.2 mm, 6 mm], [0, 6 mm]]) }
+  cone_seat = cut(cone_plan, axis: y)
+  screw_holes = hole(arc_.bottom, at: [[17.6 mm * cos(-50 deg), 17.6 mm * sin(-50 deg)], [17.6 mm * cos(-8 deg), 17.6 mm * sin(-8 deg)], [17.6 mm * cos(23 deg), 17.6 mm * sin(23 deg)]], d: 2.1 mm, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

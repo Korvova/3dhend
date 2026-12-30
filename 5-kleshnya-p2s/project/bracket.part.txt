@@ -1,0 +1,34 @@
+partdown 3
+part "Кронштейн на край принтера" {
+  material "PETG"
+  color "#3d6fd6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Печатать лёжа на переднем торце. Ноль на верху стальной полоски, под ним ручка площадки. Край принтера спереди, со стороны -Y.
+  param rise = 45.5 mm in 20..90 mm "Полоска выше края принтера"
+  // rough: толщина и форма верхнего края принтера неизвестны, измерить
+  param rim = 7 mm in 3..20 mm "Толщина края"
+  param reach = 35 mm in 28..60 mm "От ручки до наружной стороны края"
+  // полка: стальная полоска вдвигается в щель сзади, снизу её закрывает 1 мм пластика
+  sketch shelf_plan on xy(-2.7 mm) { outline = rect(76 mm, 28 mm + reach + 5 mm, center: [15 mm, (28 mm - reach - 5 mm) / 2], corner: 3 mm) }
+  shelf = extrude(shelf_plan, 6.2 mm)
+  sketch strip_slot_plan on xy(0.1 mm) { pocket = rect(68.4 mm, 60 mm, center: [15 mm, 10.8 mm]) }
+  strip_slot = cut(strip_slot_plan, depth: 1.8 mm)
+  // скос сзади заводит площадку под полоску, даже если она на 3 мм выше
+  sketch ramp_plan on yz { ramp = polygon([[19.5 mm, -3 mm], [29 mm, -3 mm], [29 mm, 1.2 mm]]) }
+  ramp = cut(ramp_plan)
+  // две стойки стоят на крае
+  sketch leg_plan on xy(1 mm) { legs = rect(13 mm, reach + 5 mm - 20.5 mm, center: [-12.5 mm, -(reach + 5 mm + 20.5 mm) / 2], corner: 2 mm) + rect(13 mm, reach + 5 mm - 20.5 mm, center: [42.5 mm, -(reach + 5 mm + 20.5 mm) / 2], corner: 2 mm) }
+  legs = extrude(leg_plan, rise + 1 mm + 16 mm, down: true)
+  // перемычка снизу спереди
+  sketch bar_plan on xz(reach) { bar = rect(68 mm, 24 mm, center: [15 mm, -rise - 4 mm], corner: 3 mm) }
+  bar = extrude(bar_plan, 5 mm)
+  // паз садится на край принтера сверху
+  sketch slot_plan on yz { slot_ = rect(rim + 0.4 mm, 30 mm, center: [-reach + rim / 2, -rise - 15 mm]) }
+  rim_slot = cut(slot_plan)
+  // винт-барашек М4 спереди прижимает кронштейн
+  clamp_holes = hole(bar.end, at: [[-12.5 mm, -rise - 9 mm], [42.5 mm, -rise - 9 mm]], d: 3.4 mm, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame under = place(origin: [0, 0, -2.7 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame place_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

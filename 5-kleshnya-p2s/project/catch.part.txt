@@ -1,0 +1,14 @@
+partdown 3
+part "Шариковый фиксатор М5" {
+  material "304 stainless"
+  color "#c8ccd2"
+  bought
+  designation "Пружинный фиксатор с шариком М5x12"
+  // rough: сила шарика около 10 Н, у продавцов бывает 6..12 Н
+  sketch body_plan on xy { rod = circle(d: 4.5 mm) }
+  body = extrude(body_plan, 12 mm, down: true)
+  // шарик нарисован вдавленным
+  sketch ball_plan on xy { ball_ = circle(d: 2.6 mm) }
+  ball_ = extrude(ball_plan, 0.25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,101 @@
+partdown 3
+part "Седло на головку" {
+  material "PETG"
+  color "#3d6fd6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 58 mm in 56..60 mm "Ширина головки"
+  param tall = 98 mm in 95..101 mm "Высота крышки"
+  param play = 0.25 mm in 0..0.8 mm "Зазор до головки"
+  // rough: догадки, измерить на принтере
+  param nozzle_out = 4 mm in 1..12 mm "Сопло ниже крышки"
+  param front = 18 mm in 10..45 mm "От сопла до лица головки"
+  param cheek = 2.2 mm in 1.6..3 mm "Толщина щёк"
+  let low = nozzle_out + 1 mm
+  let top_z = nozzle_out + tall + play
+  let half = width / 2 + play
+  let face = front + play
+  let axis_at = [22 mm, 34 mm]
+
+  // Скоба вокруг крышки: лицо 3 мм и две пружинящие щеки.
+  sketch wrap_plan on xy(low) {
+    outer = rect(2 * (half + cheek), 60 mm, center: [0, 27 mm - front - play], corner: 6 mm)
+    inner = rect(2 * half, 60 mm, center: [0, 30 mm - face], corner: 4 mm)
+    outline = outer - inner
+  }
+  wrap = extrude(wrap_plan, top_z - low + 2.4 mm)
+  // щёки: сверху короткие, внизу длинные лапы с зацепом
+  sketch side_plan on yz {
+    away = polygon([[49 mm - front, low - 1 mm], [90 mm, low - 1 mm], [90 mm, top_z + 10 mm], [-front + 0.5 mm, top_z + 10 mm], [-front + 0.5 mm, low + 80 mm], [-front + 9 mm, low + 74 mm], [-front + 12 mm, low + 50 mm], [32 mm - front, low + 24 mm], [49 mm - front, low + 13 mm]], corner: [0, 0, 0, 0, 2 mm, 3 mm, 5 mm, 5 mm, 5 mm])
+  }
+  side_shape = cut(side_plan)
+  // плечи сужаются к полке
+  sketch shoulder_plan on xz { shape = polygon([[-60 mm, low - 1 mm], [60 mm, low - 1 mm], [60 mm, low + 76 mm], [half + 2 mm, low + 76 mm], [19 mm, low + 87 mm], [19 mm, top_z + 6 mm], [-19 mm, top_z + 6 mm], [-19 mm, low + 87 mm], [-half - 2 mm, low + 76 mm], [-60 mm, low + 76 mm]], corner: 3 mm) }
+  shoulders = cut(shoulder_plan, outside: true)
+  // зацепы за заднюю кромку крышки (46 мм от лица)
+  sketch snap_plan on xy(low) {
+    right_snap = polygon([[half + 0.2 mm, 46.3 mm - front], [half - 1.4 mm, 46.3 mm - front], [half - 1.2 mm, 47.4 mm - front], [half + 0.2 mm, 48.6 mm - front]])
+    snaps = right_snap + mirror(right_snap, across: y)
+  }
+  snaps = extrude(snap_plan, 11 mm)
+  // полка сверху не даёт седлу сползти вниз
+  sketch lip_plan on xy(top_z) { outline = rect(38 mm, 27 mm, center: [0, 10.5 mm - face], corner: [2 mm, 2 mm, 8 mm, 8 mm]) }
+  lip_ = extrude(lip_plan, 2.4 mm)
+  // стойка для стяжки провода, провод идёт вверх в открытую крышку
+  sketch post_plan on lip_.top { post = rect(12 mm, 5 mm, center: [12 mm, 6 mm - front], corner: 1.5 mm) }
+  post = extrude(post_plan, 14 mm)
+  sketch tie_plan on xz(front - 3.5 mm) { ties = rect(20 mm, 2.2 mm, center: [12 mm, top_z + 7 mm]) + rect(20 mm, 2.2 mm, center: [12 mm, top_z + 12.5 mm]) }
+  tie_grooves = cut(tie_plan, depth: 1 mm)
+  // why: без носков седло поедет вверх, когда клешня давит на деталь; при аварии носки ломаются первыми и берегут головку
+  // rough: край крышки снизу должен быть свободен, проверить на принтере
+  let toe_z = nozzle_out - 1.7 mm
+  sketch toe_plan on xy(toe_z) {
+    front_toes = rect(9.5 mm, 7 mm, center: [21.3 mm, 0.5 mm - face]) + rect(8 mm, 7 mm, center: [5.5 mm, 0.5 mm - face]) + rect(7.5 mm, 7 mm, center: [-22.3 mm, 0.5 mm - face])
+    side_toe = rect(4.2 mm, 14 mm, center: [half + 0.1 mm, 12 mm - front])
+    outline = front_toes + side_toe + mirror(side_toe, across: y)
+  }
+  toes = extrude(toe_plan, 1.5 mm)
+  sketch toe_wall_plan on xy(toe_z) {
+    front_walls = rect(9.5 mm, 3 mm, center: [21.3 mm, -1.5 mm - face]) + rect(8 mm, 3 mm, center: [5.5 mm, -1.5 mm - face]) + rect(7.5 mm, 3 mm, center: [-22.3 mm, -1.5 mm - face])
+    side_wall = rect(cheek, 14 mm, center: [half + cheek / 2, 12 mm - front])
+    outline = front_walls + side_wall + mirror(side_wall, across: y)
+  }
+  toe_walls = extrude(toe_wall_plan, 5 mm)
+  // площадка под поворотный узел
+  sketch hub_plan on xz(face) { disc = circle(d: 48.4 mm, center: axis_at) }
+  hub = extrude(hub_plan, 3 mm)
+  // why: подушка за площадкой справа от щеки, без неё пластина там трескалась в расчёте
+  sketch pad_plan on xz(face) { pad = circle(d: 48.4 mm, center: axis_at) & rect(20 mm, 60 mm, center: [half + cheek + 9.6 mm, 34 mm]) }
+  pad = extrude(pad_plan, 5 mm, down: true)
+  // окно вентилятора остаётся открытым
+  sketch fan_plan on xz { window = circle(d: 43 mm, center: [0, nozzle_out + 49 mm]) }
+  fan_window = cut(fan_plan)
+  // облегчение и вид, верхняя надпись не закрыта
+  sketch top_window_plan on xz { window = rect(26 mm, 11 mm, center: [0, top_z - 14 mm], corner: 4 mm) }
+  top_window = cut(top_window_plan)
+  // качалка мотора складывания вложена сзади, её винт стягивает узел
+  hub_hole = hole(hub.end, at: [[22 mm, 34 mm]], d: 7.4 mm)
+  sketch horn_plan on xz(face + 1.8 mm) { arm = slot(from: axis_at, to: [15.6 mm, 27.6 mm], width: 5.8 mm) }
+  horn_pocket = cut(horn_plan, depth: 4 mm)
+  // шариковый фиксатор М5 щёлкает в лунки при 0, 90 и 180 градусах и держит клешню без питания
+  sketch catch_plan on xz { thread_hole = circle(d: 4.5 mm, center: [34.8 mm, 34 mm]) }
+  catch_hole = cut(catch_plan)
+  // саморезы М2,5 сзади держат прижимное кольцо, головки вровень
+  let spots = [[6.332 mm, 25.982 mm], [15.721 mm, 17.558 mm], [25.086 mm, 16.673 mm], [41.341 mm, 23.411 mm], [43.164 mm, 40.189 mm], [37.861 mm, 49.317 mm], [25.829 mm, 55.715 mm]]
+  sketch screw_plan on xz { shanks = repeat(circle(d: 2.8 mm), at: spots) }
+  screw_holes = cut(screw_plan)
+  // слева головки утоплены вровень, справа под ними подушка и можно мельче
+  let left_spots = [spots[0], spots[1], spots[2], spots[6]]
+  let right_spots = [spots[3], spots[4], spots[5]]
+  sketch head_plan on xz(face + 1.5 mm) { heads = repeat(circle(d: 5.2 mm), at: left_spots) }
+  head_seats = cut(head_plan, depth: 4 mm)
+  sketch deep_plan on xz(face + 0.2 mm) { heads = repeat(circle(d: 5.2 mm), at: right_spots) }
+  deep_seats = cut(deep_plan, depth: 12 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(hub.end, at: [0, 0])
+  frame fold_axis = place(origin: [22 mm, -face - 3 mm, 34 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame clip_low = place(origin: [22 mm, -face - 3 mm, 34 mm], z: [0, -1, 0], x: [cos(-102.9 deg), 0, sin(-102.9 deg)])
+  frame clip_high = place(origin: [22 mm, -face - 3 mm, 34 mm], z: [0, -1, 0], x: [cos(21.3 deg), 0, sin(21.3 deg)])
+  frame horn_at = place(origin: [22 mm, -face - 8.05 mm, 34 mm], z: [0, 1, 0], x: [-cos(45 deg), 0, -sin(45 deg)])
+  frame catch_at = place(origin: [34.8 mm, -face - 3 mm, 34 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Стол P2S (макет)" {
+  material "6061-T6"
+  color "#4a4d52"
+  bought
+  designation ""
+  // Верх стола на нуле, середина стола в начале координат.
+  sketch base_plan on xy(-0.5 mm) { pad = rect(256 mm, 256 mm, corner: 4 mm) }
+  pad = extrude(base_plan, 0.5 mm, down: true)
+  sketch heater_plan on xy(-1 mm) { heater = rect(250 mm, 250 mm, corner: 6 mm) }
+  heater = extrude(heater_plan, 10 mm, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

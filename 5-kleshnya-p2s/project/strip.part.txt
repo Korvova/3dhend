@@ -1,0 +1,12 @@
+partdown 3
+part "Стальная полоска" {
+  material "1018 steel"
+  color "#9aa0a8"
+  made by saw
+  or made by laser
+  // Ноль под ручкой площадки, на нижней грани. Полоска лежит в щели кронштейна, магниты площадки тянутся к ней через пластик.
+  sketch strip_plan on xy { outline = rect(68 mm, 38 mm, center: [15 mm, 0], corner: 2 mm) }
+  strip = extrude(strip_plan, 1.5 mm)
+  frame seat = place(origin: [0, 0, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

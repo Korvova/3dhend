@@ -1,0 +1,33 @@
+partdown 3
+part "Вилка" {
+  material "PETG"
+  color "#3d6fd6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Ноль высоты на торце мотора клешни. Вилка обнимает его сверху.
+  sketch top_plan on xy(22.8 mm) { outline = rect(33 mm, 21.8 mm, corner: 4.4 mm) }
+  top_plate = extrude(top_plan, 2.6 mm)
+  // конусный бортик, на нём клешня висит и крутится
+  sketch neck_plan on xz { half_ = polygon([[0, 24 mm], [12 mm, 24 mm], [12 mm, 26.7 mm], [14.5 mm, 29.2 mm], [14.5 mm, 30.6 mm], [0, 30.6 mm]]) }
+  neck = revolve(neck_plan, axis: y)
+  // чаша под бобышки мотора поворота
+  sketch cup_plan on neck.top { cup = circle(d: 20.6 mm) }
+  cup = cut(cup_plan, depth: 4 mm)
+  // качалка вложена снизу, её винт притягивает вилку
+  horn_hub = hole(top_plate.bottom, at: [0, 0], d: 7.4 mm)
+  sketch horn_plan on xy(24.7 mm) { arm = slot(from: [0, 0], to: [9 mm, 0], width: 5.8 mm) }
+  horn_pocket = cut(horn_plan, depth: 4 mm)
+  // две ноги прижимают уши мотора к корпусу реек
+  sketch leg_plan on xy(6.6 mm) {
+    all = rect(33 mm, 21.8 mm, corner: 4.4 mm)
+    outline = all - rect(23.5 mm, 30 mm, center: [-0.8 mm, 0])
+  }
+  legs = extrude(leg_plan, 16.4 mm)
+  leg_screws = hole(legs.bottom, at: [[-13.4 mm, 7.9 mm], [13.4 mm, 7.9 mm], [-13.4 mm, -7.9 mm], [13.4 mm, -7.9 mm]], d: 2.1 mm, depth: 10 mm)
+  // выход провода мотора, с обеих сторон: у MG90S он бывает с любой
+  sketch wire_plan on yz { gap = rect(5 mm, 5 mm, center: [0, 19 mm], corner: 1 mm) }
+  wire_exit = cut(wire_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn_axis = place(origin: [0, 0, 31 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_at = place(origin: [0, 0, 31 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

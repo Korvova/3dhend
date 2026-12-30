@@ -1,0 +1,36 @@
+partdown 3
+part "Губка" {
+  material "PETG"
+  color "#e8e4da"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param reach = 36 mm in 32..50 mm "Длина от мотора до кончика"
+  param tip = 3.6 mm in 3..6 mm "Толщина кончика"
+  let half_tip = 0.371 mm
+  let half_root = 1.19 mm
+  // Зубчатая рейка, обе губки одинаковые.
+  sketch rack_plan on xy(-10.2 mm) {
+    bar = rect(39 mm, 3.35 mm, center: [-5.5 mm, 8.725 mm])
+    tooth = polygon([[-half_root, 7.3 mm], [-half_tip, 5 mm], [half_tip, 5 mm], [half_root, 7.3 mm]])
+    teeth = repeat(tooth, at: row(from: [-7 * pi * 1 mm, 0], to: [2 * pi * 1 mm, 0], count: 10))
+    outline = bar + teeth
+  }
+  rack = extrude(rack_plan, 6 mm)
+  // язычок скользит в пазу корпуса
+  sketch tongue_plan on xy(-7.8 mm) { outline = rect(39 mm, 3 mm, center: [-5.5 mm, 10.6 mm]) }
+  tongue = extrude(tongue_plan, 2.2 mm)
+  // мостик от рейки к середине
+  sketch bridge_plan on xz(-10.4 mm) { outline = polygon([[0.1 mm, -10 mm], [13 mm, -10 mm], [13 mm, -12 mm], [8 mm, -18 mm], [0.1 mm, -18 mm]]) }
+  sketch shoulder_plan on xz(-5.2 mm) { outline = rect(12.9 mm, 2 mm, center: [6.55 mm, -10.8 mm]) }
+  shoulder = extrude(shoulder_plan, 5.2 mm, down: true)
+  sketch arm_plan on xy(-18 mm) { outline = rect(8 mm, 15.4 mm, center: [4.1 mm, 2.7 mm]) }
+  arm = extrude(arm_plan, 6.6 mm)
+  // палец сужается к кончику
+  sketch root_plan on xy(-17 mm) { outline = rect(8 mm, 10 mm, center: [4.1 mm, 0], corner: 0.8 mm) }
+  sketch tip_plan on xy(-reach) { outline = rect(tip, 8 mm, center: [0.1 mm + tip / 2, 0], corner: 0.8 mm) }
+  finger = loft([root_plan, tip_plan])
+  // желобок для круглых деталей и насечка, чтобы не скользило
+  sketch notch_plan on xy(-19 mm) { notch = polygon([[-1 mm, -2.8 mm], [1.5 mm, 0], [-1 mm, 2.8 mm]]) }
+  notch = cut(notch_plan, depth: 30 mm)
+  frame home = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

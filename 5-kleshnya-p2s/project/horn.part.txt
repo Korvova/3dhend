@@ -1,0 +1,14 @@
+partdown 3
+part "Качалка MG90S" {
+  material "PA66" (density: 1.14 g/cm3)
+  color "#f1efe9"
+  bought
+  designation "Качалка из комплекта MG90S"
+  // rough: качалки в комплектах разные, померить свою и подрезать длинное плечо
+  sketch hub_plan on xy(4.2 mm) { hub_ = circle(d: 6.9 mm) }
+  hub = extrude(hub_plan, 3.8 mm)
+  sketch arm_plan on xy(6.5 mm) { arm = slot(from: [0, 0], to: [9 mm, 0], width: 5.4 mm) }
+  arm = extrude(arm_plan, 1.5 mm)
+  bore = hole(hub.bottom, at: [0, 0], d: 4.7 mm, depth: 3.1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

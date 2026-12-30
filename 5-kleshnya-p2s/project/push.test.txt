@@ -1,0 +1,66 @@
+{
+ "title": "Вставка детали 20 Н",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "1 mm",
+ "body": "saddle",
+ "inputs": ["20 N","5 N"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dmah5b52166136261;axis=z;parts=1y3aj,2,1 4h9r5,3,1 5jt1n,1,1 5rywu,4,0 669pt,1,0 7tmys,2,0 841f7,1,0 dlee9,1,1 e4c2i,1,0 f405o,2,0 f9w9r,1,1 fhec9,1,0 h3m7y,1,1 my38c,1,0 pwat0,1,0 qb1be,1,1 s60n3,1,0 t3b50,1,0 xn2uk,1,0 z1rmq,1,1;1y3aj:contact=-31.5,46.2,11.3,26.9 -21.3,31,-21.3,-18.3 2.3,118.7,23.3,38.9;4h9r5:contact=-31.5,46.2,15.9,28.1 -21.3,31,-21.3,-19.1 2.3,118.7,23.4,55.6;5jt1n:contact=-31.5,46.2,18.7,46.2 -21.3,31,-21.3,-21.3 2.3,118.7,16.3,63.3;dlee9:contact=-31.5,46.2,2.5,46.2 -21.3,31,-21.3,-21.3 2.3,118.7,19,58.5;f9w9r:contact=-31.5,46.2,32.5,37 -21.3,31,-21.3,-9.3 2.3,118.7,31.8,36.2;h3m7y:contact=-31.5,46.2,-31.5,46.2 -21.3,31,-21.3,31 2.3,118.7,2.3,89;qb1be:contact=-31.5,46.2,-29,29 -21.3,31,-18,31 2.3,118.7,2.3,102;z1rmq:contact=-31.5,46.2,0.5,37.6 -21.3,31,-21.3,-21.3 2.3,118.7,10.8,31.6;h3m7y:material=ABS;qb1be:material=ABS;20 N @  @ 20=20;5 N @  @ 5=5;h3m7y:layout=184000,0,0,48,-145.5,77.7,52.3,116.4;#=14r6qkb",
+  "touches": "0=1;0:h3m7y=1;0:qb1be=1;1=1;1:h3m7y=0.87;1:qb1be=1;2=1;2:h3m7y=1;2:qb1be=1;3=1;3:h3m7y=1",
+  "strength": "formed=",
+  "answer": "source=dmah5b52166136261;axis=z;solid=218059405;strength=142386470;up=[0,0,1];asked=1167251669;seconds=23",
+  "edges": "kywv3j=x 47.2~47.2 3.73~41.68 near max:41.68 max:41.68,y -45~-45 -19.75~-18.45 near min:-19.75 min:-19.75,z -45~-45 14.07~48.89 near min:14.07 min:14.07"
+ },
+ "partBox": [
+  [-31.45,-21.25,2.3],
+  [46.2,31,118.65]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "3600 s",
+ "temperature": "45 °C",
+ "clamps": [
+  {
+   "name": "Носки",
+   "faces": [
+    "toes flat [0,0,1] from [16.55,-18.25,3.8] to [26.05,-14.25,3.8] 0t7z-vq3e-100-ndwy-fmtx-@gik7",
+    "toes flat [0,0,1] from [1.5,-18.25,3.8] to [9.5,-14.25,3.8] 0t7z-btwd-100-sqjl-ndwy-@gik7",
+    "toes flat [0,0,1] from [-26.05,-18.25,3.8] to [-18.55,-14.25,3.8] 0t7z-qu18-100-0b37-fmtx-@gik7",
+    "toes flat [0,0,1] from [27.25,-13,3.8] to [29.25,1,3.8] 0t7z-ffum-100-sqjl-fmtx-@gik7",
+    "toes flat [0,0,1] from [-29.25,-13,3.8] to [-27.25,1,3.8] 0t7z-s1d6-100-ckua-fmtx-@gik7"
+   ]
+  },
+  {
+   "name": "Лицо головки",
+   "faces": [
+    "wrap flat [0,1,0] from [-26.05,-18.25,3.8] to [26.05,-18.25,102.25] 0t7z-lpm3-57-@3shy"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Зацепы",
+   "faces": [
+    "snaps flat [0,-1,0] from [27.85,28.3,5] to [29.25,28.3,16] 0t7z-s0yb-100-g6e5-@lrp8",
+    "snaps flat [0,-1,0] from [-29.25,28.3,5] to [-27.85,28.3,16] 0t7z-m3x4-100-uxlc-@knu5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Детали упираются",
+   "faces": [
+    "head_seats flat [0,1,0] from [3.73,-19.75,23.38] to [8.93,-19.75,28.58] 0t7z-c520-55-hydi-i7gn-@930o",
+    "head_seats flat [0,1,0] from [13.12,-19.75,14.96] to [18.32,-19.75,20.16] 0t7z-08bi-55-i7gn-mnie-@930o",
+    "head_seats flat [0,1,0] from [22.49,-19.75,14.07] to [27.68,-19.75,19.27] 0t7z-em1k-55-hydi-mnie-@930o",
+    "deep_seats flat [0,1,0] from [38.74,-18.45,20.81] to [43.92,-18.45,26.01] 0t7z-rmna-52-w4eq-o7fu-@1no4",
+    "deep_seats flat [0,1,0] from [40.57,-18.45,37.59] to [45.61,-18.45,42.79] 0t7z-yz2g-54-o7fu-y6g1-@1no4",
+    "deep_seats flat [0,1,0] from [35.26,-18.45,46.72] to [40.46,-18.45,51.92] 0t7z-bqqz-52-w4eq-y6g1-@1no4"
+   ],
+   "through": ["51.13 mm","-45 mm","-45 mm"],
+   "force": ["5 N",0,"20 N"]
+  }
+ ]
+}
