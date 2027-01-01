@@ -8,18 +8,11 @@ part "Крышка платформы" {
   sketch plate_plan on xy(9.2 mm) { plate = rect(49.2 mm, 93.2 mm, center: [0, -22 mm], corner: 5 mm) - circle(d: 43 mm) }
   plate = extrude(plate_plan, 2 mm)
   // стойка мотора: мотор вставляется сверху валом вниз
-  sketch stand_plan on xy(11 mm) { stand = rect(31.8 mm, 16 mm, center: [-5.5 mm, -44 mm], corner: 0.5 mm) }
+  sketch stand_plan on xy(11 mm) { stand = rect(34 mm, 16 mm, center: [-5.5 mm, -44 mm], corner: 0.5 mm) }
   stand = extrude(stand_plan, 7 mm)
   sketch body_plan on xy { opening = rect(23.2 mm, 12.6 mm, center: [-5.5 mm, -44 mm], corner: 0.4 mm) }
   body_opening = cut(body_plan)
-  // две защёлки держат мотор за концы ушей, винты не нужны
-  sketch latch_plan on xz(38 mm) {
-    right_latch = polygon([[10.9 mm, 11 mm], [12.4 mm, 11 mm], [12.4 mm, 21.4 mm], [11.4 mm, 23 mm], [9.9 mm, 21.3 mm], [9.9 mm, 20.75 mm], [10.9 mm, 20.75 mm]])
-    left_latch = polygon([[-21.9 mm, 11 mm], [-23.4 mm, 11 mm], [-23.4 mm, 21.4 mm], [-22.4 mm, 23 mm], [-20.9 mm, 21.3 mm], [-20.9 mm, 20.75 mm], [-21.9 mm, 20.75 mm]])
-    latches = right_latch + left_latch
-  }
-  latches = extrude(latch_plan, 12 mm)
-  // запасные отверстия: если защёлка сломается, два винта M2 x 6
+  // два винта M2 x 6 сверху через уши мотора, резьбу режут сами
   ear_screws = hole(stand.end, at: [[8.4 mm, -44 mm], [-19.4 mm, -44 mm]], d: 1.7 mm, depth: 6 mm)
   // четыре винта M2 x 6 по углам вокруг тисков, головки утоплены
   let screw_spots = [[-20.6 mm, 17.5 mm], [20.6 mm, 17.5 mm], [-20.6 mm, -22 mm], [20.6 mm, -22 mm]]
