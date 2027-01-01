@@ -13,8 +13,9 @@ part "Шестерня поворота" {
   shaft_hole = cut(bore_plan, depth: 2.3 mm)
   // заход, чтобы вал попадал легче
   lead = hole(body.end, at: [0, 0], d: 5.3 mm, depth: 0.3 mm)
-  screw_hole = hole(body.end, at: [0, 0], d: 2.2 mm)
-  head_room = hole(body.start, at: [0, 0], d: 4.4 mm, depth: 0.9 mm)
+  // винт вала из комплекта мотора: через 2,2 мм не прошёл, 2,8 мм подошло (примерено владельцем 01.01.2027)
+  screw_hole = hole(body.end, at: [0, 0], d: 2.8 mm)
+  head_room = hole(body.start, at: [0, 0], d: 5.2 mm, depth: 0.9 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(body.start, at: [0, 0])
 }
