@@ -4,36 +4,33 @@ part "Ползунок" {
   color "#e8e4da"
   made by print(walls: 4, infill: 60)
   or made by print(process: "SLS"), material "PA12"
-  // Подвижная губка. Снизу два полоза, на правом зубья, их двигает мотор.
+  // Подвижная губка. Справа длинный полоз с зубьями, его двигает мотор. Слева короткий крючок, он не даёт губке подняться.
+  // why: печатается на правом торце, все нависания под 45°, поддержки не нужны
   // Высоты от верха стола. Лицо губки на Y0, она уезжает к +Y. Ноль хода: губки сомкнуты.
   let half_tip = 0.371 mm
   let half_root = 1.19 mm
   let shaft_y = 12.2 mm
   let tail = 13.4 mm
-  sketch jaw_plan on xy(0.15 mm) { jaw = rect(32 mm, 6 mm, center: [0, 3 mm]) }
+  sketch jaw_plan on xy(0.15 mm) { jaw = rect(32.8 mm, 6 mm, center: [0, 3 mm]) }
   jaw = extrude(jaw_plan, 8.65 mm)
-  // шейки идут в щелях стола
-  sketch neck_plan on xy(-1.7 mm) { necks = rect(3.2 mm, tail, center: [-13.4 mm, tail / 2]) + rect(3.2 mm, tail, center: [13.4 mm, tail / 2]) }
-  necks = extrude(neck_plan, 1.6 mm)
-  sketch root_plan on xy(-0.3 mm) { roots = rect(3.2 mm, 6 mm, center: [-13.4 mm, 3 mm]) + rect(3.2 mm, 6 mm, center: [13.4 mm, 3 mm]) }
-  roots = extrude(root_plan, 0.6 mm)
-  sketch runner_plan on xz(-tail) {
-    left = polygon([[-16.4 mm, -2.95 mm], [-10.4 mm, -2.95 mm], [-10.4 mm, -2.55 mm], [-11.8 mm, -1.15 mm], [-15 mm, -1.15 mm], [-16.4 mm, -2.55 mm]])
-    right = polygon([[10.4 mm, -2.95 mm], [16.4 mm, -2.95 mm], [16.4 mm, -2.55 mm], [15 mm, -1.15 mm], [11.8 mm, -1.15 mm], [10.4 mm, -2.55 mm]])
-    runners = left + right
-  }
-  runners = extrude(runner_plan, tail + 4.9 mm)
+  // шейка идёт в правой щели стола
+  sketch neck_plan on xy(-1.7 mm) { neck = rect(3.2 mm, tail, center: [13.4 mm, tail / 2]) }
+  neck = extrude(neck_plan, 1.6 mm)
+  sketch root_plan on xy(-0.3 mm) { root = rect(3.2 mm, 6 mm, center: [13.4 mm, 3 mm]) }
+  root = extrude(root_plan, 0.6 mm)
+  sketch runner_plan on xz(-tail) { runner = polygon([[10.4 mm, -2.95 mm], [16.4 mm, -2.95 mm], [16.4 mm, -2.55 mm], [15 mm, -1.15 mm], [11.8 mm, -1.15 mm], [10.4 mm, -2.55 mm]]) }
+  runner = extrude(runner_plan, tail + 4.9 mm)
+  // крючок в левой щели, только под самой губкой
+  sketch hook_plan on xz(-6 mm) { hook = polygon([[-11.8 mm, 0.3 mm], [-11.8 mm, 0.15 mm], [-14.9 mm, -2.95 mm], [-16.4 mm, -2.95 mm], [-16.4 mm, -2.55 mm], [-15 mm, -1.15 mm], [-15 mm, 0.3 mm]]) }
+  hook = extrude(hook_plan, 6 mm)
   sketch rack_plan on yz(12.75 mm) {
     tooth = polygon([[-half_root, -2.9 mm], [-half_tip, -5.2 mm], [half_tip, -5.2 mm], [half_root, -2.9 mm]])
     teeth = repeat(tooth, at: row(from: [shaft_y - 5 * pi * 1 mm, 0], to: [shaft_y, 0], count: 6))
   }
   rack = extrude(rack_plan, 3.65 mm)
-  // углы сзади срезаны, чтобы полозья не торчали из круглого стола
-  sketch corner_plan on xy(1 mm) {
-    right = polygon([[13.4 mm, tail + 0.1 mm], [17 mm, tail + 0.1 mm], [17 mm, tail - 3.5 mm]])
-    left = polygon([[-13.4 mm, tail + 0.1 mm], [-17 mm, tail + 0.1 mm], [-17 mm, tail - 3.5 mm]])
-    corners = right + left
-  }
-  corners = cut(corner_plan, depth: 8 mm)
+  // угол сзади срезан, чтобы полоз не торчал из круглого стола
+  sketch corner_plan on xy(1 mm) { corner = polygon([[13.4 mm, tail + 0.1 mm], [17 mm, tail + 0.1 mm], [17 mm, tail - 5 mm]]) }
+  corner = cut(corner_plan, depth: 8 mm)
+  frame print_bed = place(jaw.right, at: [0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
 }

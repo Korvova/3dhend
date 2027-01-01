@@ -15,6 +15,8 @@ part "Поворотный стол, низ" {
   // стакан пролезает в круглое окно крышки платформы снизу
   sketch cup_plan on xy(9.1 mm) { cup = circle(d: 42.4 mm) }
   cup = extrude(cup_plan, top - 9.1 mm)
+  // why: скос 45° вместо уступа, чтобы не нужны были поддержки
+  cup_edge = chamfer(edges(cup.start, cup.sides), 0.5 mm)
   // место мотора и его ушей, всё открыто сверху
   sketch motor_plan on xy(top) {
     body = rect(23.9 mm, 22.7 mm, center: [-4.4 mm, -0.8 mm], corner: 0.5 mm)

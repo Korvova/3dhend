@@ -29,7 +29,7 @@ part "Поворотный стол, крышка" {
   screws = hole(disc.end, at: spots, d: 2.3 mm)
   screw_heads = hole(disc.end, at: spots, d: 4.2 mm, depth: 2.2 mm)
   // неподвижная губка
-  sketch jaw_plan on xy(deck - 1 mm) { jaw = rect(32 mm, 6 mm, center: [0, -10.5 mm]) }
+  sketch jaw_plan on xy(deck - 1 mm) { jaw = rect(32.8 mm, 6 mm, center: [0, -10.5 mm]) }
   fixed_jaw = extrude(jaw_plan, jaw_top - deck + 1 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame slide = place(origin: [0, -7.5 mm, deck], z: [0, 1, 0], x: [1, 0, 0])
