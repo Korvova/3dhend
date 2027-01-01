@@ -4,14 +4,17 @@ part "Шестерня поворота" {
   color "#f2a33a"
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
-  // rough: отверстие под шлицы MG90S, подобрать по своему мотору
-  param bore = 4.5 mm in 4.4..5 mm "Отверстие под вал"
+  // отверстие под вал MG90S: 21 зубчик, 5,0 мм. Примерено 01.01.2027 на моторе владельца: село туго (пробная шестерня «точка и чёрточка»)
   // 44 зуба, как у тисков: поворот один к одному
   sketch gear_plan on xy(3.8 mm) { outline = gear(44, module: 1 mm, backlash: 0.14 mm, turn: 4.0909 deg) }
   body = extrude(gear_plan, 5 mm)
   windows = hole(body.end, at: ring(center: [0, 0], d: 26 mm, count: 6), d: 9.5 mm)
-  shaft_hole = hole(body.end, at: [0, 0], d: bore, depth: 2.3 mm)
+  sketch bore_plan on body.end { bore = polygon([[2.497 mm, -0.120 mm], [2.497 mm, 0.120 mm], [2.175 mm, 0.328 mm], [2.421 mm, 0.622 mm], [2.351 mm, 0.850 mm], [1.982 mm, 0.955 mm], [2.131 mm, 1.308 mm], [1.996 mm, 1.506 mm], [1.613 mm, 1.496 mm], [1.650 mm, 1.878 mm], [1.463 mm, 2.027 mm], [1.100 mm, 1.905 mm], [1.024 mm, 2.281 mm], [0.801 mm, 2.368 mm], [0.490 mm, 2.145 mm], [0.306 mm, 2.481 mm], [0.067 mm, 2.499 mm], [-0.164 mm, 2.194 mm], [-0.439 mm, 2.461 mm], [-0.672 mm, 2.408 mm], [-0.804 mm, 2.048 mm], [-1.145 mm, 2.222 mm], [-1.352 mm, 2.103 mm], [-1.372 mm, 1.720 mm], [-1.749 mm, 1.786 mm], [-1.912 mm, 1.611 mm], [-1.818 mm, 1.239 mm], [-2.198 mm, 1.191 mm], [-2.302 mm, 0.976 mm], [-2.102 mm, 0.648 mm], [-2.451 mm, 0.490 mm], [-2.487 mm, 0.254 mm], [-2.200 mm, 0.000 mm], [-2.487 mm, -0.254 mm], [-2.451 mm, -0.490 mm], [-2.102 mm, -0.648 mm], [-2.302 mm, -0.976 mm], [-2.198 mm, -1.191 mm], [-1.818 mm, -1.239 mm], [-1.912 mm, -1.611 mm], [-1.749 mm, -1.786 mm], [-1.372 mm, -1.720 mm], [-1.352 mm, -2.103 mm], [-1.145 mm, -2.222 mm], [-0.804 mm, -2.048 mm], [-0.672 mm, -2.408 mm], [-0.439 mm, -2.461 mm], [-0.164 mm, -2.194 mm], [0.067 mm, -2.499 mm], [0.306 mm, -2.481 mm], [0.490 mm, -2.145 mm], [0.801 mm, -2.368 mm], [1.024 mm, -2.281 mm], [1.100 mm, -1.905 mm], [1.463 mm, -2.027 mm], [1.650 mm, -1.878 mm], [1.613 mm, -1.496 mm], [1.996 mm, -1.506 mm], [2.131 mm, -1.308 mm], [1.982 mm, -0.955 mm], [2.351 mm, -0.850 mm], [2.421 mm, -0.622 mm], [2.175 mm, -0.328 mm]]) }
+  shaft_hole = cut(bore_plan, depth: 2.3 mm)
+  // заход, чтобы вал попадал легче
+  lead = hole(body.end, at: [0, 0], d: 5.3 mm, depth: 0.3 mm)
   screw_hole = hole(body.end, at: [0, 0], d: 2.2 mm)
   head_room = hole(body.start, at: [0, 0], d: 4.4 mm, depth: 0.9 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
 }

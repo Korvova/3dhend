@@ -130,10 +130,6 @@
      ]
     }
    ],
-   "platform_magnets[0]": [],
-   "platform_magnets[1]": [],
-   "platform_magnets[2]": [],
-   "platform_magnets[3]": [],
    "vise_lid": [
     {
      "box": [
@@ -163,10 +159,7 @@
   },
   "finish": {
    "printer": "glass"
-  },
-  "loose": [
-   "platform"
-  ]
+  }
  },
  "joints": {
   "bed_z": {
@@ -804,7 +797,6 @@
    "title": "Платформа на столе",
    "duration": "23.14 s",
    "expect": [
-    "platform on sheet",
     "cap on post",
     "post on sheet"
    ],
@@ -1355,13 +1347,5 @@
     }
    ]
   }
- ],
- "magnets": {
-  "platform_magnets": {
-   "grade": "N42"
-  }
- },
- "steel": [
-  "sheet"
  ]
 }

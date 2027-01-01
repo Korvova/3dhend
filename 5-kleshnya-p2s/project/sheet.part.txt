@@ -4,7 +4,7 @@ part "Съёмный лист (макет)" {
   color "#8a7a4d"
   bought
   designation ""
-  // Стальной лист, к нему площадка держится магнитами. rough: толщина 0,5 мм без покрытия
+  // Стальной лист, на нём стоит платформа. rough: толщина 0,5 мм без покрытия
   sketch sheet_plan on xy { sheet = rect(256 mm, 256 mm, corner: 4 mm) }
   sheet = extrude(sheet_plan, 0.5 mm, down: true)
   // rough: ручка съёмного листа спереди, снята с картинки слайсера; левый угол без неё

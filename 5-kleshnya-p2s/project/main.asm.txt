@@ -21,7 +21,6 @@ assembly "Клешня на головку P2S" {
   use head = part("head.part", nozzle_out: nozzle_out, front: front)
   use platform = part("platform_base.part")
   use platform_cover = part("platform_cover.part")
-  use platform_magnets = part("magnet.part", copies: 4)
   use table_servo = part("servo.part")
   use servo_gear = part("servo_gear.part")
   use vise = part("vise.part")
@@ -79,9 +78,8 @@ assembly "Клешня на головку P2S" {
   fit shaft = pressed(jaw_servo, pinion)
   check no_collisions(sweep: [])
 
-  // Платформа стоит на листе справа спереди всё время, держится магнитами
+  // Платформа стоит на листе справа спереди всё время. Первая версия на двухстороннем скотче. rough: толщина скотча не учтена, его сила не считана
   joint platform_on = fixed(sheet.station, platform.home, same_way: true)
-  joint magnets_on = fixed(platform.magnets, platform_magnets.seat)
   joint cover_on = fixed(platform.home, platform_cover.home, same_way: true)
   joint table_servo_on = fixed(platform_cover.servo_seat, table_servo.seat, same_way: true)
   // тиски: поворот шестернями один к одному, губка рейкой

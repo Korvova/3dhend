@@ -6,7 +6,6 @@ part "Дно платформы" {
   or made by print(process: "SLS"), material "PA12"
   // Ноль на оси тисков, на стальном листе. Мотор поворота спереди, в 44 мм от оси.
   // Низ плоский, печатается плашмя без поддержек.
-  let spots = [[-19.7 mm, 19.7 mm], [19.7 mm, 19.7 mm], [-19.7 mm, -22 mm], [19.7 mm, -22 mm]]
   sketch floor_plan on xy { floor_ = rect(49.2 mm, 93.2 mm, center: [0, -22 mm], corner: 5 mm) }
   floor_ = extrude(floor_plan, 3.2 mm)
   // два круглых гнезда под шестерни
@@ -19,17 +18,11 @@ part "Дно платформы" {
   // кольцо, по которому скользит поворотная часть
   sketch pad_plan on xy(3 mm) { pad = circle(d: 36 mm) - circle(d: 30 mm) }
   pad = extrude(pad_plan, 0.8 mm)
-  // магниты вклеены снизу, до листа остаётся 0,6 мм
-  // why: над гнездом два сплошных слоя (3,6–4,0 мм), отверстия винтов их не пробивают, иначе потолок печатался бы в воздухе
-  sketch magnet_plan on xy(3.6 mm) { seats = repeat(circle(d: 8.1 mm), at: spots) }
-  magnet_seats = cut(magnet_plan, depth: 3.6 mm)
-  // сюда вкручены четыре винта M2 x 6 сквозь крышку, резьбу режут сами
+  // сквозные отверстия: четыре винта M2 x 6 сверху через крышку, резьбу режут сами
   let screw_spots = [[-20.6 mm, 17.5 mm], [20.6 mm, 17.5 mm], [-20.6 mm, -22 mm], [20.6 mm, -22 mm]]
-  screw_holes = hole(walls.end, at: screw_spots, d: 1.7 mm, depth: 5.2 mm)
+  screw_holes = hole(walls.end, at: screw_spots, d: 1.7 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame table_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame gear_axis = place(origin: [0, -44 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
-  // why: нижняя грань смотрит вниз, у неё ось Y обратная, поэтому знаки Y перевёрнуты
-  frame magnets = place(floor_.start, at: [[-19.7 mm, -19.7 mm], [19.7 mm, -19.7 mm], [-19.7 mm, 22 mm], [19.7 mm, 22 mm]])
   frame print_bed = place(floor_.start, at: [0, 0])
 }

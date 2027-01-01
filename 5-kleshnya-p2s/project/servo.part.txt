@@ -18,8 +18,9 @@ part "Сервопривод MG90S" {
   // корпус редуктора вокруг вала
   sketch boss_plan on xy(-0.1 mm) { outline = circle(d: 11.7 mm) + circle(d: 5.6 mm, center: [-5.95 mm, 0]) }
   boss = extrude(boss_plan, 5.2 mm)
-  // вал со шлицами
-  sketch spline_plan on xy(5 mm) { outline = circle(d: 4.6 mm) }
+  // вал со шлицами: 21 зубчик, по вершинам 4,6 мм (замер)
+  // rough: нарисован гладким по впадинам, 4,35 мм, чтобы зубчики шестерни не врезались в рисунок
+  sketch spline_plan on xy(5 mm) { outline = circle(d: 4.35 mm) }
   spline = extrude(spline_plan, 2.3 mm)
   color spline.sides "#c9a227"
   color spline.end "#c9a227"
