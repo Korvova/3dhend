@@ -13,11 +13,11 @@ part "Ползунок" {
   let tail = 13.4 mm
   sketch jaw_plan on xy(0.15 mm) { jaw = rect(32.8 mm, 6 mm, center: [0, 3 mm]) }
   jaw = extrude(jaw_plan, 8.65 mm)
-  // шейка идёт в правой щели стола
-  sketch neck_plan on xy(-1.7 mm) { neck = rect(3.2 mm, tail, center: [13.4 mm, tail / 2]) }
-  neck = extrude(neck_plan, 1.6 mm)
-  sketch root_plan on xy(-0.3 mm) { root = rect(3.2 mm, 6 mm, center: [13.4 mm, 3 mm]) }
-  root = extrude(root_plan, 0.6 mm)
+  // шейка идёт в правой щели стола; позади губки у неё скос 45°, чтобы при печати край не висел
+  sketch neck_plan on xz(-tail) { neck = polygon([[11.8 mm, -1.7 mm], [15 mm, -1.7 mm], [15 mm, -1.15 mm], [13.95 mm, -0.1 mm], [11.8 mm, -0.1 mm]]) }
+  neck = extrude(neck_plan, tail)
+  sketch root_plan on xy(-1.7 mm) { root = rect(3.2 mm, 6 mm, center: [13.4 mm, 3 mm]) }
+  root = extrude(root_plan, 2 mm)
   sketch runner_plan on xz(-tail) { runner = polygon([[10.4 mm, -2.95 mm], [16.4 mm, -2.95 mm], [16.4 mm, -2.55 mm], [15 mm, -1.15 mm], [11.8 mm, -1.15 mm], [10.4 mm, -2.55 mm]]) }
   runner = extrude(runner_plan, tail + 4.9 mm)
   // крючок в левой щели, только под самой губкой

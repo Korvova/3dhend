@@ -5,21 +5,10 @@ part "Дно платформы" {
   made by print(walls: 3, infill: 25)
   or made by print(process: "SLS"), material "PA12"
   // Ноль на оси тисков, на стальном листе. Мотор поворота спереди, в 44 мм от оси.
-  // why: стоит на узких рёбрах, между ними воздух: стол греет меньше
-  // why: канавки шириной 8 мм принтер перекрывает мостом, поэтому дно печатается плашмя и без поддержек
-  param air = 1.6 mm in 1.2..2 mm "Воздух под дном"
+  // Низ плоский, печатается плашмя без поддержек.
   let spots = [[-19.7 mm, 19.7 mm], [19.7 mm, 19.7 mm], [-19.7 mm, -22 mm], [19.7 mm, -22 mm]]
   sketch floor_plan on xy { floor_ = rect(49.2 mm, 93.2 mm, center: [0, -22 mm], corner: 5 mm) }
   floor_ = extrude(floor_plan, 3.2 mm)
-  // канавки поперёк дна, открыты с боков
-  sketch groove_plan on xy(air) {
-    strip = rect(60 mm, 8 mm)
-    strips = repeat(strip, at: row(from: [0, -62.48 mm], to: [0, 18.48 mm], count: 9))
-  }
-  grooves = cut(groove_plan, depth: air)
-  // площадки вокруг магнитов
-  sketch foot_plan on xy { feet = repeat(circle(d: 9.8 mm), at: spots) }
-  feet = extrude(foot_plan, 3.2 mm)
   // два круглых гнезда под шестерни
   sketch wall_plan on xy(3 mm) {
     outer = rect(49.2 mm, 93.2 mm, center: [0, -22 mm], corner: 5 mm)
@@ -40,6 +29,6 @@ part "Дно платформы" {
   frame table_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame gear_axis = place(origin: [0, -44 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
   // why: нижняя грань смотрит вниз, у неё ось Y обратная, поэтому знаки Y перевёрнуты
-  frame magnets = place(feet.start, at: [[-19.7 mm, -19.7 mm], [19.7 mm, -19.7 mm], [-19.7 mm, 22 mm], [19.7 mm, 22 mm]])
-  frame print_bed = place(feet.start, at: [0, 0])
+  frame magnets = place(floor_.start, at: [[-19.7 mm, -19.7 mm], [19.7 mm, -19.7 mm], [-19.7 mm, 22 mm], [19.7 mm, 22 mm]])
+  frame print_bed = place(floor_.start, at: [0, 0])
 }
