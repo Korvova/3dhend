@@ -1,50 +1,42 @@
 partdown 3
-part "Поворотные тиски" {
+part "Поворотный стол, низ" {
   material "PETG"
   color "#3d6fd6"
   made by print(walls: 3, infill: 30)
   or made by print(process: "SLS"), material "PA12"
-  // Ноль на оси поворота, высоты от листа. Мотор лежит на боку внутри шестерни, вал к +X, он смотрит от мотора поворота.
-  param jaw_top = 31 mm in 28..31.2 mm "Верх губок над столом"
+  // Круглый стакан на шестерне. Мотор кладётся сверху на бок, его накрывает крышка стола. Сбоку только щель под провод.
+  // Ноль на оси поворота, высоты от листа. Вал мотора к +X.
+  let top = 18 mm
   sketch gear_plan on xy(3.8 mm) { outline = gear(44, module: 1 mm, backlash: 0.14 mm) }
   teeth = extrude(gear_plan, 5 mm)
   // why: у самых зубьев шейка уже, иначе верхушки зубьев второй шестерни трут о неё
   sketch neck_root_plan on xy(8.7 mm) { neck_root = circle(d: 41.4 mm) }
   neck_root = extrude(neck_root_plan, 0.6 mm)
-  sketch neck_plan on xy(9.1 mm) { neck = circle(d: 42.4 mm) }
-  neck = extrude(neck_plan, 2.7 mm)
-  // коробка мотора, пролезает в окно крышки снизу
-  sketch box_plan on xy(11.7 mm) {
-    box = rect(19.4 mm, 26.6 mm, center: [-8.5 mm, 0], corner: 1.5 mm) + rect(18.4 mm, 36.4 mm, center: [1.2 mm, 0], corner: 2 mm)
-    outline = box & circle(d: 42.4 mm)
+  // стакан пролезает в круглое окно крышки платформы снизу
+  sketch cup_plan on xy(9.1 mm) { cup = circle(d: 42.4 mm) }
+  cup = extrude(cup_plan, top - 9.1 mm)
+  // место мотора и его ушей, всё открыто сверху
+  sketch motor_plan on xy(top) {
+    body = rect(23.9 mm, 22.7 mm, center: [-4.4 mm, -0.8 mm], corner: 0.5 mm)
+    ears = rect(3 mm, 32.6 mm, center: [2.2 mm, -0.8 mm])
+    outline = body + ears
   }
-  box = extrude(box_plan, 8 mm)
-  // карман мотора открыт в сторону вала
-  sketch body_plan on yz(30 mm) { pocket = rect(23 mm, 12.4 mm, center: [0, 12.1 mm]) }
-  body_pocket = cut(body_plan, depth: 47.1 mm)
-  sketch ear_plan on yz(30 mm) { pocket = rect(32.8 mm, 12.4 mm, center: [0, 12.1 mm]) }
-  ear_pocket = cut(ear_plan, depth: 29.9 mm)
-  sketch ear_screw_plan on yz(0.1 mm) { screws = circle(d: 1.7 mm, center: [13.9 mm, 12 mm]) + circle(d: 1.7 mm, center: [-13.9 mm, 12 mm]) }
-  ear_screws = cut(ear_screw_plan, depth: 7 mm)
-  // место шестерёнки
-  sketch pinion_plan on xy(20 mm) { room = rect(20 mm, 16 mm, center: [20.9 mm, 5.5 mm]) }
-  pinion_room = cut(pinion_plan, depth: 15.4 mm)
-  // провод выходит сзади над крышкой
-  sketch wire_plan on yz(-12 mm) { gap = rect(8 mm, 4 mm, center: [0, 14 mm], corner: 1 mm) }
-  wire_exit = cut(wire_plan, depth: 14 mm)
-  // деталь стоит на палубе между губками, по бокам направляющие
-  sketch rail_plan on xz(-18.2 mm) {
-    left = polygon([[-11.4 mm, 18.7 mm], [-8.2 mm, 18.7 mm], [-8.2 mm, 21.8 mm], [-7 mm, 21.8 mm], [-7 mm, 23.1 mm], [-11.4 mm, 23.1 mm]])
-    right = polygon([[10.4 mm, 18.7 mm], [8.2 mm, 18.7 mm], [8.2 mm, 21.8 mm], [7 mm, 21.8 mm], [7 mm, 23.1 mm], [10.4 mm, 23.1 mm]])
-    rails = left + right
-  }
-  rails = extrude(rail_plan, 25.2 mm)
-  // неподвижная губка
-  sketch jaw_plan on xy(18.7 mm) { jaw = rect(16 mm, 5 mm, center: [0, -9.5 mm], corner: 0.8 mm) }
-  fixed_jaw = extrude(jaw_plan, jaw_top - 18.7 mm)
+  motor_pocket = cut(motor_plan, depth: top - 6.15 mm)
+  // место бобышки и шестерёнки; книзу уже, чтобы не прорезать зубья
+  sketch pinion_plan on xy(top) { room = rect(9.6 mm, 14.3 mm, center: [12 mm, 4.65 mm]) + rect(5.6 mm, 3 mm, center: [9.9 mm, -3 mm]) }
+  pinion_room = cut(pinion_plan, depth: top - 9.2 mm)
+  sketch pinion_low_plan on xy(9.3 mm) { room = rect(9.6 mm, 13 mm, center: [12 mm, 4.65 mm]) }
+  pinion_low = cut(pinion_low_plan, depth: 4.5 mm)
+  // дорожка под зубья рейки
+  sketch rack_plan on xy(top) { rack_room = rect(4.2 mm, 34 mm, center: [14.5 mm, 4.4 mm]) }
+  rack_room = cut(rack_plan, depth: 1.3 mm)
+  // why: провод MG90S выходит сбоку, со стороны вала, в 3,4 мм от дна; щель под краем крышки
+  sketch wire_plan on xy(top) { wire = rect(5 mm, 12 mm, center: [-12.8 mm, 15 mm]) }
+  wire_out = cut(wire_plan, depth: top - 11.8 mm)
+  // четыре винта M2 x 6 держат крышку стола, резьбу режут сами
+  screws = hole(cup.end, at: [[-7 mm, -15.7 mm], [7 mm, -15.7 mm], [-7 mm, 15.7 mm], [7 mm, 15.7 mm]], d: 1.7 mm, depth: 5 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame servo_seat = place(origin: [6.5 mm, 5.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame pinion_axis = place(origin: [7.7 mm, 5.5 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
-  frame slide = place(origin: [0, -7 mm, 19.7 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame servo_seat = place(origin: [7.3 mm, 4.7 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pinion_axis = place(origin: [8.5 mm, 4.7 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(teeth.start, at: [0, 0])
 }

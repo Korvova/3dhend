@@ -1,0 +1,37 @@
+partdown 3
+part "Поворотный стол, крышка" {
+  material "PETG"
+  color "#3d6fd6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Ровный круглый верх с неподвижной губкой. Деталь стоит на нём между губками, мотор и рейка под ним.
+  // Координаты как у низа стола.
+  param jaw_top = 31 mm in 28..31.2 mm "Верх губок над столом"
+  let deck = 22.2 mm
+  sketch disc_plan on xy(18 mm) { disc = circle(d: 52 mm) }
+  disc = extrude(disc_plan, deck - 18 mm)
+  rim = chamfer(edges(disc.end, disc.sides), 0.8 mm)
+  // две узкие щели, по ним ездит подвижная губка
+  sketch slot_plan on xy(deck) { slots = rect(3.6 mm, 38 mm, center: [-13.4 mm, 11.2 mm]) + rect(3.6 mm, 38 mm, center: [13.4 mm, 11.2 mm]) }
+  slots = cut(slot_plan, depth: 1.1 mm)
+  // why: скосы 45°, поэтому внутри пазов не нужны поддержки
+  sketch channel_plan on xz(12.8 mm) {
+    left = polygon([[-16.6 mm, 17.9 mm], [-10.2 mm, 17.9 mm], [-10.2 mm, 19.8 mm], [-11.6 mm, 21.2 mm], [-15.2 mm, 21.2 mm], [-16.6 mm, 19.8 mm]])
+    right = polygon([[10.2 mm, 17.9 mm], [16.6 mm, 17.9 mm], [16.6 mm, 19.8 mm], [15.2 mm, 21.2 mm], [11.6 mm, 21.2 mm], [10.2 mm, 19.8 mm]])
+    channels = left + right
+  }
+  channels = cut(channel_plan, depth: 42 mm)
+  // место под верхушку шестерёнки и головку её винта
+  sketch pinion_plan on xy(19.4 mm) { room = rect(8 mm, 15 mm, center: [14 mm, 4.65 mm]) }
+  pinion_room = cut(pinion_plan, depth: 1.5 mm)
+  // четыре винта M2 x 6, головки ниже верха
+  let spots = [[-7 mm, -15.7 mm], [7 mm, -15.7 mm], [-7 mm, 15.7 mm], [7 mm, 15.7 mm]]
+  screws = hole(disc.end, at: spots, d: 2.3 mm)
+  screw_heads = hole(disc.end, at: spots, d: 4.2 mm, depth: 2.2 mm)
+  // неподвижная губка
+  sketch jaw_plan on xy(deck - 1 mm) { jaw = rect(32 mm, 6 mm, center: [0, -10.5 mm]) }
+  fixed_jaw = extrude(jaw_plan, jaw_top - deck + 1 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, -7.5 mm, deck], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(disc.start, at: [0, 0])
+}
