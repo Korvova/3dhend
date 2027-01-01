@@ -5,7 +5,7 @@ part "Седло на головку" {
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
   param width = 58 mm in 56..60 mm "Ширина головки"
-  param tall = 98 mm in 95..101 mm "Высота крышки"
+  param tall = 98 mm in 95..101 mm "Высота под полкой"
   param play = 0.25 mm in 0..0.8 mm "Зазор до головки"
   // rough: догадки, измерить на принтере
   param nozzle_out = 4 mm in 1..12 mm "Сопло ниже крышки"
@@ -92,6 +92,8 @@ part "Седло на головку" {
   sketch deep_plan on xz(face + 0.2 mm) { heads = repeat(circle(d: 5.2 mm), at: right_spots) }
   deep_seats = cut(deep_plan, depth: 12 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // сюда сзади вдвигается вкладыш lip_clip: лицо головки и низ полки
+  frame lip_seat = place(origin: [0, -front, top_z], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(hub.end, at: [0, 0])
   frame fold_axis = place(origin: [22 mm, -face - 3 mm, 34 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame clip_low = place(origin: [22 mm, -face - 3 mm, 34 mm], z: [0, -1, 0], x: [cos(-102.9 deg), 0, sin(-102.9 deg)])

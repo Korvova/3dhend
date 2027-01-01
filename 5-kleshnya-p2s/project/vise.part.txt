@@ -15,16 +15,16 @@ part "Поворотные тиски" {
   neck = extrude(neck_plan, 2.7 mm)
   // коробка мотора, пролезает в окно крышки снизу
   sketch box_plan on xy(11.7 mm) {
-    box = rect(18 mm, 26.6 mm, center: [-7.8 mm, 0], corner: 1.5 mm) + rect(18.4 mm, 36.4 mm, center: [1.2 mm, 0], corner: 2 mm)
+    box = rect(19.4 mm, 26.6 mm, center: [-8.5 mm, 0], corner: 1.5 mm) + rect(18.4 mm, 36.4 mm, center: [1.2 mm, 0], corner: 2 mm)
     outline = box & circle(d: 42.4 mm)
   }
   box = extrude(box_plan, 8 mm)
   // карман мотора открыт в сторону вала
-  sketch body_plan on yz(30 mm) { pocket = rect(23.3 mm, 12.4 mm, center: [0, 12.1 mm]) }
-  body_pocket = cut(body_plan, depth: 45.4 mm)
+  sketch body_plan on yz(30 mm) { pocket = rect(23 mm, 12.4 mm, center: [0, 12.1 mm]) }
+  body_pocket = cut(body_plan, depth: 47.1 mm)
   sketch ear_plan on yz(30 mm) { pocket = rect(32.8 mm, 12.4 mm, center: [0, 12.1 mm]) }
-  ear_pocket = cut(ear_plan, depth: 29 mm)
-  sketch ear_screw_plan on yz(1 mm) { screws = circle(d: 1.6 mm, center: [13.9 mm, 12 mm]) + circle(d: 1.6 mm, center: [-13.9 mm, 12 mm]) }
+  ear_pocket = cut(ear_plan, depth: 29.9 mm)
+  sketch ear_screw_plan on yz(0.1 mm) { screws = circle(d: 1.7 mm, center: [13.9 mm, 12 mm]) + circle(d: 1.7 mm, center: [-13.9 mm, 12 mm]) }
   ear_screws = cut(ear_screw_plan, depth: 7 mm)
   // место шестерёнки
   sketch pinion_plan on xy(20 mm) { room = rect(20 mm, 16 mm, center: [20.9 mm, 5.5 mm]) }
@@ -43,8 +43,8 @@ part "Поворотные тиски" {
   sketch jaw_plan on xy(18.7 mm) { jaw = rect(16 mm, 5 mm, center: [0, -9.5 mm], corner: 0.8 mm) }
   fixed_jaw = extrude(jaw_plan, jaw_top - 18.7 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame servo_seat = place(origin: [7.5 mm, 5.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame pinion_axis = place(origin: [7.5 mm, 5.5 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame servo_seat = place(origin: [6.5 mm, 5.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pinion_axis = place(origin: [7.7 mm, 5.5 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
   frame slide = place(origin: [0, -7 mm, 19.7 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame print_bed = place(teeth.start, at: [0, 0])
 }

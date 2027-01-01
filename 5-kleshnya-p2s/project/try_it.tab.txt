@@ -526,7 +526,7 @@
     "pend on post"
    ],
    "inputs": [
-    "35 mm <= jaws.reach <= 37 mm"
+    "33 mm <= jaws.reach <= 35 mm"
    ],
    "steps": [
     {
@@ -807,7 +807,7 @@
     "post on sheet"
    ],
    "inputs": [
-    "35 mm <= jaws.reach <= 37 mm",
+    "33 mm <= jaws.reach <= 35 mm",
     "17.5 mm <= main.front <= 18.5 mm",
     "102.5 mm <= sheet.station_x <= 103.5 mm",
     "-71.5 mm <= sheet.station_y <= -70.5 mm"

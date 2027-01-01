@@ -26,7 +26,7 @@ part "Дно платформы" {
   // магниты вклеены снизу, до листа остаётся 0,8 мм
   magnet_seats = hole(feet.start, at: spots, d: 8.1 mm, depth: 3.9 mm)
   let screw_spots = [[-20.6 mm, 20.6 mm], [20.6 mm, 20.6 mm], [-20.3 mm, -22 mm], [20.3 mm, -22 mm], [-20.6 mm, -64.6 mm], [20.6 mm, -64.6 mm]]
-  screw_holes = hole(walls.end, at: screw_spots, d: 2.1 mm, depth: 4.6 mm)
+  screw_holes = hole(walls.end, at: screw_spots, d: 1.7 mm, depth: 4.6 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame table_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame gear_axis = place(origin: [0, -44 mm, 0], z: [0, 0, 1], x: [0, 1, 0])

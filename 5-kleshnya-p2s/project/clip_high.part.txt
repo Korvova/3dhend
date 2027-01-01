@@ -20,6 +20,6 @@ part "Прижим оси, верхний" {
     outline = disc & wedge
   }
   track = cut(track_plan, both: true, depth: 4.8 mm)
-  screw_holes = hole(arc_.bottom, at: [[22.05 mm * cos(-50.0 deg), 22.05 mm * sin(-50.0 deg)], [22.05 mm * cos(-5.0 deg), 22.05 mm * sin(-5.0 deg)], [22.05 mm * cos(22.7 deg), 22.05 mm * sin(22.7 deg)], [22.05 mm * cos(58.7 deg), 22.05 mm * sin(58.7 deg)]], d: 2.1 mm, depth: 3.6 mm)
+  screw_holes = hole(arc_.bottom, at: [[22.05 mm * cos(-50.0 deg), 22.05 mm * sin(-50.0 deg)], [22.05 mm * cos(-5.0 deg), 22.05 mm * sin(-5.0 deg)], [22.05 mm * cos(22.7 deg), 22.05 mm * sin(22.7 deg)], [22.05 mm * cos(58.7 deg), 22.05 mm * sin(58.7 deg)]], d: 1.7 mm, depth: 3.6 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

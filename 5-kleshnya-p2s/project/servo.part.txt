@@ -5,20 +5,22 @@ part "Сервопривод MG90S" {
   bought
   designation "MG90S, 180°, металлические шестерни"
   mass 14 g
-  // rough: размеры типовые для MG90S, у продавцов отличаются на 0,5 мм, свой измерить
+  // Замер своего мотора 01.01.2027: корпус 22,3 x 11,7 x 23,5, уши 32,2, бобышка 11,7 высотой 5,1, вал 4,6.
+  // От дна до верха ушей 19,7, уши толщиной 2,6, от дна до кончика вала 30,8.
+  // rough: отверстия в ушах и место малой бобышки сняты с фото
   // Начало на оси вала, на торце корпуса со стороны вала.
-  sketch body_plan on xy { outline = rect(22.8 mm, 12.2 mm, center: [-5.5 mm, 0], corner: 0.6 mm) }
-  body = extrude(body_plan, 22.5 mm, down: true)
+  sketch body_plan on xy { outline = rect(22.3 mm, 11.7 mm, center: [-5.5 mm, 0], corner: 0.6 mm) }
+  body = extrude(body_plan, 23.5 mm, down: true)
   // уши для крепления
-  sketch ear_plan on xy(-4 mm) { outline = rect(32.2 mm, 12.2 mm, center: [-5.5 mm, 0], corner: 0.6 mm) }
-  ears = extrude(ear_plan, 2.5 mm, down: true)
+  sketch ear_plan on xy(-3.8 mm) { outline = rect(32.2 mm, 11.7 mm, center: [-5.5 mm, 0], corner: 0.6 mm) }
+  ears = extrude(ear_plan, 2.6 mm, down: true)
   ear_holes = hole(ears.top, at: [[8.4 mm, 0], [-19.4 mm, 0]], d: 2 mm)
   // корпус редуктора вокруг вала
-  sketch boss_plan on xy(-0.1 mm) { outline = circle(d: 11.6 mm) + circle(d: 5.6 mm, center: [-7 mm, 0]) }
-  boss = extrude(boss_plan, 4.1 mm)
+  sketch boss_plan on xy(-0.1 mm) { outline = circle(d: 11.7 mm) + circle(d: 5.6 mm, center: [-5.95 mm, 0]) }
+  boss = extrude(boss_plan, 5.2 mm)
   // вал со шлицами
-  sketch spline_plan on xy(3.9 mm) { outline = circle(d: 4.7 mm) }
-  spline = extrude(spline_plan, 3.3 mm)
+  sketch spline_plan on xy(5 mm) { outline = circle(d: 4.6 mm) }
+  spline = extrude(spline_plan, 2.3 mm)
   color spline.sides "#c9a227"
   color spline.end "#c9a227"
   color body.sides "#33363b"

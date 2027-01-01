@@ -5,9 +5,9 @@ part "Головка P2S (макет)" {
   bought
   designation ""
   mass 400 g
-  // rough: ширина 58, высота 98 и вентилятор сняты с чужой насадки и фото, точность около 0,5 мм
+  // rough: высота подобрана так, чтобы под полкой седла помещался вкладыш 3,3 мм с примерки; ширина и вентилятор подошли на примерке седла
   param width = 58 mm in 56..60 mm "Ширина головки"
-  param tall = 98 mm in 95..101 mm "Высота крышки"
+  param tall = 94.9 mm in 90..101 mm "Высота крышки"
   // rough: догадки, измерить на принтере
   param nozzle_out = 4 mm in 1..12 mm "Сопло ниже крышки"
   param front = 18 mm in 10..45 mm "От сопла до лица головки"
@@ -17,6 +17,9 @@ part "Головка P2S (макет)" {
   // rough: задняя часть и каретка условные
   sketch back_plan on xy(nozzle_out + 8 mm) { outline = rect(width - 7 mm, 30 mm, center: [0, 58 mm - front], corner: 3 mm) }
   back = extrude(back_plan, tall - 14 mm)
+  // rough: открытая яма сверху, край от лица оценён по фото
+  sketch well_plan on cover.top { well = rect(42 mm, 27 mm, center: [0, 15 mm + 13.5 mm - front], corner: 5 mm) }
+  well = cut(well_plan, depth: 12 mm)
   // вырезы внизу и утопленный верх
   sketch leg_plan on xz { gaps = rect(18.7 mm, 8 mm, center: [-8.4 mm, nozzle_out + 4 mm], corner: 1 mm) + rect(4.9 mm, 7 mm, center: [12.8 mm, nozzle_out + 3.5 mm], corner: 1 mm) }
   leg_gaps = cut(leg_plan, depth: -1 mm + 40 mm)

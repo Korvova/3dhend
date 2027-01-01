@@ -7,7 +7,7 @@ part "Корпус реек" {
   param length = 38 mm in 34..44 mm "Длина направляющих"
   // Потолок, на нём стоит мотор клешни.
   sketch plate_plan on xy(-3.2 mm) { outline = rect(length, 28 mm, corner: 3 mm) }
-  plate = extrude(plate_plan, 3.2 mm)
+  plate = extrude(plate_plan, 4.3 mm)
   // стенки с пазами держат рейки
   sketch wall_plan on xy(-3.2 mm) { outline = rect(length, 28 mm, corner: 3 mm) - rect(60 mm, 21.4 mm) }
   walls = extrude(wall_plan, 7.4 mm, down: true)
@@ -22,12 +22,12 @@ part "Корпус реек" {
   posts = extrude(post_plan, 3.9 mm)
   // окно под вал мотора
   boss_hole = hole(plate.bottom, at: [4.712 mm, 0], d: 12.2 mm)
-  sketch side_boss_plan on plate.bottom { small = circle(d: 6.2 mm, center: [-2.3 mm, 0]) }
+  sketch side_boss_plan on plate.bottom { small = circle(d: 6.2 mm, center: [-1.24 mm, 0]) }
   side_boss_hole = cut(side_boss_plan)
   // винты вилки, головки вровень с потолком
-  leg_screws = hole(plate.bottom, at: [[-13.4 mm, 7.9 mm], [13.4 mm, 7.9 mm], [-13.4 mm, -7.9 mm], [13.4 mm, -7.9 mm]], d: 2.7 mm, countersink_d: 5.4 mm)
+  leg_screws = hole(plate.bottom, at: [[-14 mm, 7.9 mm], [13.4 mm, 7.9 mm], [-14 mm, -7.9 mm], [13.4 mm, -7.9 mm]], d: 2.3 mm, counterbore_d: 4.2 mm, counterbore_depth: 2.1 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame servo_seat = place(origin: [4.712 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame servo_seat = place(origin: [4.712 mm, 0, 1.2 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame slide_right = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame slide_left = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
   frame leg_heads = place(origin: [0, 0, -3.2 mm], z: [0, 0, -1], x: [1, 0, 0])

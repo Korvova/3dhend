@@ -1,0 +1,40 @@
+partdown 3
+part "Вкладыш под полку" {
+  material "PETG"
+  color "#f2a33a"
+  made by print(walls: 4, infill: 60)
+  // Начало: y = 0 это лицо головки, z = 0 это низ полки напечатанного седла.
+  // примерка 01.01.2027: из 2,5 / 2,9 / 3,3 мм лучше всех села 3,3
+  param thick = 3.3 mm in 2..4 mm "Толщина под полкой"
+  // rough: край ямы сверху головки около 15 мм от лица, по фото
+  param hook_at = 17.5 mm in 10..19 mm "От лица до бугорка"
+  param hook_drop = 3.5 mm in 2..4.5 mm "Высота бугорка"
+  param marks: count = 3 in 1..3 "Точек на спинке"
+  let back = 26.1 mm
+  // why: прокладка короткая, чтобы вкладыш опустился в яму позади полки и проехал вперёд только 15 мм
+  // левый край скошен: там трубка прутка, и так печатается без поддержек
+  sketch pad_plan on xy(-thick) { outline = polygon([[-10 mm, 9.3 mm], [18 mm, 9.3 mm], [18 mm, back], [2.5 mm, back], [2.5 mm, 22.5 mm], [-10 mm, 10 mm]]) }
+  pad = extrude(pad_plan, thick)
+  // бугорок в яму, скос 45 градусов
+  sketch hook_plan on yz(2.5 mm) { tooth = polygon([[hook_at, -thick + 0.5 mm], [hook_at, -thick], [hook_at + hook_drop, -thick - hook_drop], [back, -thick - hook_drop], [back, -thick + 0.5 mm]]) }
+  hook = extrude(hook_plan, 15.5 mm)
+  // спинка за торцом полки (торец на 23,75 мм)
+  sketch wall_low on xy(-thick) { outline = rect(15.5 mm, 2 mm, center: [10.25 mm, back - 1 mm]) }
+  wall_a = extrude(wall_low, thick + 0.5 mm)
+  sketch wall_high on xy(0 mm) { outline = rect(17.4 mm, 2 mm, center: [11.2 mm, back - 1 mm]) }
+  wall_b = extrude(wall_high, 5.1 mm)
+  // две лапки обнимают стойку 12 x 5 мм и щёлкают за её передние углы
+  // скос под крючком: печать без поддержек, свес 1,05 мм вместо 2,1; проходит мимо круглого угла стойки
+  sketch fork_plan on xy(2.9 mm) {
+    web = rect(17.4 mm, 4.1 mm, center: [11.2 mm, back - 2.05 mm])
+    left_arm = polygon([[4.1 mm, back], [5.7 mm, back], [5.7 mm, 4.25 mm], [6.75 mm, 3.2 mm], [7.8 mm, 3.2 mm], [7.8 mm, 2.6 mm], [5.6 mm, 0.3 mm], [4.1 mm, 0.3 mm]])
+    right_arm = polygon([[19.9 mm, back], [18.3 mm, back], [18.3 mm, 4.25 mm], [17.25 mm, 3.2 mm], [16.2 mm, 3.2 mm], [16.2 mm, 2.6 mm], [18.4 mm, 0.3 mm], [19.9 mm, 0.3 mm]])
+    outline = web + left_arm + right_arm
+  }
+  fork = extrude(fork_plan, 2.2 mm)
+  // точки на спинке говорят толщину: 1 тонкий, 2 средний, 3 толстый
+  sketch mark_plan on xz(0.8 mm - back) { dots = repeat(circle(d: 1.8 mm), at: [[7 mm, 1 mm], [7 mm + 4 mm * min(marks - 1, 1), 1 mm], [7 mm + 4 mm * (marks - 1), 1 mm]]) }
+  dots = cut(mark_plan, depth: 2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [10 mm, back, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

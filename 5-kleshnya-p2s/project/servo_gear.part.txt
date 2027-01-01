@@ -5,12 +5,12 @@ part "Шестерня поворота" {
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
   // rough: отверстие под шлицы MG90S, подобрать по своему мотору
-  param bore = 4.6 mm in 4.4..5 mm "Отверстие под вал"
+  param bore = 4.5 mm in 4.4..5 mm "Отверстие под вал"
   // 44 зуба, как у тисков: поворот один к одному
   sketch gear_plan on xy(3.8 mm) { outline = gear(44, module: 1 mm, backlash: 0.14 mm, turn: 4.0909 deg) }
   body = extrude(gear_plan, 5 mm)
   windows = hole(body.end, at: ring(center: [0, 0], d: 26 mm, count: 6), d: 9.5 mm)
-  shaft_hole = hole(body.end, at: [0, 0], d: bore, depth: 3.1 mm)
+  shaft_hole = hole(body.end, at: [0, 0], d: bore, depth: 2.3 mm)
   screw_hole = hole(body.end, at: [0, 0], d: 2.2 mm)
   head_room = hole(body.start, at: [0, 0], d: 4.4 mm, depth: 0.9 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -4,7 +4,7 @@ part "Губка" {
   color "#e8e4da"
   made by print(walls: 5, infill: 100)
   or made by print(process: "SLS"), material "PA12"
-  param reach = 36 mm in 32..50 mm "Длина от мотора до кончика"
+  param reach = 33.9 mm in 32..50 mm "Длина от мотора до кончика"
   param tip = 3.6 mm in 3..6 mm "Толщина кончика"
   let half_tip = 0.371 mm
   let half_root = 1.19 mm

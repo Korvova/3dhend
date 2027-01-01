@@ -6,15 +6,16 @@ part "Кольцо поворота, половина" {
   or made by print(process: "SLS"), material "PA12"
   param side: count = 0 in 0..1 "0 задняя, 1 передняя"
   // Высота считается вниз от полки блока. Половинки держат бортик вилки на весу.
-  let screw_y = [16.3 mm, 17.5 mm][side]
-  let cut_y = [18.3 mm, 19.8 mm][side]
+  let screw_y = [16.3 mm, 18.5 mm][side]
+  let cut_y = [19 mm, 21.2 mm][side]
   sketch ring_plan on xy(-5.1 mm) {
-    all = circle(d: 34 mm) + rect(15 mm, 8 mm, center: [0, 15.8 mm], corner: 2 mm)
+    all = circle(d: 34 mm) + rect(15 mm, 9.6 mm, center: [0, 16.6 mm], corner: 2 mm)
     outline = all & rect(32.2 mm, cut_y - 0.05 mm, center: [0, cut_y / 2 + 0.05 mm])
   }
   ring_ = extrude(ring_plan, 5 mm)
   sketch cone_plan on xz { half_ = polygon([[0, 1 mm], [14.8 mm, 1 mm], [14.8 mm, -1.9 mm], [12.3 mm, -4.4 mm], [12.3 mm, -6 mm], [0, -6 mm]]) }
   cone_seat = cut(cone_plan, axis: y)
-  screws = hole(ring_.bottom, at: [[-5 mm, -screw_y], [5 mm, -screw_y]], d: 2.7 mm, countersink_d: 5 mm)
+  // гнездо под самую высокую головку M2 (цилиндр 3,8 x 2), низкая тоже войдёт
+  screws = hole(ring_.bottom, at: [[-5 mm, -screw_y], [5 mm, -screw_y]], d: 2.3 mm, counterbore_d: 4.2 mm, counterbore_depth: 2.1 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

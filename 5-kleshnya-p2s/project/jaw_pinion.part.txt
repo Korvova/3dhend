@@ -5,12 +5,12 @@ part "Шестерня клешни" {
   made by print(walls: 5, infill: 100)
   or made by machine, material "360 brass"
   // rough: отверстие под шлицы MG90S, надеть с натягом; подобрать по своему мотору
-  param bore = 4.6 mm in 4.4..5 mm "Отверстие под вал"
+  param bore = 4.5 mm in 4.4..5 mm "Отверстие под вал"
   // Крутится и раздвигает обе рейки сразу.
   // rough: 12 зубьев, ножки без подреза; если туго, напечатать со сдвигом или пройти надфилем
   sketch gear_plan on xy(-9.4 mm) { outline = gear(12, module: 1 mm, backlash: 0.1 mm) }
-  gear_body = extrude(gear_plan, 5 mm)
-  shaft_hole = hole(gear_body.top, at: [0, 0], d: bore, depth: 3.3 mm)
+  gear_body = extrude(gear_plan, 5.2 mm)
+  shaft_hole = hole(gear_body.top, at: [0, 0], d: bore, depth: 2.3 mm)
   screw_hole = hole(gear_body.top, at: [0, 0], d: 2.2 mm)
   head_room = hole(gear_body.bottom, at: [0, 0], d: 4.4 mm, depth: 0.9 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

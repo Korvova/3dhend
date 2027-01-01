@@ -29,6 +29,7 @@ assembly "Клешня на головку P2S" {
   use vise_pinion = part("jaw_pinion.part")
   use vise_jaw = part("vise_jaw.part")
   use saddle = part("saddle.part", nozzle_out: nozzle_out, front: front)
+  use lip_clip = part("lip_clip.part")
   use clip = part("clip.part")
   use clip_high = part("clip_high.part")
   use catch = part("catch.part")
@@ -61,6 +62,7 @@ assembly "Клешня на головку P2S" {
   joint grip_left = prismatic(rail.slide_left, jaws[1].home, follows: grip, ratio: 1, at: 5.5 mm, same_way: true)
   joint pinion_turn = revolute(rail.pinion_axis, pinion.home, follows: grip, ratio: -9.549297 deg/mm, at: -52.521 deg, same_way: true)
 
+  joint lip_clip_on = fixed(saddle.lip_seat, lip_clip.home, same_way: true)
   joint catch_on = fixed(saddle.catch_at, catch.seat, same_way: true)
   joint clip_a = fixed(saddle.clip_low, clip.seat, same_way: true)
   joint clip_b = fixed(saddle.clip_high, clip_high.seat, same_way: true)
