@@ -19,12 +19,13 @@ part "Дно платформы" {
   // кольцо, по которому скользит поворотная часть
   sketch pad_plan on xy(3 mm) { pad = circle(d: 36 mm) - circle(d: 30 mm) }
   pad = extrude(pad_plan, 0.8 mm)
-  // магниты вклеены снизу, до листа остаётся 0,8 мм
-  sketch magnet_plan on xy(3.9 mm) { seats = repeat(circle(d: 8.1 mm), at: spots) }
-  magnet_seats = cut(magnet_plan, depth: 3.9 mm)
+  // магниты вклеены снизу, до листа остаётся 0,6 мм
+  // why: над гнездом два сплошных слоя (3,6–4,0 мм), отверстия винтов их не пробивают, иначе потолок печатался бы в воздухе
+  sketch magnet_plan on xy(3.6 mm) { seats = repeat(circle(d: 8.1 mm), at: spots) }
+  magnet_seats = cut(magnet_plan, depth: 3.6 mm)
   // сюда вкручены четыре винта M2 x 6 сквозь крышку, резьбу режут сами
   let screw_spots = [[-20.6 mm, 17.5 mm], [20.6 mm, 17.5 mm], [-20.6 mm, -22 mm], [20.6 mm, -22 mm]]
-  screw_holes = hole(walls.end, at: screw_spots, d: 1.7 mm, depth: 5.6 mm)
+  screw_holes = hole(walls.end, at: screw_spots, d: 1.7 mm, depth: 5.2 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame table_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame gear_axis = place(origin: [0, -44 mm, 0], z: [0, 0, 1], x: [0, 1, 0])

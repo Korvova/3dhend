@@ -6,6 +6,6 @@ part "Магнит 8x3" {
   designation "Неодимовый магнит 8x3 мм, марка с буквой H (до 120 °C), например N42H"
   sketch disc_plan on xy { disc = circle(d: 8 mm) }
   disc = extrude(disc_plan, 3 mm)
-  // между магнитом и листом 0,9 мм
-  frame seat = place(origin: [0, 0, -0.9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // между магнитом и листом 0,6 мм
+  frame seat = place(origin: [0, 0, -0.6 mm], z: [0, 0, 1], x: [1, 0, 0])
 }
